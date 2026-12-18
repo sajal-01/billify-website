@@ -1,0 +1,22 @@
+# Billify — Full Product & Status Reference
+
+Source snapshot: 18 December 2026, committed baseline `e08682d` (`v0.1.0` in package.json, src-tauri/tauri.conf.json, src-tauri/Cargo.toml).
+
+## Positioning
+Keep billing, stock and books together. Work locally with Billify OFFLINE, or choose Billify CLOUD for a connected team workspace when it launches.
+
+## Editions
+Billify has exactly two editions:
+1. **Billify OFFLINE** — Local business SQLite database on the user's installation; local users (owner, accountant, cashier, stock keeper) with optional approval gates; `.billify` encrypted backups, staged restore, and ZIP export (CSV/JSON/manifest).
+   - Windows: Desktop app exists in source baseline; public download enables once signed setup & upgrade path are verified and hosted.
+   - Android: Target platform for approved local/mobile workflows; signed public APK and Play Store listing not yet verified.
+   - GST & Comms: Manual GST portal workflow; share PDFs via the user's WhatsApp/email client; Wally supports lookups and human-confirmed drafts.
+2. **Billify CLOUD** (Planned / Roadmap) — Shared team workspace, branch/tenant access, hosted data/file recovery, provider-backed GST/IRP/WhatsApp Business/OCR workflows, and enrolled offline checkout with reconnect reconciliation. No production shared account, sync, or pricing is live yet.
+
+## Implemented Feature Boundaries & Caveats
+- **POS**: Keyboard-first & barcode wedge scanning, split cash/card/UPI/bank tenders, thermal receipt, credit-note returns. Not a connected payment gateway or hardware terminal (manual UPI confirmation; no automatic UPI settlement, shift float/close, cash drawer, or scale integration verified).
+- **Inventory**: Multiple godowns for same-GSTIN stock transfers, weighted-average valuation, batch/expiry FEFO suggestions, serial/IMEI tracking, single-level BOM & production orders. Not multi-GSTIN branch billing, FIFO costing, or specialized pharmacy certification.
+- **Construction Billing**: Running-account (RA) bills, BOQ quantities, variations, retention/advance recovery, GST on gross under documented workflow; does not move stock.
+- **GST Preparation**: Prepares working reports for CA/operator review. Supports GSTR-1 V2.2 section CSVs, GSTR-3B working tables, IMS Offline Utility V2.0 JSON import & decision export, Purchase Register v2.4 reconciliation, and NIC e-invoice/e-way-bill JSON export + IRP QR import. Does NOT automatically file GSTR-1/3B or submit directly to IRP.
+- **Wally Assistant**: Reads business records and prepares drafts calculated/validated by the Rust/business engine; humans confirm issuing/posting in the baseline. Built-in fallback engine is a demo stub when no model is installed. AGENT-MEGA approval modes (*Ask for approval*, *Approve for me*, *Full access*) and 9 Indian languages are in progress / roadmap.
+- **Not Claimed**: Payroll, comprehensive TDS/TCS filing, universal multi-currency, FIFO/LIFO costing, live bank feeds, or automated GST filing.

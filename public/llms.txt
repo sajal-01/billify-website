@@ -1,0 +1,27 @@
+# Billify
+
+> GST billing, inventory and accounting software for Indian small and medium businesses, with an in-app assistant named Wally.
+
+Billify connects the transaction at the counter or desk to the stock movement, payment, tax working papers and books it affects. The business engine — not AI — computes and validates money and tax.
+
+## Editions (Exactly Two)
+
+- **Billify OFFLINE**: Local-first desktop installation where business data is stored locally (`v0.1.0` source baseline; Windows desktop build exists; Android local workflows are a planned target platform).
+- **Billify CLOUD** (Roadmap / Planned): Shared connected workspace across approved devices, branches, and locations once the connected service launches.
+
+Note: Windows and Android are target device platforms, not separate product editions.
+
+## Core Modules
+
+- [Features Overview](/features): Full status-labelled catalogue of implemented and roadmap capabilities.
+- [GST Billing & Documents](/features/gst-billing): GST/non-GST invoices, quotations, pro forma, sales orders, delivery challans, construction running-account (RA) bills, Classic/Modern Banner/thermal layouts.
+- [POS & Counter Sales](/features/pos): Keyboard-first counter billing, barcode wedge scanning, hold/recall carts, split tenders, 80mm thermal receipts, linked credit-note returns.
+- [Inventory & Production](/features/inventory): Items, HSN/SAC finder, alternate units, multi-godown stock, batch/expiry FEFO, serial/IMEI, single-level BOM & production orders.
+- [Payments & Accounting](/features/accounting): Receipts/payments, CSV/XLSX bank statement matching, double-entry Day Book, Trial Balance, P&L, Balance Sheet, MSME payables ageing.
+- [GST Preparation & Reconciliation](/features/gst-reconciliation): Offline GSTIN checksums, GSTR-1 V2.2 section CSVs, GSTR-3B working tables, IMS Offline Utility V2.0 JSON & Purchase Register v2.4 reconciliation, NIC JSON export & IRP QR import for manual portal use.
+- [Wally Assistant](/wally): In-app chat assistant with read lookups and human-confirmed drafts via the business engine.
+- [Industries](/industries): Retail, Wholesale/Distribution, Small Manufacturing, Contractors, Services, Owners & Bookkeepers/CAs.
+- [Free GST & HSN Tools](/tools): Web-based GST inclusive/exclusive calculator, HSN/SAC quick finder, offline GSTIN Mod-36 checksum validator, and margin calculator.
+- [Sample Invoice Formats](/formats): Classic A4, Modern Banner, 80 mm thermal POS, Construction RA bills, and Pro Forma print previews.
+- [GST Preparation Guide](/gst-guide): Plain-language Indian GST terms and 4-step monthly close workflow.
+- [Release Notes & Status](/release-notes): Committed baseline `e08682d`, v0.1.0 source baseline, and milestone audits.
