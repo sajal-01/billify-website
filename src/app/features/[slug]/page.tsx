@@ -108,7 +108,7 @@ export default async function FeatureDetailPage({
           </div>
 
           <div className="grid gap-6">
-            <div className="rounded-[22px] border-2 border-[#171715] bg-[#ffe79c] p-6 shadow-[5px_5px_0_#171715]">
+            <div className="order-last lg:order-none rounded-[22px] border-2 border-[#171715] bg-[#ffe79c] p-6 shadow-[5px_5px_0_#171715]">
               <h2 className="text-[17px] font-bold flex items-center gap-2 mb-3">
                 <AlertTriangle className="w-4 h-4" aria-hidden="true" /> Scope &amp; current limits
               </h2>

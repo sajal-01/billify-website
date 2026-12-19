@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import type { AudienceCard } from "@/data/billify";
 
 const CHIP_TINTS = [
@@ -41,6 +41,7 @@ export function AudienceShowcaseClient({ capabilities, cards }: Props) {
   const stepRef = useRef(0);
   const [leavingIdx, setLeavingIdx] = useState<number | null>(null);
   const [silentIdx, setSilentIdx] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -90,12 +91,12 @@ export function AudienceShowcaseClient({ capabilities, cards }: Props) {
   }, [N]);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (paused || reducedMotion) return;
     const timer = window.setInterval(() => {
       performTick();
     }, 2000);
     return () => window.clearInterval(timer);
-  }, [reducedMotion, performTick]);
+  }, [paused, reducedMotion, performTick]);
 
   useEffect(() => clearMotionTimers, [clearMotionTimers]);
 
@@ -223,8 +224,21 @@ export function AudienceShowcaseClient({ capabilities, cards }: Props) {
           </div>
         </div>
 
-        {/* Yellow Circular Right-Arrow Button positioned cleanly below the cards */}
-        <div className="mt-2 flex justify-end pr-1 sm:pr-2">
+        {/* Pause Icon Button (left) & Yellow Circular Right-Arrow Button positioned below cards */}
+        <div className="mt-2 flex items-center justify-end gap-2.5 pr-1 sm:pr-2">
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            aria-pressed={paused}
+            aria-label={paused ? "Resume industry cards auto-scroll" : "Pause industry cards auto-scroll"}
+            className="cursor-pointer w-11 h-11 rounded-full border-2 border-[#171715] bg-[#fffdf8] text-[#171715] shadow-[3px_3px_0_#171715] grid place-items-center transition-transform duration-150 hover:scale-105 hover:bg-[#ffe79c] active:translate-y-0.5"
+          >
+            {paused ? (
+              <Play className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <Pause className="w-4 h-4" aria-hidden="true" />
+            )}
+          </button>
           <button
             type="button"
             onClick={() => performTick()}

@@ -28,7 +28,7 @@ export function InvoiceFormatsClient() {
             >
               <div className="flex items-center justify-between gap-2">
                 <b className="text-[16px] font-bold">{fmt.name}</b>
-                <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#171715] bg-[#fffdf8]">
+                <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#171715] bg-[#fffdf8] whitespace-nowrap shrink-0">
                   {fmt.size}
                 </span>
               </div>

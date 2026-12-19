@@ -25,9 +25,9 @@ export function SiteFooter() {
             </span>
           </div>
           <p className="text-[clamp(24px,2.4vw,34px)] font-semibold tracking-[-0.045em] leading-[1.08] m-0">
-            Keep billing, stock
+            AI-first GST billing,
             <br />
-            and books together.
+            smart stock &amp; books.
           </p>
         </div>
 

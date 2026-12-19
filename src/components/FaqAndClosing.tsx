@@ -94,11 +94,6 @@ export function FaqAndClosing() {
                 Explore Wally AI
               </Link>
             </div>
-            <div className="mt-5 flex flex-wrap items-center gap-4 font-mono text-[12px]">
-              <span><b>v0.1.0</b> baseline e08682d</span>
-              <span className="w-px h-3.5 bg-[#171715]/30" aria-hidden="true" />
-              <span><b>2</b> editions: OFFLINE &amp; CLOUD</span>
-            </div>
           </div>
 
           <LaunchUpdateForm />

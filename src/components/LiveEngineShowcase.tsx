@@ -6,7 +6,6 @@ import { FEATURE_MODULES, type AccentColor } from "@/data/billify";
 import { FEATURE_VISUALS } from "@/data/featureVisuals";
 import { FeatureAnimatedSvg } from "./FeatureAnimatedSvg";
 import { PixelArrow } from "./PixelIcons";
-import { useViewportRestart } from "@/lib/useViewportRestart";
 
 const ACCENT_SURFACE: Record<AccentColor, string> = {
   green: "bg-[#b7e8d0]",
@@ -25,7 +24,6 @@ export function LiveEngineShowcase() {
   const resumeTimerRef = useRef<number | null>(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const [tempPaused, setTempPaused] = useState(false);
-  const [seed, setSeed] = useState(0);
 
   const clearTempTimer = useCallback(() => {
     if (resumeTimerRef.current) {
@@ -33,15 +31,6 @@ export function LiveEngineShowcase() {
       resumeTimerRef.current = null;
     }
   }, []);
-
-  const handleEnter = useCallback(() => {
-    clearTempTimer();
-    setActiveIdx(0);
-    setTempPaused(false);
-    setSeed((s) => s + 1);
-  }, [clearTempTimer]);
-
-  useViewportRestart(flowRef, handleEnter, 0.08);
 
   useEffect(() => {
     return () => clearTempTimer();
@@ -55,7 +44,7 @@ export function LiveEngineShowcase() {
       setActiveIdx((prev) => (prev + 1) % FEATURE_MODULES.length);
     }, 3600);
     return () => window.clearInterval(t);
-  }, [tempPaused, seed]);
+  }, [tempPaused]);
 
   const handleChipClick = (idx: number) => {
     clearTempTimer();
@@ -72,7 +61,7 @@ export function LiveEngineShowcase() {
 
   return (
     <div ref={flowRef} className="space-y-6">
-      {/* Detached Centered 3-Column Grid of Module Pills */}
+      {/* Detached Centered 3-Column Pill Grid (numbers removed, pure pill shape) */}
       <div className="max-w-[940px] mx-auto grid grid-cols-3 gap-2 sm:gap-3 justify-items-center">
         {FEATURE_MODULES.map((m, idx) => {
           const selected = idx === activeIdx;
@@ -81,13 +70,12 @@ export function LiveEngineShowcase() {
               key={m.slug}
               type="button"
               onClick={() => handleChipClick(idx)}
-              className={`cursor-pointer w-full min-h-[46px] sm:min-h-[50px] inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2 sm:py-2.5 rounded-2xl sm:rounded-full border-2 text-[11.5px] sm:text-[14.5px] font-bold leading-tight text-center transition-all ${
+              className={`cursor-pointer w-full min-h-[42px] sm:min-h-[48px] inline-flex items-center justify-center px-2.5 sm:px-5 py-2 sm:py-2.5 rounded-full border-2 text-[11px] sm:text-[14.5px] font-bold leading-tight text-center transition-all ${
                 selected
                   ? `border-[#171715] ${ACCENT_SURFACE[m.accent]} shadow-[3px_3px_0_#171715] -translate-y-0.5`
                   : "border-[#171715]/30 bg-[#fffdf8] text-[#171715]/80 hover:border-[#171715] hover:text-[#171715]"
               }`}
             >
-              <span className="font-mono text-[10px] sm:text-[11px] font-bold opacity-75 shrink-0">{m.code}</span>
               <span>{m.shortTitle}</span>
             </button>
           );
@@ -99,7 +87,7 @@ export function LiveEngineShowcase() {
         className="rounded-[24px] border-2 border-[#171715] bg-[#fffdf8] overflow-hidden shadow-[6px_6px_0_#171715]"
       >
         {/* Animated Stage Spotlight */}
-        <div key={activeMod.slug} className="animate-card-arrive p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div key={activeMod.slug} className="animate-card-arrive p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start min-h-[550px] sm:min-h-[460px] lg:min-h-[385px]">
           <div className="lg:col-span-7 space-y-3">
             <div className="flex items-start gap-3">
             <div className={`p-2.5 rounded-2xl border border-[#171715] ${activeVisual.bandBg} shadow-[3px_3px_0_#171715]`}>

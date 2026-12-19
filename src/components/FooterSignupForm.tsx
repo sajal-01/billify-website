@@ -23,7 +23,7 @@ export function FooterSignupForm() {
         >
           <PixelMail size={14} />
         </i>
-        Get Windows &amp; Android release updates.
+        First dibs on shiny Billify drops &amp; sweet notes.
       </label>
       <div className="grid grid-cols-[1fr_auto] gap-2 p-1.5 rounded-full border border-[#fffdf8]/32 focus-within:border-[#fffdf8]/70 transition-colors">
         <input
@@ -35,7 +35,7 @@ export function FooterSignupForm() {
             setEmail(e.target.value);
             if (submitted) setSubmitted(false);
           }}
-          placeholder="owner@yourbusiness.in"
+          placeholder="Your e-mail"
           autoComplete="email"
           className="min-w-0 h-[42px] px-4 rounded-full bg-transparent text-white placeholder:text-[#fffdf8]/45 text-[16px] outline-none"
         />
@@ -49,7 +49,7 @@ export function FooterSignupForm() {
       <span role="status" aria-live="polite" className="text-[12px] text-[#fffdf8]/65 leading-snug">
         {submitted
           ? "Recorded in preview session. Use the Launch Updates form above to register your business type and edition preference."
-          : "Release notes for Billify OFFLINE (Windows/Android) and Billify CLOUD waitlist. No GSTINs collected."}
+          : "Product dispatches for Billify OFFLINE builds and CLOUD early access — zero spam, no GSTIN required."}
       </span>
     </form>
   );

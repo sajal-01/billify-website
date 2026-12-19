@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { LiveEngineShowcase } from "./LiveEngineShowcase";
+import { FeatureCardsGrid } from "./FeaturesShowcaseClient";
 import { WorkflowTheatre } from "./WorkflowTheatre";
 
 export function ModulesRail() {
@@ -9,11 +9,11 @@ export function ModulesRail() {
     <section
       id="features"
       aria-labelledby="products-title"
-      className="cv-auto border-b border-[#171715] bg-[#f3efe6] px-3 md:px-[clamp(12px,3vw,48px)] pt-[clamp(56px,7vw,100px)] pb-[clamp(70px,8vw,112px)]"
+      className="cv-auto overflow-x-clip border-b border-[#171715] bg-[#f3efe6] px-3 md:px-[clamp(12px,3vw,48px)] pt-[clamp(56px,7vw,100px)] pb-[clamp(70px,8vw,112px)]"
     >
       <div className="text-center max-w-[940px] mx-auto mb-9">
         <p className="font-mono text-[11px] font-bold tracking-[0.13em] uppercase mb-4 before:content-['■'] before:mr-2 before:text-[7px] before:align-[2px]">
-          BUILT FOR INDIAN BUSINESSES
+          BUILT FOR GROWING BUSINESSES
         </p>
         <h2
           id="products-title"
@@ -28,8 +28,8 @@ export function ModulesRail() {
       </div>
 
       <div className="max-w-[1440px] mx-auto">
-        {/* Live Connected Engine Showcase */}
-        <LiveEngineShowcase />
+        {/* Copied 6-Card Feature Grid from /features */}
+        <FeatureCardsGrid />
 
         {/* Embedded Interactive Workflow Stage directly below */}
         <WorkflowTheatre embedded />

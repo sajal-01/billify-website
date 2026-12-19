@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { WORKFLOW_DEMOS, type AccentColor } from "@/data/billify";
 import { PixelArrow, PixelArrowDown, PixelCheck } from "./PixelIcons";
-import { useViewportRestart } from "@/lib/useViewportRestart";
 
 const FIELD_BG: Record<AccentColor, string> = {
   coral: "bg-[#f38067]",
@@ -16,19 +15,10 @@ const FIELD_BG: Record<AccentColor, string> = {
 export function WorkflowTheatre({ embedded = false }: { embedded?: boolean }) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [restartSeed, setRestartSeed] = useState(0);
   const [stopped, setStopped] = useState(false);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  const handleViewportEnter = useCallback(() => {
-    setActive(0);
-    setStopped(false);
-    setRestartSeed((s) => s + 1);
-  }, []);
-
-  useViewportRestart(sectionRef, handleViewportEnter, 0.14);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -44,7 +34,7 @@ export function WorkflowTheatre({ embedded = false }: { embedded?: boolean }) {
       setActive((prev) => (prev + 1) % WORKFLOW_DEMOS.length);
     }, 9000);
     return () => clearInterval(timer);
-  }, [stopped, paused, reducedMotion, restartSeed]);
+  }, [stopped, paused, reducedMotion]);
 
   const selectTab = (index: number, focus = false) => {
     setStopped(true);
@@ -74,7 +64,7 @@ export function WorkflowTheatre({ embedded = false }: { embedded?: boolean }) {
     <div
       ref={sectionRef}
       id={embedded ? "workflows" : undefined}
-      className={`border border-[#171715] bg-[#fffdf8] max-w-[1440px] mx-auto ${embedded ? "mt-10" : ""}`}
+      className={`border border-[#171715] bg-[#fffdf8] max-w-[1440px] mx-auto w-full min-w-0 overflow-hidden ${embedded ? "mt-10" : ""}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -134,25 +124,25 @@ export function WorkflowTheatre({ embedded = false }: { embedded?: boolean }) {
               </h3>
             </div>
 
-            {/* Playful Organic Speech Bubble */}
-            <div className="relative w-fit max-w-[500px] mt-2 bg-[#fffcf2] rounded-[36px_46px_38px_48px/42px_34px_50px_32px] px-6 py-4 shadow-[0_2px_4px_rgba(23,23,21,0.05),0_16px_34px_rgba(23,23,21,0.1)] animate-card-arrive">
-              <small className="absolute -top-3 left-6 -rotate-2 rounded-full border border-[#171715] bg-[#ef82bb] text-[#171715] px-3.5 py-1 text-[11.5px] font-extrabold tracking-[0.01em] shadow-[0_6px_14px_rgba(23,23,21,0.16)]">
+          {/* Playful Organic Speech Bubble */}
+            <div className="relative w-fit max-w-full sm:max-w-[500px] mt-2 bg-[#fffcf2] rounded-[28px_36px_30px_38px/32px_26px_40px_24px] px-5 sm:px-6 py-3.5 sm:py-4 shadow-[0_2px_4px_rgba(23,23,21,0.05),0_16px_34px_rgba(23,23,21,0.1)] animate-card-arrive">
+              <small className="absolute -top-3 left-5 sm:left-6 -rotate-2 rounded-full border border-[#171715] bg-[#ef82bb] text-[#171715] px-3.5 py-1 text-[11px] font-extrabold tracking-[0.01em] shadow-[0_6px_14px_rgba(23,23,21,0.16)]">
                 billify flow
               </small>
-              <span className="font-serif text-[16px] md:text-[17.5px] font-medium leading-[1.35] text-[#171715]">
+              <span className="font-serif text-[15.5px] md:text-[17.5px] font-medium leading-[1.35] text-[#171715]">
                 {current.wallyAsk}
               </span>
             </div>
           </div>
 
           {/* Interactive Stage Visuals per Tab */}
-          <div key={current.id} className="my-auto">
+          <div key={current.id} className="my-auto min-w-0 w-full">
             {current.id === "pos-sale" && (
-              <div className="grid grid-cols-1 lg:grid-cols-[1fr_42px_1.15fr_48px_1fr] items-center gap-3.5 lg:gap-0">
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_42px_1.15fr_48px_1fr] items-center gap-3.5 lg:gap-0 min-w-0 w-full">
                 {/* Card 1: Counter Scan */}
-                <article className="animate-idle-drift rounded-2xl border border-[#171715] bg-[#fffdf8] p-4 shadow-[0_14px_28px_rgba(23,23,21,0.13)]">
+                <article className="min-w-0 animate-idle-drift rounded-2xl border border-[#171715] bg-[#fffdf8] p-4 shadow-[0_14px_28px_rgba(23,23,21,0.13)]">
                   <div className="rounded-xl h-24 mb-3 relative overflow-hidden bg-[radial-gradient(80%_110%_at_10%_100%,#ffc51b_0%,transparent_55%),radial-gradient(110%_120%_at_96%_4%,#ef82bb_0%,transparent_58%),radial-gradient(120%_150%_at_50%_40%,#f36b50_0%,#8a3d2a_100%)] grid place-items-center">
-                    <span className="font-pixel text-[#fffdf8] text-[14px] tracking-[0.22em]">BARCODE WEDGE</span>
+                    <span className="font-pixel text-[#fffdf8] text-[12px] sm:text-[14px] tracking-[0.16em] sm:tracking-[0.22em]">BARCODE WEDGE</span>
                     <span className="absolute bottom-2 left-2 rounded-full bg-[#1c0d0a]/35 backdrop-blur-sm text-[#fffdf8] px-2.5 py-0.5 text-[10px] font-semibold">
                       Cart #04 · Walk-in
                     </span>
@@ -239,8 +229,8 @@ export function WorkflowTheatre({ embedded = false }: { embedded?: boolean }) {
             )}
 
             {current.id === "order-dispatch" && (
-              <div className="grid justify-items-center gap-3">
-                <div className="flex flex-wrap justify-center gap-2">
+              <div className="grid justify-items-center gap-3 min-w-0 w-full">
+                <div className="flex flex-wrap justify-center gap-2 min-w-0 max-w-full">
                   {[
                     "SO-1042 · Approved",
                     "Party price list",
@@ -251,7 +241,7 @@ export function WorkflowTheatre({ embedded = false }: { embedded?: boolean }) {
                     <span
                       key={chip}
                       style={{ "--i": i } as React.CSSProperties}
-                      className="animate-chip-drop rounded-full border border-[#171715] bg-[#fffdf8] px-3 py-1.5 text-[11.5px] font-bold"
+                      className="animate-chip-drop rounded-full border border-[#171715] bg-[#fffdf8] px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-[11.5px] font-bold"
                     >
                       {chip}
                     </span>
@@ -261,27 +251,27 @@ export function WorkflowTheatre({ embedded = false }: { embedded?: boolean }) {
                   <i className="animate-lane-v absolute top-0 bottom-2.5 left-1/2 -ml-px w-[2px]" />
                   <PixelArrowDown size={14} className="absolute bottom-0 left-1/2 -translate-x-1/2" />
                 </span>
-                <article className="relative w-full max-w-[700px] rounded-2xl border border-[#171715] bg-[#fffdf8] p-4 shadow-[0_14px_28px_rgba(23,23,21,0.13)]">
-                  <span className="animate-scrap-pop absolute -top-3 right-3.5 border border-[#171715] bg-[#fffdf8] font-mono text-[10px] px-2.5 py-1 shadow-[2px_3px_0_rgba(23,23,21,0.14)]">
+                <article className="relative w-full max-w-[700px] min-w-0 rounded-2xl border border-[#171715] bg-[#fffdf8] p-3 sm:p-4 shadow-[0_14px_28px_rgba(23,23,21,0.13)]">
+                  <span className="animate-scrap-pop absolute -top-3 right-2 sm:right-3.5 border border-[#171715] bg-[#fffdf8] font-mono text-[9.5px] sm:text-[10px] px-2 sm:px-2.5 py-0.5 sm:py-1 shadow-[2px_3px_0_rgba(23,23,21,0.14)]">
                     partial fulfilment
                   </span>
-                  <h4 className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#615e57] mb-2">
+                  <h4 className="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.05em] text-[#615e57] mb-2 pr-24 break-words">
                     SO-1042 → DC-319 → INV-2627-0151
                   </h4>
-                  <div className="overflow-x-auto">
-                  <div className="min-w-[300px] grid grid-cols-[1.2fr_0.7fr_0.7fr_0.9fr] gap-2 text-[11.5px] border-t border-[#171715]/15 pt-2">
+                  <div className="w-full overflow-x-auto no-scrollbar">
+                  <div className="grid grid-cols-[minmax(0,1.25fr)_auto_auto_auto] gap-x-2 sm:gap-x-3 gap-y-2 text-[11px] sm:text-[11.5px] border-t border-[#171715]/15 pt-2 items-center">
                     <span className="font-mono text-[9px] text-[#615e57]">ITEM</span>
-                    <span className="font-mono text-[9px] text-[#615e57]">ORDERED</span>
-                    <span className="font-mono text-[9px] text-[#615e57]">CHALLAN</span>
-                    <span className="font-mono text-[9px] text-[#615e57]">PROGRESS</span>
-                    <b>LED Panel 24W</b><span>100 pcs</span><span>60 pcs</span>
-                    <span className="flex items-center gap-1.5 font-mono text-[11px]">
-                      <span className="w-10 h-1.5 rounded bg-[#171715]/10 overflow-hidden"><i className="animate-bar-grow block h-full w-[60%] bg-[#00ad68]" /></span>
+                    <span className="font-mono text-[9px] text-[#615e57]">ORD</span>
+                    <span className="font-mono text-[9px] text-[#615e57]">DC</span>
+                    <span className="font-mono text-[9px] text-[#615e57]">PROG</span>
+                    <b className="truncate">LED Panel 24W</b><span className="whitespace-nowrap">100</span><span className="whitespace-nowrap">60</span>
+                    <span className="flex items-center gap-1 font-mono text-[10.5px] whitespace-nowrap">
+                      <span className="w-7 sm:w-10 h-1.5 rounded bg-[#171715]/10 overflow-hidden"><i className="animate-bar-grow block h-full w-[60%] bg-[#00ad68]" /></span>
                       60%
                     </span>
-                    <b>Driver 24V</b><span>50 pcs</span><span>50 pcs</span>
-                    <span className="flex items-center gap-1.5 font-mono text-[11px]">
-                      <span className="w-10 h-1.5 rounded bg-[#171715]/10 overflow-hidden"><i className="animate-bar-grow block h-full w-full bg-[#00ad68]" /></span>
+                    <b className="truncate">Driver 24V</b><span className="whitespace-nowrap">50</span><span className="whitespace-nowrap">50</span>
+                    <span className="flex items-center gap-1 font-mono text-[10.5px] whitespace-nowrap">
+                      <span className="w-7 sm:w-10 h-1.5 rounded bg-[#171715]/10 overflow-hidden"><i className="animate-bar-grow block h-full w-full bg-[#00ad68]" /></span>
                       100%
                     </span>
                   </div>
@@ -301,8 +291,8 @@ export function WorkflowTheatre({ embedded = false }: { embedded?: boolean }) {
             )}
 
             {current.id === "gst-recon" && (
-              <div className="grid grid-cols-1 lg:grid-cols-[1.04fr_36px_0.86fr_36px_0.96fr] items-center gap-3.5 lg:gap-0">
-                <div className="grid gap-2.5">
+              <div className="grid grid-cols-1 lg:grid-cols-[1.04fr_36px_0.86fr_36px_0.96fr] items-center gap-3.5 lg:gap-0 min-w-0 w-full">
+                <div className="grid gap-2.5 min-w-0">
                   {[
                     { t: "IMS Offline Utility V2.0 JSON", sub: "Imported supplier invoices", tag: "42 docs" },
                     { t: "Purchase Register v2.4 XLSX", sub: "Books register preset", tag: "41 bills" },
@@ -370,8 +360,8 @@ export function WorkflowTheatre({ embedded = false }: { embedded?: boolean }) {
             )}
 
             {current.id === "ra-billing" && (
-              <div className="grid grid-cols-1 lg:grid-cols-[1.02fr_40px_0.86fr_40px_0.92fr] items-center gap-3.5 lg:gap-0">
-                <article className="animate-card-arrive rounded-2xl border border-[#171715] bg-[#fffdf8] p-4 shadow-[0_14px_28px_rgba(23,23,21,0.13)]">
+              <div className="grid grid-cols-1 lg:grid-cols-[1.02fr_40px_0.86fr_40px_0.92fr] items-center gap-3.5 lg:gap-0 min-w-0 w-full">
+                <article className="min-w-0 animate-card-arrive rounded-2xl border border-[#171715] bg-[#fffdf8] p-4 shadow-[0_14px_28px_rgba(23,23,21,0.13)]">
                   <h4 className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#615e57] mb-2">
                     PROJECT &amp; WORK ORDER
                   </h4>
@@ -428,8 +418,8 @@ export function WorkflowTheatre({ embedded = false }: { embedded?: boolean }) {
             )}
 
             {current.id === "wally-spotlight" && (
-              <div className="grid grid-cols-1 lg:grid-cols-[1fr_40px_1fr] items-center gap-4 lg:gap-0">
-                <article className="animate-card-arrive rounded-2xl border border-[#171715] bg-[#fffdf8] p-4 shadow-[0_14px_28px_rgba(23,23,21,0.13)]">
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_40px_1fr] items-center gap-4 lg:gap-0 min-w-0 w-full">
+                <article className="min-w-0 animate-card-arrive rounded-2xl border border-[#171715] bg-[#fffdf8] p-4 shadow-[0_14px_28px_rgba(23,23,21,0.13)]">
                   <div className="flex items-center gap-2 mb-3">
                     <img src="/icons/32x32.png" alt="" width={20} height={20} aria-hidden="true" />
                     <b className="text-[13px]">Wally · Committed Baseline (P13)</b>
@@ -456,9 +446,9 @@ export function WorkflowTheatre({ embedded = false }: { embedded?: boolean }) {
 
                 <article
                   style={{ "--i": 1 } as React.CSSProperties}
-                  className="animate-card-arrive rounded-2xl border border-[#171715] bg-[#fffdf8] p-4 shadow-[0_14px_28px_rgba(23,23,21,0.13)]"
+                  className="min-w-0 animate-card-arrive rounded-2xl border border-[#171715] bg-[#fffdf8] p-4 shadow-[0_14px_28px_rgba(23,23,21,0.13)]"
                 >
-                  <div className="flex items-center justify-between gap-2 mb-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span className="rounded-full border border-[#171715] bg-[#ffe79c] px-2.5 py-0.5 font-mono text-[9.5px] font-bold">
                       ASSISTANT-CREATED DRAFT
                     </span>

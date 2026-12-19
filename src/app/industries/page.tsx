@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { INDUSTRY_CASES } from "@/data/billify";
-import { SubpageShell } from "@/components/SubpageShell";
+import { LiveEngineShowcase } from "@/components/LiveEngineShowcase";
 import { PixelArrow } from "@/components/PixelIcons";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -14,14 +14,35 @@ export const metadata = buildPageMetadata({
 
 export default function IndustriesPage() {
   return (
-    <SubpageShell
-      eyebrow="INDUSTRY USE CASES"
-      title="Mapped to real Indian"
-      emphasis="business workflows"
-      subtitle="Each vertical below maps directly to verified desktop workflows and explicit scope boundaries—from counter retail to construction running-account bills."
-      badge="6 VERIFIED VERTICALS"
-      accent="coral"
-    >
+    <div className="bg-[#f3efe6] text-[#171715]">
+      <section className="border-b border-[#171715] relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="grain-overlay absolute inset-0 opacity-20 mix-blend-multiply pointer-events-none"
+        />
+        <div className="relative z-10 max-w-[1260px] mx-auto px-5 md:px-[clamp(22px,5vw,80px)] py-12 md:py-16">
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <span className="font-mono text-[11px] font-bold tracking-[0.13em] uppercase before:content-['■'] before:mr-2 before:text-[7px]">
+              INDUSTRY USE CASES
+            </span>
+            <span className="font-mono text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full border border-[#171715] bg-[#f9c1b5]">
+              6 VERIFIED VERTICALS
+            </span>
+          </div>
+
+          <h1 className="text-[clamp(36px,4.5vw,66px)] font-semibold tracking-[-0.055em] leading-[0.96] max-w-[18ch] text-balance m-0">
+            Mapped to real Indian{" "}
+            <em className="font-serif italic font-medium">business workflows</em>
+          </h1>
+
+          {/* Moved from Homepage #features replacing subtitle + CTA buttons */}
+          <div className="mt-8">
+            <LiveEngineShowcase />
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-[1260px] mx-auto px-5 md:px-[clamp(22px,5vw,80px)] py-12 md:py-16">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {INDUSTRY_CASES.map((ind) => (
           <article
@@ -86,6 +107,7 @@ export default function IndustriesPage() {
           Table/floor management, dine-in/takeaway split bills, kitchen tickets/display, and optional recipe stock are conditional roadmap options—not a separate edition and not included in ordinary food retail billing today.
         </p>
       </div>
-    </SubpageShell>
+      </div>
+    </div>
   );
 }

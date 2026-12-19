@@ -11,7 +11,6 @@ import { AudienceMarqueeSection } from "@/components/AudienceMarqueeSection";
 import { ModulesRail } from "@/components/ModulesRail";
 import { WallySpotlightSection } from "@/components/WallySpotlightSection";
 import { EditionsSection } from "@/components/EditionsSection";
-import { TrustFlapGrid } from "@/components/TrustFlapGrid";
 import { FaqAndClosing } from "@/components/FaqAndClosing";
 import { FAQ_ITEMS } from "@/data/billify";
 
@@ -52,8 +51,16 @@ export default function HomePage() {
     <>
       <link
         rel="preload"
-        href="/assets/editorial/hero-workspace.jpg"
+        href="/assets/editorial/hero-desktop-fade.jpg"
         as="image"
+        media="(min-width: 1024px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        href="/assets/editorial/hero-mobile-fade.jpg"
+        as="image"
+        media="(max-width: 1023px)"
         fetchPriority="high"
       />
       <script
@@ -69,7 +76,6 @@ export default function HomePage() {
       <ModulesRail />
       <WallySpotlightSection />
       <EditionsSection />
-      <TrustFlapGrid />
       <FaqAndClosing />
     </>
   );

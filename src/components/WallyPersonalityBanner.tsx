@@ -30,19 +30,6 @@ export function WallyPersonalityBanner({
       <div className="grid grid-cols-1 lg:grid-cols-12">
         <div className="lg:col-span-6 p-6 sm:p-8 md:p-10 flex flex-col justify-between bg-[linear-gradient(135deg,#ffe79c_0%,#fff3c4_55%,#f7c5df_100%)] border-b lg:border-b-0 lg:border-r border-[#171715]">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#171715] bg-[#fffdf8] px-3 py-1 mb-5">
-              <img
-                src="/assets/wally/wally-icon.jpg"
-                alt="Wally mascot avatar"
-                width={24}
-                height={24}
-                className="w-6 h-6 rounded-full object-cover"
-              />
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#171715]">
-                Wally Autonomous AI Agent
-              </span>
-            </div>
-
             <HeadingTag id={headingId} className="text-[clamp(30px,3.6vw,48px)] font-semibold tracking-[-0.04em] leading-[1.05] text-[#171715] m-0">
               Friendly face on top.{" "}
               <em className="font-serif italic font-medium">Deterministic engine underneath.</em>
@@ -62,7 +49,7 @@ export function WallyPersonalityBanner({
                   <ShieldCheck className="w-4 h-4 text-[#006c4d]" aria-hidden="true" /> Source-cited lookups
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Globe2 className="w-4 h-4 text-[#1955d7]" aria-hidden="true" /> 9 Indian languages roadmap
+                  <Globe2 className="w-4 h-4 text-[#1955d7]" aria-hidden="true" /> 9 Indian languages
                 </span>
               </div>
               <div>
@@ -78,7 +65,7 @@ export function WallyPersonalityBanner({
                     aria-hidden="true"
                     className="w-[26px] h-[26px] rounded-full object-cover"
                   />
-                  <span>Explore Full Wally AI Page</span>
+                  <span>Explore Full Wally AI</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </div>

@@ -114,6 +114,17 @@ body {
   font-family: "homepageSwitzer", "Helvetica Neue", Arial, sans-serif;
 }
 
+/* Hide scrollbars everywhere while preserving smooth touch/wheel scrolling */
+*,
+*::before,
+*::after {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
 :focus-visible {
   outline: 3px solid #171715;
   outline-offset: 4px;

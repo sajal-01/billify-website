@@ -58,116 +58,43 @@ export function HeroSection() {
       aria-labelledby="home-title"
       className="w-full border-b border-[#171715] bg-[#f3efe6] relative overflow-hidden"
     >
-      {/* Full-Width Seamless Hero Backdrop: Leftward Pixel Dissolve (Desktop) + Vertical Bottom Dissolve (Mobile/Tablet) */}
+      {/* Hero Backdrop: Native Fading Images (Desktop Landscape + Mobile Portrait), Zero CSS Mask Fades */}
       <div className="pointer-events-none absolute inset-0 w-full h-full overflow-hidden" aria-hidden="true">
-        {/* Desktop (lg+): smooth S-curve left alpha mask with organic scattered pixel dissolve */}
-        <div
-          className="hidden lg:block absolute inset-0 w-full h-full"
-          style={{
-            WebkitMaskImage:
-              "linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 21%, rgba(0,0,0,0.03) 28%, rgba(0,0,0,0.11) 35%, rgba(0,0,0,0.26) 42%, rgba(0,0,0,0.48) 49%, rgba(0,0,0,0.72) 56%, rgba(0,0,0,0.9) 64%, rgba(0,0,0,0.98) 71%, rgba(0,0,0,1) 78%)",
-            maskImage:
-              "linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 21%, rgba(0,0,0,0.03) 28%, rgba(0,0,0,0.11) 35%, rgba(0,0,0,0.26) 42%, rgba(0,0,0,0.48) 49%, rgba(0,0,0,0.72) 56%, rgba(0,0,0,0.9) 64%, rgba(0,0,0,0.98) 71%, rgba(0,0,0,1) 78%)",
-          }}
-        >
-          <img
-            src="/assets/editorial/hero-workspace.jpg"
-            alt="Sunlit Indian business counter desk with a laptop, white 80mm thermal receipt printer, cheerful yellow mug, blossoms, notebooks, and parcel boxes"
-            width={1344}
-            height={756}
-            fetchPriority="high"
-            loading="eager"
-            className="w-full h-full object-cover object-right scale-[1.16] origin-right"
-          />
-        </div>
+        <img
+          src="/assets/editorial/hero-desktop-fade.jpg"
+          alt="Sunlit Indian business counter desk with a laptop, white 80mm thermal receipt printer, cheerful yellow mug, succulent, and parcel box seamlessly fading into warm paper cream"
+          width={1344}
+          height={756}
+          fetchPriority="high"
+          loading="eager"
+          className="hidden lg:block absolute inset-0 w-full h-full object-cover object-right"
+        />
 
-        {/* Desktop scattered pixel dissolve tiles — zero solid walls or seam lines */}
-        <svg
-          className="hidden lg:block absolute inset-0 w-full h-full"
-          viewBox="0 0 1280 760"
-          preserveAspectRatio="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          {Array.from({ length: 42 }).map((_, i) => {
-            const x = 350 + ((i * 53 + 17) % 420);
-            const y = ((i * 97 + 29) % 720);
-            const size = (i % 3 === 0 ? 18 : 14);
-            const distFromMid = Math.abs(x - 560) / 210;
-            const alpha = Math.max(0.08, Math.min(0.62, (1 - distFromMid * distFromMid) * 0.65));
-            return (
-              <rect
-                key={`px-d-${i}`}
-                x={x}
-                y={y}
-                width={size}
-                height={size}
-                fill="#f3efe6"
-                fillOpacity={Number(alpha.toFixed(2))}
-              />
-            );
-          })}
-        </svg>
+        <img
+          src="/assets/editorial/hero-mobile-fade.jpg"
+          alt="Sunlit Indian business counter desk seamlessly fading into warm paper cream background"
+          width={756}
+          height={1344}
+          fetchPriority="high"
+          loading="eager"
+          className="block lg:hidden absolute inset-0 w-full h-full object-cover object-center"
+        />
 
-        {/* Mobile & Tablet (< lg): vertical layout seamless fade top + below */}
-        <div
-          className="block lg:hidden absolute inset-0 w-full h-full"
-          style={{
-            WebkitMaskImage:
-              "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0.06) 33%, rgba(0,0,0,0.2) 42%, rgba(0,0,0,0.48) 52%, rgba(0,0,0,0.74) 62%, rgba(0,0,0,0.78) 70%, rgba(0,0,0,0.48) 80%, rgba(0,0,0,0.16) 89%, rgba(0,0,0,0.03) 95%, rgba(0,0,0,0) 100%)",
-            maskImage:
-              "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0.06) 33%, rgba(0,0,0,0.2) 42%, rgba(0,0,0,0.48) 52%, rgba(0,0,0,0.74) 62%, rgba(0,0,0,0.78) 70%, rgba(0,0,0,0.48) 80%, rgba(0,0,0,0.16) 89%, rgba(0,0,0,0.03) 95%, rgba(0,0,0,0) 100%)",
-          }}
-        >
-          <img
-            src="/assets/editorial/hero-workspace.jpg"
-            alt="Sunlit Indian business counter desk background"
-            width={1344}
-            height={756}
-            loading="eager"
-            className="w-full h-full object-cover object-center"
-          />
-        </div>
-
-        {/* Mobile subtle pixel scatter along lower seamless fade */}
-        <svg
-          className="block lg:hidden absolute inset-0 w-full h-full"
-          viewBox="0 0 600 1000"
-          preserveAspectRatio="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          {Array.from({ length: 24 }).map((_, i) => {
-            const x = ((i * 79 + 31) % 560);
-            const y = 730 + ((i * 43 + 11) % 210);
-            return (
-              <rect
-                key={`px-m-${i}`}
-                x={x}
-                y={y}
-                width={14}
-                height={14}
-                fill="#f3efe6"
-                fillOpacity={Number((0.18 + ((i % 4) * 0.14)).toFixed(2))}
-              />
-            );
-          })}
-        </svg>
-
-        <div className="grain-overlay absolute inset-0 opacity-10 mix-blend-multiply" />
+        {/* Mobile Dark Backdrop Overlay for sharp readable text contrast over the photo */}
+        <div className="block lg:hidden absolute inset-0 bg-[linear-gradient(180deg,rgba(23,23,21,0.72)_0%,rgba(23,23,21,0.68)_65%,rgba(23,23,21,0.52)_100%)]" />
       </div>
 
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 md:px-[clamp(24px,5vw,72px)] pt-10 md:pt-16 pb-20 sm:pb-32 md:pb-40 grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(340px,0.92fr)] gap-10 lg:gap-12 items-center min-h-[clamp(620px,-76px+94svh,840px)]">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[clamp(24px,5vw,72px)] pt-3 sm:pt-8 md:pt-14 pb-14 sm:pb-24 md:pb-36 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] gap-8 lg:gap-12 items-start lg:items-center lg:min-h-[clamp(620px,-76px+94svh,840px)]">
         {/* Left Copy Column */}
         <div className="max-w-[740px] min-w-0">
-          <p className="mb-4 text-[14.5px] md:text-[15px] font-semibold text-[#171715] inline-flex items-center gap-2">
-            <span className="inline-block w-2 h-2 bg-[#00ad68] border border-[#171715]" aria-hidden="true" />
+          <p className="mb-4 text-[14.5px] md:text-[15px] font-semibold text-[#fffdf8] lg:text-[#171715] inline-flex items-center gap-2">
+            <span className="inline-block w-2 h-2 bg-[#00ad68] border border-[#fffdf8] lg:border-[#171715]" aria-hidden="true" />
             Keep billing, stock and books together.
           </p>
 
           <h1
             id="home-title"
-            className="text-[clamp(42px,5vw,76px)] font-semibold tracking-[-0.06em] leading-[0.95] text-[#171715] text-balance m-0"
+            className="text-[clamp(42px,5vw,76px)] font-semibold tracking-[-0.06em] leading-[0.95] text-[#fffdf8] lg:text-[#171715] text-balance m-0"
           >
             GST billing, stock and books,{" "}
             <em className="font-serif italic font-medium tracking-[-0.03em]">
@@ -176,15 +103,15 @@ export function HeroSection() {
             <span className="ml-[0.04em]">.</span>
           </h1>
 
-          <p className="mt-5 max-w-[29em] text-[clamp(16.5px,1.4vw,19px)] leading-[1.5] text-[#171715]/90 text-pretty">
+          <p className="mt-5 max-w-[29em] text-[clamp(16.5px,1.4vw,19px)] leading-[1.5] text-[#fffdf8]/95 lg:text-[#171715]/90 text-pretty">
             Create <strong>GST invoices</strong>, run <strong>counter billing</strong>, track <strong>godown stock</strong>, and balance books in one workspace. Start locally with <strong>Billify OFFLINE</strong> or join the <strong>Billify CLOUD</strong> waitlist.
           </p>
 
-          {/* Primary + Secondary CTAs */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          {/* Primary + Secondary CTAs (fit in 1 line on mobile, matched equal widths on all viewports) */}
+          <div className="mt-8 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3">
             <Link
               href="/download"
-              className="relative inline-flex items-center justify-center gap-2.5 min-h-[50px] px-5 border border-[#171715] bg-[#171715] text-[#fffdf8] text-[14.5px] font-bold transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#00ad68]"
+              className="relative inline-flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-[202px] min-h-[48px] sm:min-h-[50px] px-2.5 sm:px-4 border border-[#fffdf8]/45 lg:border-[#171715] bg-[#171715] text-[#fffdf8] text-[13px] sm:text-[14.5px] font-bold transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#00ad68] whitespace-nowrap"
             >
               <img
                 src="/icons/32x32.png"
@@ -192,10 +119,10 @@ export function HeroSection() {
                 width={18}
                 height={18}
                 aria-hidden="true"
-                className="w-[18px] h-[18px] object-contain"
+                className="w-4 h-4 sm:w-[18px] sm:h-[18px] object-contain shrink-0"
               />
-              Download
-              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#00ad68] text-[#171715] font-bold">
+              <span>Download</span>
+              <span className="font-mono text-[8.5px] leading-none px-1.5 py-[2px] rounded bg-[#fffdf8] text-[#171715] font-bold shrink-0">
                 v0.1.0
               </span>
               <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-visible">
@@ -203,13 +130,13 @@ export function HeroSection() {
                 <i className="cta-star absolute top-0 left-[38%] text-[11px] not-italic opacity-0" style={{ "--dx": "-4px", "--rot": "-6deg", animationDelay: "0.76s" } as React.CSSProperties}>⭐</i>
                 <i className="cta-star absolute top-[2px] left-[66%] text-[18px] not-italic opacity-0" style={{ "--dx": "6px", "--rot": "8deg", animationDelay: "1.02s" } as React.CSSProperties}>⭐</i>
                 <i className="cta-star absolute top-[3px] left-[88%] text-[11px] not-italic opacity-0" style={{ "--dx": "14px", "--rot": "20deg", animationDelay: "1.28s" } as React.CSSProperties}>⭐</i>
-                <em className="cta-score absolute -top-1.5 left-1/2 text-[#171715] text-[15px] not-italic font-extrabold opacity-0 whitespace-nowrap" style={{ textShadow: "0 1px rgba(255,253,248,0.9)" }}>Local-first · ₹0 lock-in</em>
+                <em className="cta-score absolute -top-1.5 left-1/2 text-[#fffdf8] lg:text-[#171715] text-[15px] not-italic font-extrabold opacity-0 whitespace-nowrap" style={{ textShadow: "0 1px rgba(23,23,21,0.5)" }}>Local-first · ₹0 lock-in</em>
               </span>
             </Link>
 
             <Link
               href="/wally"
-              className="inline-flex items-center justify-center gap-2.5 min-h-[50px] pl-3 pr-4 border border-[#171715] bg-[#ffe79c] text-[#171715] text-[14.5px] font-bold transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#ef82bb]"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-[202px] min-h-[48px] sm:min-h-[50px] px-2.5 sm:px-3.5 border border-[#171715] bg-[#ffe79c] text-[#171715] text-[13px] sm:text-[14.5px] font-bold transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#ef82bb] whitespace-nowrap"
             >
               <img
                 src="/assets/wally/wally-icon.jpg"
@@ -217,25 +144,25 @@ export function HeroSection() {
                 width={26}
                 height={26}
                 aria-hidden="true"
-                className="w-[26px] h-[26px] rounded-full object-cover"
+                className="w-5 h-5 sm:w-[26px] sm:h-[26px] rounded-full object-cover shrink-0"
               />
               <span>Meet Wally AI</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
         </div>
 
-        {/* Right Product Tour Stage: Real Windows Document-to-Books Flow + Android Preview Pill */}
-        <div className="relative min-w-0">
+        {/* Right Product Tour Stage (desktop only; hidden in mobile screens) */}
+        <div className="hidden lg:block relative min-w-0 w-full">
           <div className="rounded-2xl border border-[#171715] bg-[#fffdf8] shadow-[0_2px_4px_rgba(23,23,21,0.08),0_22px_48px_rgba(23,23,21,0.16)] overflow-hidden">
             {/* Window Title Bar */}
             <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[#171715]/20 bg-[#f3efe6]">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full border border-[#171715] bg-[#f36b50]" aria-hidden="true" />
-                <span className="w-2.5 h-2.5 rounded-full border border-[#171715] bg-[#ffc51b]" aria-hidden="true" />
-                <span className="w-2.5 h-2.5 rounded-full border border-[#171715] bg-[#00ad68]" aria-hidden="true" />
-                <span className="ml-2 font-mono text-[10.5px] text-[#615e57] truncate">
-                  billify-desktop · OFFLINE · FY 2026-27
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="w-2.5 h-2.5 rounded-full border border-[#171715] bg-[#f36b50] shrink-0" aria-hidden="true" />
+                <span className="w-2.5 h-2.5 rounded-full border border-[#171715] bg-[#ffc51b] shrink-0" aria-hidden="true" />
+                <span className="w-2.5 h-2.5 rounded-full border border-[#171715] bg-[#00ad68] shrink-0" aria-hidden="true" />
+                <span className="ml-1.5 font-mono text-[10.5px] text-[#615e57] truncate">
+                  OFFLINE · FY 2026-27
                 </span>
               </div>
               <span className="font-mono text-[9.5px] font-bold px-2 py-0.5 rounded-full border border-[#171715] bg-[#9ddcf6] text-[#171715] shrink-0">
@@ -323,7 +250,7 @@ export function HeroSection() {
       </div>
 
       {/* Signature Stacked Outcome Card (hey wally, ...) */}
-      <div className="relative z-20 mx-auto w-[min(560px,calc(100%-32px))] -mt-10 sm:-mt-16 md:-mt-20 mb-8 md:mb-10">
+      <div className="relative z-20 mx-auto w-[min(560px,calc(100%-32px))] pt-6 lg:pt-0 -mt-2 sm:-mt-10 lg:-mt-20 mb-8 md:mb-10">
         {reducedMotion ? (
           <div
             role="group"

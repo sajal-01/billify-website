@@ -171,13 +171,13 @@ export function WallyCommandSimulator({
                   setActiveIdx(idx);
                   setPromptInput(item.prompt);
                 }}
-                className={`shrink-0 w-[64vw] snap-start sm:w-full text-center cursor-pointer rounded-xl border p-3.5 transition-all flex flex-col items-center justify-between ${
+                className={`shrink-0 w-[64vw] snap-start sm:w-full text-left cursor-pointer rounded-xl border p-3.5 transition-all flex flex-col items-start justify-between ${
                   active
                     ? `border-[#171715] ${item.accent} shadow-[3px_3px_0_#171715]`
                     : "border-[#171715]/20 bg-[#fffdf8] hover:border-[#171715]"
                 }`}
               >
-                <div className="flex items-center justify-center gap-1.5 mb-1.5">
+                <div className="flex items-center justify-start gap-1.5 mb-1.5 w-full">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#171715]">
                     {item.chip}
                   </span>

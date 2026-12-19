@@ -233,10 +233,17 @@ export function SiteHeader() {
       {/* Mobile & Tablet Header Actions + Full-Screen Overlay Drawer */}
       <div className="flex lg:hidden items-center gap-2">
         <Link
-          href="/download"
-          className="inline-flex items-center gap-1 min-h-[40px] px-3 text-[13px] font-bold border border-[#171715] bg-[#171715] text-[#fffdf8]"
+          href="/wally"
+          className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-full border border-[#171715] bg-[#fffdf8] text-[#171715] text-[12.5px] sm:text-[13px] font-bold whitespace-nowrap shadow-[2px_2px_0_#171715] hover:bg-[#ffe79c] transition-colors"
         >
-          Download
+          <img
+            src="/assets/wally/wally-icon.jpg"
+            alt="Wally AI mascot"
+            width={18}
+            height={18}
+            className="w-[18px] h-[18px] rounded-full object-cover shrink-0"
+          />
+          <span>Meet Wally</span>
         </Link>
         <button
           type="button"
