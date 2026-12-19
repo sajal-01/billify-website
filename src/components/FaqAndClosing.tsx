@@ -44,7 +44,7 @@ export function FaqAndClosing() {
         </div>
       </section>
 
-      {/* Vibrant Editorial Closing + Launch Updates / Demo Form */}
+      {/* Vibrant Editorial Closing + Launch Updates Form */}
       <section
         id="get-started"
         aria-labelledby="closing-title"
@@ -68,7 +68,7 @@ export function FaqAndClosing() {
         <div className="max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_minmax(340px,490px)] gap-10 lg:gap-12 items-center">
           <div>
             <p className="font-mono text-[11px] font-bold tracking-[0.13em] uppercase mb-5 before:content-['■'] before:mr-2 before:text-[7px] before:align-[2px]">
-              LAUNCH UPDATES &amp; DEMOS
+              LAUNCH UPDATES &amp; EARLY ACCESS
             </p>
             <h2
               id="closing-title"
@@ -78,7 +78,7 @@ export function FaqAndClosing() {
               <em className="font-serif italic font-normal block mt-1">Locally first.</em>
             </h2>
             <p className="mt-5 text-[16.5px] md:text-[18px] font-medium max-w-[460px] leading-[1.45]">
-              Download the offline demo starter pack now, request a guided walkthrough, or join the Billify CLOUD waitlist for shared multi-branch sync.
+              Download the offline starter pack now, request a guided walkthrough, or join the Billify CLOUD waitlist for shared multi-branch sync.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
@@ -98,8 +98,6 @@ export function FaqAndClosing() {
               <span><b>v0.1.0</b> baseline e08682d</span>
               <span className="w-px h-3.5 bg-[#171715]/30" aria-hidden="true" />
               <span><b>2</b> editions: OFFLINE &amp; CLOUD</span>
-              <span className="w-px h-3.5 bg-[#171715]/30" aria-hidden="true" />
-              <span><b>9</b> Indian workflows in deck</span>
             </div>
           </div>
 

@@ -1,10 +1,45 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { WallyPersonalityBanner } from "./WallyPersonalityBanner";
 import { WallyCommandSimulator } from "./WallyCommandSimulator";
 
+const CAPABILITY_CHIPS = [
+  { name: "Lookups", bg: "bg-[#cdebfa]", desc: "Live party balances, invoices & godown stock" },
+  { name: "Drafts", bg: "bg-[#ffe79c]", desc: "Human-confirmed GST quotes, bills & receipts" },
+  { name: "Tax Engine", bg: "bg-[#d5f5e5]", desc: "468 verified tests; deterministic tax math" },
+  { name: "9 Languages", bg: "bg-[#f7c5df]", desc: "Hindi, Bengali, Tamil, Telugu & more planned" },
+];
+
 export function WallySpotlightSection() {
+  const stripRef = useRef<HTMLDivElement>(null);
+  const touchPauseUntilRef = useRef<number>(0);
+  const [mobileIdx, setMobileIdx] = useState(0);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) return;
+
+    const timer = window.setInterval(() => {
+      if (window.innerWidth >= 640) return;
+      if (Date.now() < touchPauseUntilRef.current) return;
+      setMobileIdx((prev) => {
+        const next = (prev + 1) % CAPABILITY_CHIPS.length;
+        const container = stripRef.current;
+        if (container && container.children[next]) {
+          const target = container.children[next] as HTMLElement;
+          container.scrollTo({
+            left: Math.max(0, target.offsetLeft - container.offsetLeft),
+            behavior: "smooth",
+          });
+        }
+        return next;
+      });
+    }, 2600);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <section
       id="wally-spotlight"
@@ -37,17 +72,19 @@ export function WallySpotlightSection() {
           />
         </div>
 
-        {/* 4 Capability Cards with Bigger Headings */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[
-            { name: "Lookups", bg: "bg-[#cdebfa]", desc: "Live party balances, invoices & godown stock" },
-            { name: "Drafts", bg: "bg-[#ffe79c]", desc: "Human-confirmed GST quotes, bills & receipts" },
-            { name: "Tax Engine", bg: "bg-[#d5f5e5]", desc: "468 verified tests; deterministic tax math" },
-            { name: "9 Languages", bg: "bg-[#f7c5df]", desc: "Hindi, Bengali, Tamil, Telugu & more planned" },
-          ].map((chip) => (
+        {/* 4 Capability Cards — mobile auto horizontal strip showing first + 1/3rd next card, scrollbar hidden */}
+        <div
+          ref={stripRef}
+          data-active-chip={mobileIdx}
+          onTouchStart={() => {
+            touchPauseUntilRef.current = Date.now() + 6000;
+          }}
+          className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-1.5 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-4"
+        >
+          {CAPABILITY_CHIPS.map((chip) => (
             <div
               key={chip.name}
-              className={`rounded-2xl border-2 border-[#171715] ${chip.bg} p-5 flex flex-col justify-between shadow-[4px_4px_0_#171715]`}
+              className={`shrink-0 w-[64vw] snap-start sm:w-auto rounded-2xl border-2 border-[#171715] ${chip.bg} p-5 flex flex-col justify-between shadow-[4px_4px_0_#171715]`}
             >
               <h3 className="text-[22px] sm:text-[25px] font-bold tracking-[-0.03em] leading-tight text-[#171715] m-0">
                 {chip.name}
@@ -59,7 +96,7 @@ export function WallySpotlightSection() {
           ))}
         </div>
 
-        {/* Autoplay Interactive Wally Command Preview Demo */}
+        {/* Autoplay Interactive Wally Command Preview */}
         <WallyCommandSimulator autoPlay={true} showFullPageButton={false} />
       </div>
     </section>

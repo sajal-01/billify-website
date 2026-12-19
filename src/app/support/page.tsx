@@ -4,16 +4,16 @@ import { PixelArrow } from "@/components/PixelIcons";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Support & Demo Requests",
+  title: "Support & Launch Requests",
   description:
-    "Request a Billify OFFLINE demo, join the Billify CLOUD waitlist, or review hardware and GST preparation guidance.",
+    "Get Billify OFFLINE setup assistance, join the Billify CLOUD waitlist, or review hardware and GST preparation guidance.",
   path: "/support",
 });
 
 export default function SupportPage() {
   return (
     <SubpageShell
-      eyebrow="SUPPORT & DEMOS"
+      eyebrow="SUPPORT & ONBOARDING"
       title="Talk to the team"
       emphasis="behind Billify"
       subtitle="Request a walkthrough of GST billing, counter POS, multi-godown stock, construction RA billing, or IMS V2.0 reconciliation."
@@ -22,9 +22,9 @@ export default function SupportPage() {
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="rounded-2xl border border-[#171715] bg-[#fffdf8] p-6">
-          <h2 className="text-[20px] font-bold mb-2">Request a Guided Demo or Waitlist Slot</h2>
+          <h2 className="text-[20px] font-bold mb-2">Request Guided Onboarding or Waitlist Slot</h2>
           <p className="text-[14px] text-[#615e57] leading-[1.5]">
-            Use the short Launch Updates &amp; Demo form on the homepage. Please do not upload GSTIN certificates, customer lists, or financial files on marketing forms.
+            Use the short Launch Updates form on the homepage. Please do not upload GSTIN certificates, customer lists, or financial files on marketing forms.
           </p>
           <Link
             href="/#get-started"

@@ -375,7 +375,7 @@ export const WORKFLOW_DEMOS: WorkflowStepDemo[] = [
     headline: "Scan, split tender, and print",
     emphasis: "without waiting on Wi-Fi.",
     wallyAsk: "Counter till #1: scan 2 items, accept ₹1,500 cash + ₹980 UPI, print 80 mm bill, or issue a return.",
-    badgeNote: "SAMPLE DEMO DATA · OFFLINE ENGINE",
+    badgeNote: "SAMPLE PREVIEW · OFFLINE ENGINE",
     periph: "also in counter flow: hold & recall carts · authorized price edit · retry-safe posting",
   },
   {
@@ -386,7 +386,7 @@ export const WORKFLOW_DEMOS: WorkflowStepDemo[] = [
     headline: "Order to partial challan",
     emphasis: "and balance tracking.",
     wallyAsk: "Convert 60% of SO-1042 to a delivery challan now, invoice shipped units, and keep remaining qty open.",
-    badgeNote: "SAMPLE DEMO DATA · NO DOUBLE STOCK MOVE",
+    badgeNote: "SAMPLE PREVIEW · NO DOUBLE STOCK MOVE",
     periph: "also tracked: party-item prices · godown stock ledger · payment allocation",
   },
   {
@@ -397,7 +397,7 @@ export const WORKFLOW_DEMOS: WorkflowStepDemo[] = [
     headline: "Match purchase books",
     emphasis: "for CA review.",
     wallyAsk: "Import IMS Offline Utility V2.0 JSON, flag tax mismatches against Purchase Register, and export 7-sheet recon.",
-    badgeNote: "SAMPLE DEMO DATA · MANUAL PORTAL UPLOAD",
+    badgeNote: "SAMPLE PREVIEW · MANUAL PORTAL UPLOAD",
     periph: "supports: IMS V2.0 JSON · Purchase Register v2.4 · GSTR-1 V2.2 CSVs · GSTR-3B working tables",
   },
   {
@@ -408,7 +408,7 @@ export const WORKFLOW_DEMOS: WorkflowStepDemo[] = [
     headline: "Running-account bills",
     emphasis: "with retention & BOQ.",
     wallyAsk: "Bill RA-04 for Metro Depot Civil Package: cumulative BOQ qty, 5% retention, advance recovery, GST on gross.",
-    badgeNote: "SAMPLE DEMO DATA · NO STOCK MOVEMENT",
+    badgeNote: "SAMPLE PREVIEW · NO STOCK MOVEMENT",
     periph: "dedicated layout · project & work-order filters · variation handling · ledger posting",
   },
   {
@@ -458,7 +458,7 @@ export const EDITIONS: EditionCard[] = [
       "**Encrypted `.billify` backups** — staged restore + portable ZIP export.",
       "**Manual GST exports** — GSTR-1 V2.2 CSVs, IMS JSON & NIC e-Invoice JSON.",
     ],
-    ctaPrimary: "Download OFFLINE Demo (v0.1.0)",
+    ctaPrimary: "Download OFFLINE (v0.1.0)",
     ctaHref: "/download",
     ctaSecondary: "Explore OFFLINE specs",
     ctaSecondaryHref: "/offline",

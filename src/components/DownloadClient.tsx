@@ -13,7 +13,6 @@ import {
   RotateCcw,
   ExternalLink,
   AlertCircle,
-  Sparkles,
 } from "lucide-react";
 
 type PlatformKey = "windows" | "android" | "macos" | "linux";
@@ -39,7 +38,7 @@ const PLATFORMS: Record<PlatformKey, PlatformMeta> = {
     arch: "Windows 10 / 11 · x64 · v0.1.0",
     badge: "SUPPORTED DESKTOP BASELINE",
     badgeBg: "bg-[#d5f5e5]",
-    headline: "Billify OFFLINE — Windows Demo Starter Kit & Build Pack (v0.1.0)",
+    headline: "Billify OFFLINE — Windows Starter Kit & Build Pack (v0.1.0)",
     detail:
       "Detected Windows. Includes the v0.1.0 offline starter kit, verified baseline manifest (commit e08682d), local Tauri build steps, and direct GitHub Releases link.",
     downloadUrl: "/downloads/billify-v0.1.0-demo-starter-kit.zip",
@@ -106,8 +105,7 @@ function detectOS(): PlatformKey {
   return "windows";
 }
 
-export function DownloadClient() {
-  const [detectedPlatform, setDetectedPlatform] = useState<PlatformKey>("windows");
+export function DownloadClient({ children }: { children?: React.ReactNode }) {
   const [activePlatform, setActivePlatform] = useState<PlatformKey>("windows");
   const [secondsLeft, setSecondsLeft] = useState<number>(5);
   const [autoActive, setAutoActive] = useState<boolean>(true);
@@ -116,7 +114,6 @@ export function DownloadClient() {
 
   useEffect(() => {
     const os = detectOS();
-    setDetectedPlatform(os);
     setActivePlatform(os);
   }, []);
 
@@ -163,25 +160,32 @@ export function DownloadClient() {
   const progressPct = Math.min(100, Math.max(0, ((5 - secondsLeft) / 5) * 100));
 
   return (
-    <section
-      aria-labelledby="download-stage-title"
-      className="rounded-[24px] border border-[#171715] bg-[#fffdf8] overflow-hidden shadow-[6px_6px_0_#171715]"
-    >
-      {/* Top Bar: Device Auto-Detection Strip */}
-      <div className="px-6 py-3.5 border-b border-[#171715] bg-[#cdebfa] flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-[13px] font-bold text-[#171715]">
-          <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>
-            Detected device: <u className="underline-offset-4">{PLATFORMS[detectedPlatform].label}</u> — Auto-promoted for you
-          </span>
-        </div>
-        <span className="font-mono text-[10px] font-bold px-2.5 py-1 rounded-full border border-[#171715] bg-[#fffdf8] text-[#171715]">
-          RELEASE BASELINE v0.1.0 · COMMIT e08682d
-        </span>
-      </div>
+    <div className="bg-[#f3efe6] text-[#171715]">
+      <section className="border-b border-[#171715] relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="grain-overlay absolute inset-0 opacity-20 mix-blend-multiply pointer-events-none"
+        />
+        <div className="relative z-10 max-w-[1260px] mx-auto px-5 md:px-[clamp(22px,5vw,80px)] py-12 md:py-16">
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <span className="font-mono text-[11px] font-bold tracking-[0.13em] uppercase before:content-['■'] before:mr-2 before:text-[7px]">
+              INSTALLER HUB
+            </span>
+            <span className="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-[#171715] bg-[#b7e8d0]">
+              v0.1.0
+            </span>
+          </div>
 
-      {/* Part 1: Auto 5-Second Countdown + Manual Download Control */}
-      <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <h1 className="text-[clamp(36px,4.5vw,66px)] font-semibold tracking-[-0.055em] leading-[0.96] max-w-[18ch] text-balance m-0">
+            Download Billify{" "}
+            <em className="font-serif italic font-medium">OFFLINE</em>
+          </h1>
+
+          {/* Primary Download & Automatic 5-Second Timer Stage in Hero */}
+          <div
+            aria-labelledby="download-stage-title"
+            className="mt-8 rounded-[24px] border border-[#171715] bg-[#fffdf8] p-6 sm:p-8 shadow-[6px_6px_0_#171715] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+          >
         <div className="lg:col-span-7 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className={`font-mono text-[10px] font-bold px-2.5 py-1 rounded-full border border-[#171715] ${current.badgeBg}`}>
@@ -311,10 +315,16 @@ export function DownloadClient() {
             </div>
           </div>
         </div>
-      </div>
+          </div>
+        </div>
+      </section>
 
-      {/* Part 2 (Same Section): Rest of Platform Versions + Direct GitHub Links */}
-      <div className="border-t border-[#171715] bg-[#f3efe6]/55 p-6 sm:p-8 space-y-5">
+      {/* Part 2: Rest of Platform Versions + Direct GitHub Links */}
+      <div className="max-w-[1260px] mx-auto px-5 md:px-[clamp(22px,5vw,80px)] py-12 md:py-16 space-y-8">
+        <section
+          aria-label="All Supported and Planned Platform Builds"
+          className="rounded-[24px] border border-[#171715] bg-[#fffdf8] p-6 sm:p-8 space-y-5 shadow-[6px_6px_0_#171715]"
+        >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-[18px] font-bold tracking-[-0.02em] m-0 text-[#171715]">
@@ -339,8 +349,8 @@ export function DownloadClient() {
                 key={plat.key}
                 className={`rounded-xl border border-[#171715] p-4 flex flex-col justify-between transition-all ${
                   isSelected
-                    ? "bg-[#fffdf8] shadow-[4px_4px_0_#171715]"
-                    : "bg-[#fffdf8]/75 hover:bg-[#fffdf8]"
+                    ? "bg-[#d5f5e5] shadow-[4px_4px_0_#171715]"
+                    : "bg-[#f3efe6]/55 hover:bg-[#fffdf8]"
                 }`}
               >
                 <div>
@@ -349,11 +359,6 @@ export function DownloadClient() {
                       <IconComp className="w-4 h-4" aria-hidden="true" />
                       {plat.label}
                     </span>
-                    {plat.key === detectedPlatform && (
-                      <span className="font-mono text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#00ad68] text-[#171715] border border-[#171715]">
-                        YOUR OS
-                      </span>
-                    )}
                   </div>
                   <p className="font-mono text-[10.5px] text-[#615e57] m-0 mb-3">{plat.arch}</p>
                 </div>
@@ -364,7 +369,7 @@ export function DownloadClient() {
                     className={`cursor-pointer flex-1 py-1.5 px-2.5 rounded-lg border border-[#171715] text-[12px] font-bold transition-colors ${
                       isSelected
                         ? "bg-[#00ad68] text-[#171715] shadow-[2px_2px_0_#171715]"
-                        : "bg-[#f3efe6] text-[#171715] hover:bg-[#cdebfa]"
+                        : "bg-[#fffdf8] text-[#171715] hover:bg-[#cdebfa]"
                     }`}
                   >
                     {isSelected ? "Active above" : "Select & Download"}
@@ -376,7 +381,7 @@ export function DownloadClient() {
         </div>
 
         {/* GitHub Releases & Source Code Links Strip inside the same section */}
-        <div className="rounded-xl border border-[#171715] bg-[#fffdf8] p-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="rounded-xl border border-[#171715] bg-[#f3efe6]/55 p-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl border border-[#171715] bg-[#ffe79c] grid place-items-center shrink-0">
               <Github className="w-5 h-5 text-[#171715]" aria-hidden="true" />
@@ -412,13 +417,16 @@ export function DownloadClient() {
               href="https://github.com/sajal-01/billify"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#171715] bg-[#f3efe6] text-[#171715] text-[12.5px] font-bold hover:bg-[#cdebfa]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#171715] bg-[#fffdf8] text-[#171715] text-[12.5px] font-bold hover:bg-[#cdebfa]"
             >
               GitHub Repo <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>
+        </section>
+
+        {children}
       </div>
-    </section>
+    </div>
   );
 }

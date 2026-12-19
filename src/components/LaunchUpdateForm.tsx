@@ -7,7 +7,6 @@ import { PixelArrow } from "./PixelIcons";
 export function LaunchUpdateForm() {
   const [email, setEmail] = useState("");
   const [businessType, setBusinessType] = useState("Retail / Counter");
-  const [edition, setEdition] = useState<"OFFLINE" | "CLOUD">("OFFLINE");
   const [device, setDevice] = useState<"Windows" | "Android">("Windows");
   const [useCase, setUseCase] = useState("");
   const [consent, setConsent] = useState(false);
@@ -23,7 +22,7 @@ export function LaunchUpdateForm() {
       return;
     }
     if (!consent) {
-      setErrorMsg("Please confirm consent so we can send launch updates or demo follow-up.");
+      setErrorMsg("Please confirm consent so we can send launch updates and release notifications.");
       return;
     }
 
@@ -38,10 +37,10 @@ export function LaunchUpdateForm() {
             REQUEST RECORDED
           </span>
           <h3 className="text-[22px] font-bold tracking-[-0.03em] m-0">
-            You’re on the Billify {edition} list.
+            You’re on the Billify updates list.
           </h3>
           <p className="text-[14px] text-[#615e57] leading-[1.45] m-0">
-            Recorded preference for <b>{businessType}</b> on <b>{device}</b> ({email}). Our release owner follows up directly once signed builds or demo slots open.
+            Recorded preference for <b>{businessType}</b> on <b>{device}</b> ({email}). Our release owner follows up directly once signed builds or early-access slots open.
           </p>
           <button
             type="button"
@@ -57,10 +56,10 @@ export function LaunchUpdateForm() {
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate aria-label="Billify launch updates and demo request" className="grid gap-3.5">
+        <form onSubmit={handleSubmit} noValidate aria-label="Billify launch updates request" className="grid gap-3.5">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-[18px] font-bold tracking-[-0.02em] m-0">
-              Get launch updates / Request demo
+              Get launch updates
             </h3>
             <img src="/icons/32x32.png" alt="" width={24} height={24} aria-hidden="true" />
           </div>
@@ -78,7 +77,7 @@ export function LaunchUpdateForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="accounts@yourbusiness.in"
-              className="w-full min-h-[44px] px-3 rounded-lg border border-[#171715]/40 bg-white text-[14px] focus:border-[#171715] focus:outline-none"
+              className="w-full min-h-[44px] px-3 rounded-lg border border-[#171715]/40 bg-white text-[16px] focus:border-[#171715] focus:outline-none"
             />
           </div>
 
@@ -92,7 +91,7 @@ export function LaunchUpdateForm() {
                 name="businessType"
                 value={businessType}
                 onChange={(e) => setBusinessType(e.target.value)}
-                className="w-full min-h-[44px] px-2.5 rounded-lg border border-[#171715]/40 bg-white text-[13.5px]"
+                className="w-full min-h-[44px] px-2.5 rounded-lg border border-[#171715]/40 bg-white text-[16px]"
               >
                 <option>Retail / Counter</option>
                 <option>Wholesale / Distribution</option>
@@ -112,39 +111,13 @@ export function LaunchUpdateForm() {
                 name="device"
                 value={device}
                 onChange={(e) => setDevice(e.target.value as "Windows" | "Android")}
-                className="w-full min-h-[44px] px-2.5 rounded-lg border border-[#171715]/40 bg-white text-[13.5px]"
+                className="w-full min-h-[44px] px-2.5 rounded-lg border border-[#171715]/40 bg-white text-[16px]"
               >
                 <option value="Windows">Windows Desktop</option>
                 <option value="Android">Android (Planned updates)</option>
               </select>
             </div>
           </div>
-
-          <fieldset className="m-0 p-0 border-0">
-            <legend className="text-[12px] font-bold mb-1.5">Intended edition</legend>
-            <div className="grid grid-cols-2 gap-2">
-              {(["OFFLINE", "CLOUD"] as const).map((ed) => (
-                <label
-                  key={ed}
-                  className={`flex items-center gap-2 min-h-[42px] px-3 rounded-lg border cursor-pointer text-[13px] font-bold ${
-                    edition === ed
-                      ? "border-[#171715] bg-[#cdebfa]"
-                      : "border-[#171715]/30 bg-white"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="edition"
-                    value={ed}
-                    checked={edition === ed}
-                    onChange={() => setEdition(ed)}
-                    className="accent-[#171715]"
-                  />
-                  Billify {ed}
-                </label>
-              ))}
-            </div>
-          </fieldset>
 
           <div>
             <label htmlFor="lead-usecase" className="block text-[12px] font-bold mb-1">
@@ -158,7 +131,7 @@ export function LaunchUpdateForm() {
               value={useCase}
               onChange={(e) => setUseCase(e.target.value)}
               placeholder="e.g. Multi-godown billing, IMS recon, RA bills"
-              className="w-full min-h-[42px] px-3 rounded-lg border border-[#171715]/40 bg-white text-[13.5px]"
+              className="w-full min-h-[42px] px-3 rounded-lg border border-[#171715]/40 bg-white text-[16px]"
             />
           </div>
 
@@ -170,7 +143,7 @@ export function LaunchUpdateForm() {
               className="mt-0.5 accent-[#171715] shrink-0"
             />
             <span>
-              Send me Billify launch updates or demo follow-up. No GSTINs or financial files are collected here. See{" "}
+              Send me Billify launch updates and release notifications. No GSTINs or financial files are collected here. See{" "}
               <Link href="/privacy" className="underline text-[#171715]">Privacy</Link>.
             </span>
           </label>
@@ -185,7 +158,7 @@ export function LaunchUpdateForm() {
             type="submit"
             className="min-h-[48px] px-5 border border-[#171715] bg-[#171715] text-[#fffdf8] text-[14px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#4285f4]"
           >
-            {edition === "OFFLINE" ? "Get Windows / offline updates" : "Join the Cloud waitlist"}
+            Keep me updated!
             <PixelArrow size={12} />
           </button>
         </form>

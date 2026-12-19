@@ -175,7 +175,7 @@ export function TrustFlapGrid() {
           className="inline-flex items-center gap-2 min-h-[44px] px-5 border border-[#171715] bg-[#fffdf8] text-[13.5px] font-bold cursor-pointer transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#ffc51b]"
         >
           <FileText className="w-4 h-4" aria-hidden="true" />
-          Preview sample branded GST invoice (Demo data)
+          Preview sample branded GST invoice (Sample data)
         </button>
         <Link
           href="/tools"
@@ -206,7 +206,7 @@ export function TrustFlapGrid() {
         <div className="flex items-center justify-between gap-4 border-b border-[#171715] bg-[#f3efe6] px-5 py-4">
           <div>
             <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#615e57]">
-              SAMPLE PRINT LAYOUT · MODERN BANNER · DEMO DATA
+              SAMPLE PRINT LAYOUT · MODERN BANNER · SAMPLE DATA
             </span>
             <h2 id="sample-invoice-title" className="text-[19px] font-bold tracking-[-0.02em] m-0">
               Tax Invoice Preview (A4 PDF)
@@ -226,7 +226,7 @@ export function TrustFlapGrid() {
           <div className="rounded-xl border border-[#171715] p-4 bg-white grid gap-4">
             <div className="flex flex-wrap justify-between gap-4 border-b border-[#171715]/20 pb-3">
               <div>
-                <b className="text-[15px] block">Narmada Electricals &amp; Hardware (Demo)</b>
+                <b className="text-[15px] block">Narmada Electricals &amp; Hardware (Sample)</b>
                 <span className="text-[#615e57] block">GSTIN: 27AABCN9912K1Z8 · Maharashtra (27)</span>
               </div>
               <div className="text-right">

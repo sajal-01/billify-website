@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
 
-export const OG_IMAGE_ASSET = "/assets/editorial/og-share.jpg";
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://rootmantle.tech"
+).replace(/\/$/, "");
+
+export const OG_IMAGE_PATH = "/assets/editorial/og-share.jpg";
+export const OG_IMAGE_ABSOLUTE = `${SITE_URL}${OG_IMAGE_PATH}`;
 
 export const DEFAULT_OG_IMAGE = {
-  url: OG_IMAGE_ASSET,
+  url: OG_IMAGE_ABSOLUTE,
+  secureUrl: OG_IMAGE_ABSOLUTE,
   width: 1200,
   height: 630,
+  type: "image/jpeg",
   alt: "Billify — GST Billing, Counter POS, Multi-Godown Inventory & Wally AI",
 };
 
@@ -17,8 +24,8 @@ interface PageMetaOptions {
 }
 
 /**
- * Builds complete Next.js page metadata with canonical URL and full Open Graph /
- * Twitter social card fields so child routes never wipe parent `openGraph.images`.
+ * Builds complete Next.js page metadata using absolute `SITE_URL` (`rootmantle.tech`)
+ * so WhatsApp, X, LinkedIn, and crawlers always resolve `og:image` directly on-origin.
  */
 export function buildPageMetadata({
   title,
@@ -30,16 +37,18 @@ export function buildPageMetadata({
     ? `${title} | Billify`
     : "Billify | GST Billing, Stock & Accounting India";
 
+  const canonicalUrl = `${SITE_URL}${path === "/" ? "" : path}` || SITE_URL;
+
   return {
     ...(title ? { title } : {}),
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: canonicalUrl },
     ...(robots ? { robots } : {}),
     openGraph: {
       type: "website",
       locale: "en_IN",
       siteName: "Billify",
-      url: path,
+      url: canonicalUrl,
       title: fullTitle,
       description,
       images: [DEFAULT_OG_IMAGE],
@@ -48,7 +57,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [OG_IMAGE_ASSET],
+      images: [OG_IMAGE_ABSOLUTE],
     },
   };
 }

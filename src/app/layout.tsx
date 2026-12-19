@@ -1,10 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { WallyFloatingChat } from "@/components/WallyFloatingChat";
+import { DEFAULT_OG_IMAGE, OG_IMAGE_ABSOLUTE, SITE_URL } from "@/lib/seo";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#f3efe6",
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://billify.in"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Billify | GST Billing, Stock & Accounting India",
     template: "%s | Billify",
@@ -12,7 +21,7 @@ export const metadata: Metadata = {
   description:
     "Create GST invoices, run counter POS, track godown stock, and balance books offline-first. Use Billify OFFLINE today or join the CLOUD waitlist.",
   alternates: {
-    canonical: "/",
+    canonical: SITE_URL,
   },
   robots: {
     index: true,
@@ -31,26 +40,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "/",
+    url: SITE_URL,
     siteName: "Billify",
     title: "Billify | GST Billing, Stock & Accounting India",
     description:
       "Keep billing, stock and books together locally with Billify OFFLINE, or join the Billify CLOUD waitlist.",
-    images: [
-      {
-        url: "/assets/editorial/og-share.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Billify — GST Billing, Counter POS, Multi-Godown Inventory & Wally AI",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Billify | GST Billing, Stock & Accounting India",
     description:
       "GST billing, counter POS, multi-godown inventory, double-entry books, and Wally assistant in an offline-first workspace.",
-    images: ["/assets/editorial/og-share.jpg"],
+    images: [OG_IMAGE_ABSOLUTE],
   },
   icons: {
     icon: [
@@ -68,7 +70,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="light scroll-smooth">
+    <html
+      lang="en"
+      className="light scroll-smooth bg-[linear-gradient(180deg,#f3efe6_0%,#f3efe6_48%,#171715_48%,#171715_100%)]"
+    >
       <head>
         <link
           rel="preload"
@@ -85,7 +90,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="min-h-screen bg-[#f3efe6] text-[#171715] antialiased selection:bg-[#ffc51b] selection:text-[#171715]">
+      <body className="min-h-screen bg-[linear-gradient(180deg,#f3efe6_0%,#f3efe6_48%,#171715_48%,#171715_100%)] text-[#171715] antialiased selection:bg-[#ffc51b] selection:text-[#171715]">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#171715] focus:text-[#fffdf8] focus:font-bold"
@@ -93,10 +98,11 @@ export default function RootLayout({
           Skip to main content
         </a>
         <SiteHeader />
-        <main id="main-content" className="overflow-x-clip">
+        <main id="main-content" className="bg-[#f3efe6] overflow-x-clip">
           {children}
         </main>
         <SiteFooter />
+        <WallyFloatingChat />
       </body>
     </html>
   );

@@ -37,7 +37,7 @@ export function FooterSignupForm() {
           }}
           placeholder="owner@yourbusiness.in"
           autoComplete="email"
-          className="min-w-0 h-[42px] px-4 rounded-full bg-transparent text-white placeholder:text-[#fffdf8]/45 text-[14px] outline-none"
+          className="min-w-0 h-[42px] px-4 rounded-full bg-transparent text-white placeholder:text-[#fffdf8]/45 text-[16px] outline-none"
         />
         <button
           type="submit"

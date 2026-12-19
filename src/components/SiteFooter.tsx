@@ -90,7 +90,7 @@ export function SiteFooter() {
             Support
           </h3>
           <ul className="space-y-2 text-[13.5px] text-[#fffdf8]/75">
-            <li><Link href="/support" className="hover:text-white transition-colors">Support &amp; Demo</Link></li>
+            <li><Link href="/support" className="hover:text-white transition-colors">Support &amp; Help</Link></li>
             <li><Link href="/#get-started" className="hover:text-white transition-colors">Join Waitlist</Link></li>
             <li><a href="https://github.com/sajal-01/billify/releases" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">GitHub Releases</a></li>
           </ul>
@@ -156,7 +156,7 @@ export function SiteFooter() {
         <Link href="/release-notes" className="text-[#fffdf8]/70 hover:text-white shrink-0">Baseline e08682d</Link>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-5 md:px-[clamp(22px,5vw,80px)] py-6 text-[11.5px] text-[#fffdf8]/65">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-5 md:px-[clamp(22px,5vw,80px)] pt-6 pb-[max(2.25rem,calc(1.5rem+env(safe-area-inset-bottom)))] text-[11.5px] text-[#fffdf8]/65">
         <span>
           © 2026 Billify · Source baseline v0.1.0 (e08682d) · Dual-licensed (AGPL + Commercial)
         </span>

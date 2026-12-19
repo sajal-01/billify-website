@@ -13,8 +13,8 @@ const FIELD_BG: Record<AccentColor, string> = {
   pink: "bg-[#f295c4]",
 };
 
-export function WorkflowTheatre() {
-  const sectionRef = useRef<HTMLElement>(null);
+export function WorkflowTheatre({ embedded = false }: { embedded?: boolean }) {
+  const sectionRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [restartSeed, setRestartSeed] = useState(0);
   const [stopped, setStopped] = useState(false);
@@ -70,36 +70,19 @@ export function WorkflowTheatre() {
 
   const current = WORKFLOW_DEMOS[active];
 
-  return (
-    <section
+  const stageBox = (
+    <div
       ref={sectionRef}
-      id="workflows"
-      aria-labelledby="use-cases-title"
-      className="cv-auto border-b border-[#171715] bg-[#f3efe6] px-3 md:px-[clamp(12px,3vw,48px)] pt-[clamp(42px,5.4vw,76px)] pb-[clamp(70px,8vw,112px)]"
+      id={embedded ? "workflows" : undefined}
+      className={`border border-[#171715] bg-[#fffdf8] max-w-[1440px] mx-auto ${embedded ? "mt-10" : ""}`}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
     >
-      <div className="text-center max-w-[1040px] mx-auto mb-10">
-        <p className="font-mono text-[11px] font-bold tracking-[0.13em] uppercase mb-4 before:content-['■'] before:mr-2 before:text-[7px] before:align-[2px]">
-          WORKFLOW DEMOS
-        </p>
-        <h2
-          id="use-cases-title"
-          className="text-[clamp(34px,4vw,62px)] font-semibold tracking-[-0.055em] leading-[0.98] text-balance m-0"
-        >
-          See a transaction flow{" "}
-          <em className="font-serif italic font-medium">end to end</em>.
-        </h2>
-      </div>
-
-      <div
-        className="border border-[#171715] bg-[#fffdf8] max-w-[1440px] mx-auto"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
         {/* Tablist */}
         <div
           role="tablist"
-          aria-label="Billify workflow demonstrations"
-          className="border-b border-[#171715] flex md:grid md:grid-cols-5 overflow-x-auto scroll-smooth"
+          aria-label="Billify workflow previews"
+          className="no-scrollbar border-b border-[#171715] flex md:grid md:grid-cols-5 overflow-x-auto scroll-smooth"
         >
           {WORKFLOW_DEMOS.map((demo, idx) => {
             const isSelected = idx === active;
@@ -498,6 +481,31 @@ export function WorkflowTheatre() {
           </p>
         </div>
       </div>
+  );
+
+  if (embedded) {
+    return stageBox;
+  }
+
+  return (
+    <section
+      id="workflows"
+      aria-labelledby="use-cases-title"
+      className="cv-auto border-b border-[#171715] bg-[#f3efe6] px-3 md:px-[clamp(12px,3vw,48px)] pt-[clamp(42px,5.4vw,76px)] pb-[clamp(70px,8vw,112px)]"
+    >
+      <div className="text-center max-w-[1040px] mx-auto mb-10">
+        <p className="font-mono text-[11px] font-bold tracking-[0.13em] uppercase mb-4 before:content-['■'] before:mr-2 before:text-[7px] before:align-[2px]">
+          WORKFLOW PREVIEWS
+        </p>
+        <h2
+          id="use-cases-title"
+          className="text-[clamp(34px,4vw,62px)] font-semibold tracking-[-0.055em] leading-[0.98] text-balance m-0"
+        >
+          See a transaction flow{" "}
+          <em className="font-serif italic font-medium">end to end</em>.
+        </h2>
+      </div>
+      {stageBox}
     </section>
   );
 }

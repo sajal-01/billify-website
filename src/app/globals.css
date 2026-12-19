@@ -159,6 +159,14 @@ dialog::backdrop {
   background: transparent;
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Playful animation keyframes matching the existing design system */
 @keyframes cta-star {
   0% {
@@ -390,9 +398,6 @@ dialog::backdrop {
 .animate-marquee {
   animation: 42s linear infinite logo-marquee;
 }
-.marquee-wrap:hover .animate-marquee {
-  animation-play-state: paused;
-}
 .animate-card-arrive {
   animation: 0.46s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 0.11s) both card-arrive;
 }
@@ -501,32 +506,68 @@ dialog::backdrop {
   }
 }
 
-@keyframes mobile-line-sweep {
-  0% {
-    transform: scaleX(0);
-  }
-  100% {
-    transform: scaleX(1);
-  }
-}
-
 .mobile-nav-rise {
   position: relative;
   animation: 0.42s cubic-bezier(0.22, 1, 0.36, 1) both mobile-nav-rise;
   animation-delay: calc(var(--i, 0) * 38ms);
 }
 
-.mobile-nav-rise::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1.5px;
-  background: rgba(23, 23, 21, 0.16);
-  transform-origin: left center;
-  animation: 0.46s cubic-bezier(0.22, 1, 0.36, 1) both mobile-line-sweep;
-  animation-delay: calc(var(--i, 0) * 38ms + 60ms);
+@keyframes wally-response-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.965);
+    filter: blur(4px);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.008);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes wally-beam-sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 1;
+  }
+  75% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(105%);
+    opacity: 0.15;
+  }
+}
+
+@keyframes wally-badge-glint {
+  0% {
+    background-color: #ffe79c;
+    transform: scale(0.92);
+  }
+  55% {
+    background-color: #d5f5e5;
+    transform: scale(1.05);
+  }
+  100% {
+    background-color: #f3efe6;
+    transform: scale(1);
+  }
+}
+
+.wally-response-pop {
+  animation: 0.56s cubic-bezier(0.22, 1.22, 0.36, 1) both wally-response-pop;
+}
+.wally-beam-sweep {
+  animation: 1.05s cubic-bezier(0.22, 1, 0.36, 1) both wally-beam-sweep;
+}
+.wally-badge-glint {
+  animation: 0.72s cubic-bezier(0.22, 1, 0.36, 1) calc(0.32s + var(--i, 0) * 0.14s) both wally-badge-glint;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -534,7 +575,9 @@ dialog::backdrop {
   .animate-laser-sweep,
   .animate-soft-pulse,
   .mobile-nav-rise,
-  .mobile-nav-rise::after {
+  .wally-response-pop,
+  .wally-beam-sweep,
+  .wally-badge-glint {
     animation: none !important;
   }
   html {

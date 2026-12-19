@@ -31,9 +31,9 @@ export default function PrivacyPage() {
           </p>
         </section>
         <section>
-          <h2 className="text-[19px] font-bold mb-2">3. Website Waitlist &amp; Demo Forms</h2>
+          <h2 className="text-[19px] font-bold mb-2">3. Website Waitlist &amp; Update Forms</h2>
           <p className="text-[#615e57] m-0">
-            Launch update and demo forms collect only email, business type, intended edition/platform, and optional workflow notes—never GSTINs or financial documents.
+            Launch update and waitlist forms collect only email, business type, intended edition/platform, and optional workflow notes—never GSTINs or financial documents.
           </p>
         </section>
       </div>

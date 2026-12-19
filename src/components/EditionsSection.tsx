@@ -3,12 +3,9 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  CheckCircle2,
-  Pause,
-  Play,
-  ArrowLeftRight,
   HardDrive,
   Cloud,
+  ArrowUpDown,
 } from "lucide-react";
 import { EDITIONS, EDITION_COMPARISON } from "@/data/billify";
 import { PixelArrow } from "./PixelIcons";
@@ -16,14 +13,20 @@ import { useViewportRestart } from "@/lib/useViewportRestart";
 
 export function EditionsSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [hoveredId, setHoveredId] = useState<"offline" | "cloud" | null>(null);
   const [compIndex, setCompIndex] = useState(0);
   const [compPaused, setCompPaused] = useState(false);
   const [compManualPaused, setCompManualPaused] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragPct, setDragPct] = useState<number | null>(null);
   const [restartSeed, setRestartSeed] = useState(0);
+
+  const maxStep = EDITION_COMPARISON.length - 1; // 7 (for 8 total rings: 0..7)
 
   const handleViewportEnter = useCallback(() => {
     setCompIndex(0);
+    setDragPct(null);
     setCompManualPaused(false);
     setRestartSeed((s) => s + 1);
   }, []);
@@ -31,16 +34,75 @@ export function EditionsSection() {
   useViewportRestart(sectionRef, handleViewportEnter, 0.08);
 
   useEffect(() => {
-    if (compPaused || compManualPaused) return;
+    if (compPaused || compManualPaused || isDragging) return;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mq.matches) return;
     const timer = window.setInterval(() => {
       setCompIndex((prev) => (prev + 1) % EDITION_COMPARISON.length);
     }, 3500);
     return () => window.clearInterval(timer);
-  }, [compPaused, compManualPaused, restartSeed]);
+  }, [compPaused, compManualPaused, isDragging, restartSeed]);
+
+  const selectIndexFromClientY = useCallback(
+    (clientY: number, snapFinal = false) => {
+      const el = trackRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const raw = (clientY - rect.top) / Math.max(1, rect.height);
+      const clamped = Math.max(0, Math.min(1, raw));
+      const snapped = Math.round(clamped * maxStep);
+      setCompIndex(snapped);
+      setDragPct(snapFinal ? null : clamped * 100);
+    },
+    [maxStep]
+  );
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setCompManualPaused(true);
+    setIsDragging(true);
+    e.currentTarget.setPointerCapture(e.pointerId);
+    selectIndexFromClientY(e.clientY, false);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    selectIndexFromClientY(e.clientY, false);
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    selectIndexFromClientY(e.clientY, true);
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {
+      // ignore if pointer already released
+    }
+  };
+
+  const handleSliderKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      e.preventDefault();
+      setCompManualPaused(true);
+      setCompIndex((prev) => Math.min(maxStep, prev + 1));
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      setCompManualPaused(true);
+      setCompIndex((prev) => Math.max(0, prev - 1));
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      setCompManualPaused(true);
+      setCompIndex(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setCompManualPaused(true);
+      setCompIndex(maxStep);
+    }
+  };
 
   const activeRow = EDITION_COMPARISON[compIndex] ?? EDITION_COMPARISON[0];
+  const knobTopPct = dragPct !== null ? dragPct : (compIndex / maxStep) * 100;
 
   return (
     <section
@@ -49,7 +111,7 @@ export function EditionsSection() {
       aria-labelledby="family-title"
       className="cv-auto relative border-b border-[#171715] bg-[#f3efe6] overflow-hidden"
     >
-      {/* Ambient Radial Glow & Grain (responds smoothly to hover) */}
+      {/* Ambient Radial Glow & Grain */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-x-[-8%] top-[12%] bottom-[-6%] blur-[64px] transition-all duration-700 ${
@@ -63,7 +125,7 @@ export function EditionsSection() {
       <div aria-hidden="true" className="grain-overlay pointer-events-none absolute inset-0 opacity-30 mix-blend-overlay" />
 
       <div className="relative z-10 max-w-[1320px] mx-auto px-5 md:px-[clamp(22px,5vw,80px)] pt-[clamp(66px,8vw,112px)] pb-[clamp(74px,8.4vw,120px)]">
-        {/* Heading with permanent highlight bars on both editions (no hover toggling) */}
+        {/* Section Heading */}
         <div className="text-center max-w-[1000px] mx-auto mb-10">
           <p className="font-mono text-[11px] font-bold tracking-[0.13em] uppercase mb-5 before:content-['■'] before:mr-2 before:text-[7px] before:align-[2px]">
             EXACTLY TWO EDITIONS · WINDOWS &amp; ANDROID PLATFORMS
@@ -95,7 +157,7 @@ export function EditionsSection() {
           </p>
         </div>
 
-        {/* Two Edition Feature Cards — Uniform Headers + Pure Hover-Triggered Highlighting */}
+        {/* Two Edition Feature Cards — Top version-colored header replacing Edition text, clean chip-free images, pre-highlighted on mobile */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {EDITIONS.map((ed) => {
             const isHovered = hoveredId === ed.id;
@@ -108,39 +170,39 @@ export function EditionsSection() {
                 className={`rounded-[20px] border-2 bg-[#fffdf8] overflow-hidden flex flex-col transition-all duration-300 ${
                   isOffline
                     ? isHovered
-                      ? "border-[#171715] -translate-y-1.5 shadow-[6px_6px_0_#9ddcf6,-2px_-2px_0_#171715]"
-                      : "border-[#171715]/80 shadow-[4px_4px_0_#cdebfa]"
+                      ? "border-[#171715] lg:-translate-y-1.5 shadow-[6px_6px_0_#9ddcf6,-2px_-2px_0_#171715]"
+                      : "border-[#171715] lg:border-[#171715]/80 shadow-[6px_6px_0_#9ddcf6,-2px_-2px_0_#171715] lg:shadow-[4px_4px_0_#cdebfa]"
                     : isHovered
-                    ? "border-[#171715] -translate-y-1.5 shadow-[6px_6px_0_#ffc51b,-2px_-2px_0_#171715]"
-                    : "border-[#171715]/80 shadow-[4px_4px_0_#ffe79c]"
+                    ? "border-[#171715] lg:-translate-y-1.5 shadow-[6px_6px_0_#ffc51b,-2px_-2px_0_#171715]"
+                    : "border-[#171715] lg:border-[#171715]/80 shadow-[6px_6px_0_#ffc51b,-2px_-2px_0_#171715] lg:shadow-[4px_4px_0_#ffe79c]"
                 }`}
               >
-                {/* Clear Identity Header Ribbon distinguishing OFFLINE vs CLOUD */}
+                {/* Top Version Header Bar in Blue (OFFLINE) or Yellow (CLOUD) */}
                 <div
-                  className={`px-4 py-2.5 border-b border-[#171715] flex items-center justify-between gap-2 ${
-                    isOffline ? "bg-[#171715] text-[#fffdf8]" : "bg-[#f3efe6] text-[#171715]"
+                  className={`px-4 py-3 border-b border-[#171715] flex items-center justify-between gap-2 ${
+                    isOffline ? "bg-[#a7def5] text-[#171715]" : "bg-[#ffce3a] text-[#171715]"
                   }`}
                 >
-                  <span className="inline-flex items-center gap-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.08em]">
+                  <span className="inline-flex items-center gap-2 font-pixel text-[16px] md:text-[18px] font-bold tracking-[-0.02em]">
                     {isOffline ? (
-                      <HardDrive className="w-3.5 h-3.5 text-[#00ad68]" aria-hidden="true" />
+                      <HardDrive className="w-4 h-4 text-[#171715]" aria-hidden="true" />
                     ) : (
-                      <Cloud className="w-3.5 h-3.5 text-[#b45309]" aria-hidden="true" />
+                      <Cloud className="w-4 h-4 text-[#171715]" aria-hidden="true" />
                     )}
-                    {isOffline ? "EDITION 01 · STANDALONE LOCAL PC" : "EDITION 02 · CONNECTED MULTI-BRANCH"}
+                    {isOffline ? "OFFLINE" : "CLOUD"}
                   </span>
                   <span
                     className={`font-mono text-[9.5px] font-bold px-2.5 py-0.5 rounded-full border border-[#171715] ${
-                      isOffline ? "bg-[#00ad68] text-[#171715]" : "bg-[#ffe79c] text-[#171715]"
+                      isOffline ? "bg-[#00ad68] text-[#171715]" : "bg-[#fffdf8] text-[#171715]"
                     }`}
                   >
                     {isOffline ? "AVAILABLE v0.1.0" : "ROADMAP WAITLIST"}
                   </span>
                 </div>
 
-                {/* Fixed-height Photo + Fixed-height Promise Band */}
+                {/* Clean Photo (zero floating chips) + Matched-Height Promise Band */}
                 <div
-                  className={`relative border-b border-[#171715] overflow-hidden ${
+                  className={`relative flex-1 overflow-hidden ${
                     isOffline ? "bg-[#a7def5]" : "bg-[#ffce3a]"
                   }`}
                 >
@@ -155,18 +217,8 @@ export function EditionsSection() {
                       width={1152}
                       height={864}
                       loading="lazy"
-                      className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
+                      className="w-full h-full object-cover object-center transition-transform duration-500 lg:hover:scale-[1.03]"
                     />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#171715]/35 via-transparent to-transparent pointer-events-none"
-                    />
-                    <span className="absolute top-3.5 left-4 font-pixel text-[17px] md:text-[19px] rounded-[9px] border border-[#171715] bg-[#fffdf8] px-3 py-1.5 shadow-[0_6px_14px_rgba(23,23,21,0.16)]">
-                      {ed.name}
-                    </span>
-                    <span className="absolute top-4 right-4 font-mono text-[9.5px] font-bold uppercase tracking-[0.06em] rounded-full border border-[#171715] bg-[#fffdf8] px-2.5 py-1 shadow-xs">
-                      {ed.badge}
-                    </span>
                   </div>
 
                   {/* Matched exact height promise band across both cards */}
@@ -176,205 +228,172 @@ export function EditionsSection() {
                     </p>
                   </div>
                 </div>
-
-                {/* Card Body */}
-                <div className="p-5 md:p-6 flex-1 flex flex-col gap-5">
-                  <div>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#615e57]">
-                      BEST FOR
-                    </span>
-                    <p className="text-[14px] font-semibold text-[#171715] mt-1 m-0">{ed.bestFor}</p>
-                  </div>
-
-                  <ul className="space-y-2.5 m-0 p-0 list-none">
-                    {ed.highlights.map((h) => {
-                      const match = /^\*\*(.+?)\*\*\s*(.+)$/.exec(h);
-                      return (
-                        <li key={h} className="flex items-start gap-2 text-[13.5px] leading-[1.42] text-[#171715]/85">
-                          <CheckCircle2 className="w-4 h-4 text-[#00ad68] shrink-0 mt-0.5" aria-hidden="true" />
-                          <span>
-                            {match ? (
-                              <>
-                                <strong className="font-bold text-[#171715]">{match[1]}</strong> {match[2]}
-                              </>
-                            ) : (
-                              h
-                            )}
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-
-                  <div className="mt-auto pt-3 flex flex-wrap items-center gap-3">
-                    <Link
-                      href={ed.ctaHref}
-                      className="inline-flex items-center gap-2 min-h-[44px] px-4 border border-[#171715] bg-[#171715] text-[#fffdf8] text-[13px] font-bold hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#4285f4] transition-all"
-                    >
-                      {ed.ctaPrimary} <PixelArrow size={11} />
-                    </Link>
-                    <Link
-                      href={ed.ctaSecondaryHref}
-                      className="inline-flex items-center gap-1.5 min-h-[44px] px-4 border border-[#171715] bg-[#fffdf8] text-[#171715] text-[13px] font-bold hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#ffc51b] transition-all"
-                    >
-                      {ed.ctaSecondary}
-                    </Link>
-                  </div>
-                </div>
               </article>
             );
           })}
         </div>
 
-        {/* Animated Interactive Comparison UI Stage (replaces static table) */}
+        {/* Merged OFFLINE vs CLOUD Comparison Card with Vertical 8-Dot Graduated Slider */}
         <div
           onMouseEnter={() => setCompPaused(true)}
           onMouseLeave={() => setCompPaused(false)}
-          className="mt-12 rounded-[24px] border border-[#171715] bg-[#fffdf8] overflow-hidden shadow-[6px_6px_0_#171715]"
+          className="mt-12 rounded-[24px] border-2 border-[#171715] bg-[#fffdf8] overflow-hidden shadow-[6px_6px_0_#171715]"
         >
-          {/* Header & Auto-Cycle Controls */}
-          <div className="px-5 md:px-6 py-4 border-b border-[#171715] bg-[#f3efe6] flex flex-wrap items-center justify-between gap-3">
+          {/* Clean Header Bar */}
+          <div className="px-4 sm:px-6 py-4 border-b border-[#171715] bg-[#f3efe6]">
             <div>
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.09em] text-[#615e57] block mb-0.5 before:content-['■'] before:mr-2 before:text-[7px] before:align-[2px]">
-                INTERACTIVE COMPARISON STAGE
+                SLIDE CENTER KNOB TO COMPARE
               </span>
-              <h3 className="text-[19px] md:text-[22px] font-bold tracking-[-0.03em] m-0 text-[#171715]">
-                OFFLINE vs CLOUD — Animated Side-by-Side Matrix
+              <h3 className="text-[20px] md:text-[24px] font-bold tracking-[-0.03em] m-0 text-[#171715]">
+                OFFLINE vs CLOUD
               </h3>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[10.5px] font-bold px-2.5 py-1 rounded-full border border-[#171715] bg-[#fffdf8]">
-                {String(compIndex + 1).padStart(2, "0")} / {String(EDITION_COMPARISON.length).padStart(2, "0")}
-              </span>
-              <button
-                type="button"
-                onClick={() => setCompManualPaused((p) => !p)}
-                aria-pressed={compManualPaused}
-                className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#171715] bg-[#fffdf8] text-[11.5px] font-bold hover:bg-[#ffe79c] transition-colors"
-              >
-                {compManualPaused ? (
-                  <>
-                    <Play className="w-3 h-3" aria-hidden="true" /> Resume
-                  </>
-                ) : (
-                  <>
-                    <Pause className="w-3 h-3" aria-hidden="true" /> Pause
-                  </>
-                )}
-              </button>
-            </div>
           </div>
 
-          {/* Clickable Dimension Tabs */}
-          <div
-            role="tablist"
-            aria-label="Edition comparison dimensions"
-            className="border-b border-[#171715] bg-[#fffdf8] flex overflow-x-auto scroll-smooth"
-          >
-            {EDITION_COMPARISON.map((row, idx) => {
-              const active = idx === compIndex;
-              return (
-                <button
-                  key={row.dimension}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => {
-                    setCompManualPaused(true);
-                    setCompIndex(idx);
-                  }}
-                  className={`relative shrink-0 px-4 py-3 text-[12.5px] font-bold whitespace-nowrap border-r border-[#171715]/15 last:border-r-0 cursor-pointer transition-colors ${
-                    active
-                      ? "bg-[#171715] text-[#fffdf8] after:content-[''] after:absolute after:inset-x-0 after:bottom-0 after:border-b-[3px] after:border-[#00ad68]"
-                      : "text-[#615e57] hover:bg-[#f3efe6] hover:text-[#171715]"
-                  }`}
-                >
-                  <span className="font-mono text-[10px] mr-1.5 opacity-65">
-                    {String(idx + 1).padStart(2, "0")}
+          {/* Merged Split Comparison with Vertical Thin 8-Ring Graduated Line + Middle-Dot Knob */}
+          <div className="grid grid-cols-[minmax(0,1fr)_36px_minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_52px_minmax(0,1fr)] items-stretch min-h-[340px] sm:min-h-[320px]">
+            {/* Left Merged Half: Billify OFFLINE */}
+            <div className="bg-[#cdebfa]/65 p-4 sm:p-6 md:p-8 flex flex-col justify-between">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[10.5px] font-bold uppercase px-2.5 py-1 rounded-full border border-[#171715] bg-[#fffdf8]">
+                    <HardDrive className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#00ad68]" aria-hidden="true" />
+                    OFFLINE
                   </span>
-                  {row.dimension}
-                </button>
-              );
-            })}
-          </div>
+                  <span className="hidden sm:inline-block font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#00ad68] text-[#171715] border border-[#171715]">
+                    v0.1.0
+                  </span>
+                </div>
 
-          {/* Animated Comparison Duel Panel */}
-          <div className="p-5 md:p-7 bg-[linear-gradient(180deg,#fffdf8_0%,#f3efe6_100%)]">
-            <div className="flex items-center justify-center mb-5">
-              <div
-                key={`dim-pill-${activeRow.dimension}`}
-                className="animate-card-arrive inline-flex items-center gap-2 rounded-full border border-[#171715] bg-[#fffdf8] px-4 py-1.5 shadow-[3px_3px_0_#171715]"
-              >
-                <ArrowLeftRight className="w-3.5 h-3.5 text-[#1955d7]" aria-hidden="true" />
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#171715]">
-                  Comparing: {activeRow.dimension}
-                </span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
-              {/* Left Comparison Card: Billify OFFLINE */}
-              <div
-                key={`off-${activeRow.dimension}`}
-                className="animate-card-arrive rounded-2xl border-2 border-[#171715] bg-[#cdebfa]/65 p-5 md:p-6 flex flex-col justify-between shadow-[4px_4px_0_#9ddcf6]"
-              >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase px-2.5 py-1 rounded-full border border-[#171715] bg-[#fffdf8]">
-                      <HardDrive className="w-3.5 h-3.5 text-[#00ad68]" aria-hidden="true" />
-                      Billify OFFLINE
-                    </span>
-                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#00ad68] text-[#171715] border border-[#171715]">
-                      LOCAL BASELINE v0.1.0
-                    </span>
-                  </div>
-                  <h4 className="text-[18px] font-bold tracking-[-0.02em] mb-2 text-[#171715]">
+                  <h4 className="text-[16px] sm:text-[20px] font-bold tracking-[-0.02em] mb-2 text-[#171715]">
                     {activeRow.dimension}
                   </h4>
-                  <p className="text-[15px] leading-[1.52] text-[#171715]/85 m-0">
-                    <strong className="font-bold text-[#171715]">{activeRow.offlineLead}</strong>{" "}
+                  <p className="text-[13.5px] sm:text-[15.5px] leading-[1.5] text-[#171715]/90 m-0">
+                    <strong className="font-bold text-[#171715] block sm:inline mb-1 sm:mb-0">
+                      {activeRow.offlineLead}
+                    </strong>{" "}
                     {activeRow.offline}
                   </p>
                 </div>
-
-                <div className="mt-5 pt-3 border-t border-[#171715]/15 flex items-center justify-between text-[12px] font-bold">
-                  <span className="text-[#143746]">Runs locally on your PC</span>
-                  <Link href="/download" className="underline underline-offset-4 hover:opacity-70">
-                    Download v0.1.0 →
-                  </Link>
-                </div>
               </div>
 
-              {/* Right Comparison Card: Billify CLOUD */}
+              <div className="hidden sm:flex mt-6 pt-3.5 border-t border-[#171715]/15 flex-wrap items-center justify-between gap-2 text-[12.5px] font-bold">
+                <span className="text-[#143746]">Runs locally on your PC</span>
+                <Link
+                  href="/download"
+                  className="inline-flex items-center gap-2 min-h-[40px] px-4 border border-[#171715] bg-[#171715] text-[#fffdf8] text-[12.5px] font-bold shadow-[3px_3px_0_#00ad68] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#171715] transition-all"
+                >
+                  Download v0.1.0 <PixelArrow size={11} />
+                </Link>
+              </div>
+            </div>
+
+            {/* Center Vertical Graduated Slider (1px thin line + 8 circular dot rings + Handle-Bar Knob with up/down arrow) */}
+            <div className="relative bg-[linear-gradient(90deg,rgba(205,235,250,0.65)_0%,rgba(205,235,250,0.65)_50%,rgba(255,231,156,0.75)_50%,rgba(255,231,156,0.75)_100%)] flex items-center justify-center py-6 sm:py-7">
+              {/* True 1px thin full-height vertical divider line */}
               <div
-                key={`cld-${activeRow.dimension}`}
-                className="animate-card-arrive rounded-2xl border-2 border-[#171715] bg-[#ffe79c]/75 p-5 md:p-6 flex flex-col justify-between shadow-[4px_4px_0_#ffc51b]"
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 inset-y-0 -translate-x-1/2 w-[1px] bg-[#171715]"
+              />
+              <div
+                ref={trackRef}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerUp}
+                className="relative w-full h-full touch-none select-none cursor-ns-resize"
               >
+
+                {/* 8 Evenly Spaced Circular Dot Rings */}
+                {EDITION_COMPARISON.map((row, idx) => {
+                  const pct = (idx / maxStep) * 100;
+                  const active = idx === compIndex;
+                  return (
+                    <button
+                      key={`ring-${row.dimension}`}
+                      type="button"
+                      title={`${String(idx + 1).padStart(2, "0")}. ${row.dimension}`}
+                      aria-label={`Compare ${row.dimension}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setCompManualPaused(true);
+                        setDragPct(null);
+                        setCompIndex(idx);
+                      }}
+                      style={{ top: `${pct}%` }}
+                      className={`absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-200 cursor-pointer ${
+                        active
+                          ? "w-4 h-4 border-2 border-[#171715] bg-[#00ad68] ring-4 ring-[#00ad68]/30 z-10"
+                          : "w-3 h-3 border-[1.5px] border-[#171715]/60 bg-[#fffdf8] hover:scale-125 hover:border-[#171715]"
+                      }`}
+                    />
+                  );
+                })}
+
+                {/* Handle Bar Knob with Single Middle Dot (snaps onto active ring) */}
+                <div
+                  role="slider"
+                  tabIndex={0}
+                  aria-label="Comparison parameter slider"
+                  aria-orientation="vertical"
+                  aria-valuemin={1}
+                  aria-valuemax={EDITION_COMPARISON.length}
+                  aria-valuenow={compIndex + 1}
+                  aria-valuetext={`${activeRow.dimension}: ${activeRow.offlineLead} vs ${activeRow.cloudLead}`}
+                  onKeyDown={handleSliderKeyDown}
+                  style={{
+                    top: `${knobTopPct}%`,
+                    transition: isDragging ? "none" : "top 220ms cubic-bezier(0.22, 1.15, 0.36, 1)",
+                  }}
+                  className={`absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-[#171715] bg-[#fffdf8] shadow-[2px_2px_0_#171715] grid place-items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171715] ${
+                    isDragging ? "scale-110 bg-[#ffe79c]" : ""
+                  }`}
+                >
+                  <ArrowUpDown
+                    className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#171715] pointer-events-none"
+                    strokeWidth={2.25}
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Right Merged Half: Billify CLOUD */}
+            <div className="bg-[#ffe79c]/75 p-4 sm:p-6 md:p-8 flex flex-col justify-between">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[10.5px] font-bold uppercase px-2.5 py-1 rounded-full border border-[#171715] bg-[#fffdf8]">
+                    <Cloud className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#b45309]" aria-hidden="true" />
+                    CLOUD
+                  </span>
+                  <span className="hidden sm:inline-block font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#fffdf8] text-[#171715] border border-[#171715]">
+                    ROADMAP
+                  </span>
+                </div>
+
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase px-2.5 py-1 rounded-full border border-[#171715] bg-[#fffdf8]">
-                      <Cloud className="w-3.5 h-3.5 text-[#b45309]" aria-hidden="true" />
-                      Billify CLOUD
-                    </span>
-                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#fffdf8] text-[#171715] border border-[#171715]">
-                      PLANNED ROADMAP
-                    </span>
-                  </div>
-                  <h4 className="text-[18px] font-bold tracking-[-0.02em] mb-2 text-[#171715]">
+                  <h4 className="text-[16px] sm:text-[20px] font-bold tracking-[-0.02em] mb-2 text-[#171715]">
                     {activeRow.dimension}
                   </h4>
-                  <p className="text-[15px] leading-[1.52] text-[#171715]/85 m-0">
-                    <strong className="font-bold text-[#171715]">{activeRow.cloudLead}</strong>{" "}
+                  <p className="text-[13.5px] sm:text-[15.5px] leading-[1.5] text-[#171715]/90 m-0">
+                    <strong className="font-bold text-[#171715] block sm:inline mb-1 sm:mb-0">
+                      {activeRow.cloudLead}
+                    </strong>{" "}
                     {activeRow.cloud}
                   </p>
                 </div>
+              </div>
 
-                <div className="mt-5 pt-3 border-t border-[#171715]/15 flex items-center justify-between text-[12px] font-bold">
-                  <span className="text-[#513d0c]">Multi-branch &amp; gated APIs</span>
-                  <Link href="/cloud" className="underline underline-offset-4 hover:opacity-70">
-                    Cloud roadmap →
-                  </Link>
-                </div>
+              <div className="hidden sm:flex mt-6 pt-3.5 border-t border-[#171715]/15 flex-wrap items-center justify-between gap-2 text-[12.5px] font-bold">
+                <span className="text-[#513d0c]">Multi-branch &amp; gated APIs</span>
+                <Link
+                  href="/cloud"
+                  className="inline-flex items-center gap-2 min-h-[40px] px-4 border border-[#171715] bg-[#171715] text-[#fffdf8] text-[12.5px] font-bold shadow-[3px_3px_0_#fffdf8] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#ef82bb] transition-all"
+                >
+                  Cloud roadmap <PixelArrow size={11} />
+                </Link>
               </div>
             </div>
           </div>

@@ -194,7 +194,7 @@ export function HeroSection() {
                 aria-hidden="true"
                 className="w-[18px] h-[18px] object-contain"
               />
-              Download OFFLINE Demo
+              Download
               <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#00ad68] text-[#171715] font-bold">
                 v0.1.0
               </span>
@@ -239,7 +239,7 @@ export function HeroSection() {
                 </span>
               </div>
               <span className="font-mono text-[9.5px] font-bold px-2 py-0.5 rounded-full border border-[#171715] bg-[#9ddcf6] text-[#171715] shrink-0">
-                SAMPLE DEMO
+                LIVE PREVIEW
               </span>
             </div>
 

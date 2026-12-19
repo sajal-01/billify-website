@@ -44,7 +44,7 @@ export function InvoiceFormatsClient() {
         <div className="border-b border-[#171715] bg-[#f3efe6] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <span className="font-mono text-[10px] font-bold uppercase text-[#615e57] block">
-              SAMPLE DEMO LAYOUT · {current.size}
+              SAMPLE PRINT LAYOUT · {current.size}
             </span>
             <b className="text-[16px]">{current.name}</b>
           </div>
@@ -61,7 +61,7 @@ export function InvoiceFormatsClient() {
           {current.id === "thermal-80mm" ? (
             <div className="mx-auto max-w-[300px] border border-dashed border-[#171715] bg-white p-4 font-mono text-[11px] leading-[1.45] shadow-sm">
               <div className="text-center border-b border-dashed border-[#171715]/40 pb-2 mb-2">
-                <b className="text-[13px] block">SHAKTI TRADERS (DEMO)</b>
+                <b className="text-[13px] block">SHAKTI TRADERS (SAMPLE)</b>
                 <span>GSTIN: 27AABCS1429B1Z5</span>
                 <span className="block">POS BILL: POS-0881 · 18 Dec 2026</span>
               </div>
@@ -83,7 +83,7 @@ export function InvoiceFormatsClient() {
             <div className="border border-[#171715] bg-white p-5 text-[12px] grid gap-3">
               <div className="flex justify-between items-start border-b border-[#171715] pb-3">
                 <div>
-                  <b className="text-[15px] block">METRO CIVIL INFRA (DEMO)</b>
+                  <b className="text-[15px] block">METRO CIVIL INFRA (SAMPLE)</b>
                   <span className="text-[#615e57]">Project: Depot Package · WO-2026-19</span>
                 </div>
                 <span className="font-mono text-[10px] font-bold bg-[#b7e8d0] border border-[#171715] px-2 py-0.5 rounded">
@@ -135,7 +135,7 @@ export function InvoiceFormatsClient() {
                 }`}
               >
                 <div>
-                  <b className="text-[15px] block">NARMADA ELECTRICALS (DEMO)</b>
+                  <b className="text-[15px] block">NARMADA ELECTRICALS (SAMPLE)</b>
                   <span className="text-[11px] text-[#171715]/80">GSTIN: 27AABCN9912K1Z8 · State: Maharashtra (27)</span>
                 </div>
                 <div className="text-right">

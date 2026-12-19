@@ -8,9 +8,7 @@ export const metadata = buildPageMetadata({
     "Create GST invoices, run counter POS, track godown stock, and balance books offline-first. Use Billify OFFLINE today or join the CLOUD waitlist.",
 });
 import { AudienceMarqueeSection } from "@/components/AudienceMarqueeSection";
-import { WorkflowTheatre } from "@/components/WorkflowTheatre";
 import { ModulesRail } from "@/components/ModulesRail";
-import { IndustriesScrollSection } from "@/components/IndustriesScrollSection";
 import { WallySpotlightSection } from "@/components/WallySpotlightSection";
 import { EditionsSection } from "@/components/EditionsSection";
 import { TrustFlapGrid } from "@/components/TrustFlapGrid";
@@ -68,9 +66,7 @@ export default function HomePage() {
       />
       <HeroSection />
       <AudienceMarqueeSection />
-      <WorkflowTheatre />
       <ModulesRail />
-      <IndustriesScrollSection />
       <WallySpotlightSection />
       <EditionsSection />
       <TrustFlapGrid />

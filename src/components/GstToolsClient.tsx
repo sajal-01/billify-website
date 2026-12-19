@@ -298,7 +298,7 @@ export function GstToolsClient() {
                   value={hsnQuery}
                   onChange={(e) => setHsnQuery(e.target.value)}
                   placeholder="Search e.g. 8517, cable, construction, garment, router..."
-                  className="w-full min-h-[46px] px-4 rounded-lg border border-[#171715] bg-white text-[14.5px]"
+                  className="w-full min-h-[46px] px-4 rounded-lg border border-[#171715] bg-white text-[16px]"
                 />
               </div>
               <div className="flex flex-wrap gap-1.5">
