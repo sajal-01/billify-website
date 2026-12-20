@@ -134,19 +134,19 @@ export function SiteHeader() {
               </span>
               <Link
                 href="/offline"
-                className="rounded-full border border-[#171715] bg-[#cdebfa] px-3 py-1.5 text-[12px] font-bold hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[2px_2px_0_#171715] transition-all"
+                className="rounded-none border border-[#171715] bg-[#cdebfa] px-3 py-1.5 text-[12px] font-bold hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[2px_2px_0_#171715] transition-all"
               >
                 OFFLINE
               </Link>
               <Link
                 href="/cloud"
-                className="rounded-full border border-[#171715] bg-[#ffe79c] px-3 py-1.5 text-[12px] font-bold hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[2px_2px_0_#171715] transition-all"
+                className="rounded-none border border-[#171715] bg-[#ffe79c] px-3 py-1.5 text-[12px] font-bold hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[2px_2px_0_#171715] transition-all"
               >
                 CLOUD (Roadmap)
               </Link>
               <Link
                 href="/download"
-                className="rounded-full border border-[#171715] bg-[#b7e8d0] px-3 py-1.5 text-[12px] font-bold hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[2px_2px_0_#171715] transition-all"
+                className="rounded-none border border-[#171715] bg-[#b7e8d0] px-3 py-1.5 text-[12px] font-bold hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[2px_2px_0_#171715] transition-all"
               >
                 Windows &amp; Android
               </Link>
@@ -208,7 +208,7 @@ export function SiteHeader() {
       <div className="hidden lg:flex items-center gap-3 text-[14px] font-semibold shrink-0">
         <Link
           href="/wally"
-          className="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full border border-[#171715] bg-[#ffe79c] whitespace-nowrap shrink-0 shadow-[2px_2px_0_#171715] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#ffc51b] transition-all"
+          className="inline-flex items-center gap-2 h-[42px] px-3.5 rounded-none border border-[#171715] bg-[#ffe79c] whitespace-nowrap shrink-0 shadow-[2px_2px_0_#171715] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#ffc51b] transition-all"
         >
           <img
             src="/assets/wally/wally-icon.jpg"
@@ -221,10 +221,10 @@ export function SiteHeader() {
         </Link>
         <Link
           href="/download"
-          className="inline-flex items-center gap-2 min-h-[42px] px-4 border border-[#171715] bg-[#171715] text-[#fffdf8] font-bold whitespace-nowrap transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#00ad68]"
+          className="inline-flex items-center gap-2 h-[42px] px-4 rounded-none border border-[#171715] bg-[#171715] text-[#fffdf8] font-bold whitespace-nowrap transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#00ad68]"
         >
           <span>Download</span>
-          <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#00ad68] text-[#171715] font-bold">
+          <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-none bg-[#fffdf8] text-[#171715] font-bold">
             v0.1.0
           </span>
         </Link>
@@ -234,7 +234,7 @@ export function SiteHeader() {
       <div className="flex lg:hidden items-center gap-2">
         <Link
           href="/wally"
-          className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-full border border-[#171715] bg-[#fffdf8] text-[#171715] text-[12.5px] sm:text-[13px] font-bold whitespace-nowrap shadow-[2px_2px_0_#171715] hover:bg-[#ffe79c] transition-colors"
+          className="inline-flex items-center gap-1.5 h-[42px] px-3 rounded-none border border-[#171715] bg-[#fffdf8] text-[#171715] text-[12.5px] sm:text-[13px] font-bold whitespace-nowrap shadow-[2px_2px_0_#171715] hover:bg-[#ffe79c] transition-colors"
         >
           <img
             src="/assets/wally/wally-icon.jpg"
@@ -253,7 +253,7 @@ export function SiteHeader() {
           tabIndex={menuOpen ? -1 : 0}
           aria-controls="billify-mobile-drawer"
           onClick={() => setMenuOpen(true)}
-          className="cursor-pointer w-11 h-11 rounded-[13px] border border-[#171715] bg-[#ffe79c] grid place-items-center shadow-[2px_2px_0_#171715]"
+          className="cursor-pointer w-[42px] h-[42px] rounded-none border border-[#171715] bg-[#ffe79c] grid place-items-center shadow-[2px_2px_0_#171715]"
         >
           <span className="relative block w-[19px] h-[14px]" aria-hidden="true">
             <i className="block absolute left-0 top-[2px] w-[19px] h-[2px] rounded-full bg-[#171715]" />
@@ -292,7 +292,7 @@ export function SiteHeader() {
                   type="button"
                   aria-label="Close navigation menu"
                   onClick={closeMobileMenu}
-                  className="cursor-pointer w-11 h-11 rounded-full border-2 border-[#171715] bg-[#ffc51b] text-[#171715] grid place-items-center shadow-[3px_3px_0_#171715]"
+                  className="cursor-pointer w-11 h-11 rounded-none border-2 border-[#171715] bg-[#ffc51b] text-[#171715] grid place-items-center shadow-[3px_3px_0_#171715]"
                 >
                   <X className="w-5 h-5" aria-hidden="true" />
                 </button>
@@ -339,7 +339,7 @@ export function SiteHeader() {
                       href={item.href}
                       onClick={closeMobileMenu}
                       style={{ "--i": idx + 2 } as React.CSSProperties}
-                      className={`mobile-nav-rise flex items-center justify-between min-h-[48px] px-4 rounded-xl border border-[#171715] ${item.bg} text-[14.5px] font-bold shadow-[2px_2px_0_#171715]`}
+                      className={`mobile-nav-rise flex items-center justify-between min-h-[48px] px-4 rounded-none border border-[#171715] ${item.bg} text-[14.5px] font-bold shadow-[2px_2px_0_#171715]`}
                     >
                       <span className="flex items-center gap-2.5">
                         {item.icon ? (
@@ -371,7 +371,7 @@ export function SiteHeader() {
                       href={item.href}
                       onClick={closeMobileMenu}
                       style={{ "--i": idx + 9 } as React.CSSProperties}
-                      className="mobile-nav-rise flex items-center justify-between min-h-[46px] px-4 rounded-xl border border-[#171715]/80 bg-[#fffdf8]/90 text-[14px] font-semibold"
+                      className="mobile-nav-rise flex items-center justify-between min-h-[46px] px-4 rounded-none border border-[#171715]/80 bg-[#fffdf8]/90 text-[14px] font-semibold"
                     >
                       <span>{item.label}</span>
                       <ArrowUpRight className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />

@@ -478,14 +478,14 @@ export function WallyFloatingChat() {
         </section>
       )}
 
-      {/* Floating Bottom-Right Rounded Assistant Toggle Button with Online Green Dot */}
+      {/* Floating Bottom-Right Fully Rounded Assistant Toggle Button with Online Green Dot */}
       <button
         type="button"
         onClick={() => setIsOpen((o) => !o)}
         aria-expanded={isOpen}
         aria-controls="wally-floating-panel"
         aria-label={isOpen ? "Close Wally assistant chat" : "Open Wally assistant chat"}
-        className="cursor-pointer fixed bottom-3 right-4 sm:bottom-5 sm:right-5 z-[85] w-13 h-13 sm:w-[60px] sm:h-[60px] rounded-full border-2 border-[#171715] bg-[#ffe79c] shadow-[4px_4px_0_#171715] flex items-center justify-center transition-transform duration-150 hover:scale-105 hover:bg-[#ffc51b] active:translate-y-0.5"
+        className="wally-fab-round cursor-pointer fixed bottom-3 right-4 sm:bottom-5 sm:right-5 z-[85] w-13 h-13 sm:w-[60px] sm:h-[60px] rounded-full border-2 border-[#171715] bg-[#ffe79c] shadow-[4px_4px_0_#171715] flex items-center justify-center transition-transform duration-150 hover:scale-105 hover:bg-[#ffc51b] active:translate-y-0.5"
       >
         <img
           src="/assets/wally/wally-icon.jpg"

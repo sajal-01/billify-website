@@ -20,8 +20,8 @@ export interface FeatureVisualMeta {
 export const FEATURE_VISUALS: Record<string, FeatureVisualMeta> = {
   "gst-billing": {
     slug: "gst-billing",
-    image: "/assets/editorial/hero-workspace.jpg",
-    imageAlt: "Sunlit Indian billing desk with thermal printer, laptop invoice screen, and packed parcels",
+    image: "/assets/features/billing-software-ui.jpg",
+    imageAlt: "Modern Indian GST billing software interface displaying invoices, KPI cards, and CGST/SGST tax breakdown on a desktop monitor",
     svgKind: "gst-billing",
     highlightHex: "rgba(0, 173, 104, 0.35)",
     bandBg: "bg-[#b7e8d0]",

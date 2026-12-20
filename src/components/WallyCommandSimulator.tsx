@@ -3,24 +3,9 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Sparkles, ArrowUpRight } from "lucide-react";
-import { PixelArrow } from "./PixelIcons";
 import { useViewportRestart } from "@/lib/useViewportRestart";
 
 export const WALLY_PROMPTS = [
-  {
-    id: "overdue",
-    chip: "Overdue receivables",
-    accent: "bg-[#cdebfa]",
-    prompt: "Which buyers owe us more than ₹25,000 over 30 days?",
-    tool: "query_receivables_ageing(min_overdue=25000, bucket='>30d')",
-    summary:
-      "Found 2 overdue customers matching >30 days (₹94,650 total). Generated WhatsApp/email reminder drafts ready for review.",
-    rows: [
-      { label: "Shree Ganesh Electricals", meta: "INV-2026-104 · 41 days overdue", amount: "₹58,400" },
-      { label: "Narmada Hardware Mart", meta: "INV-2026-119 · 34 days overdue", amount: "₹36,250" },
-    ],
-    actionLabel: "Open prefilled reminder drafts",
-  },
   {
     id: "draft-quote",
     chip: "Draft GST quotation",
@@ -107,15 +92,16 @@ export function WallyCommandSimulator({
     return () => window.clearInterval(t);
   }, [autoPlay, paused, manualPaused, customTyped, seed]);
 
-  // Smoothly auto-scroll mobile horizontal prompt strip to active card without vertical page scroll
+  // Smoothly center active prompt card inside mobile horizontal strip without vertical page scroll
   useEffect(() => {
     if (window.innerWidth >= 640) return;
     const container = promptStripRef.current;
     if (!container) return;
     const cardEl = container.children[activeIdx] as HTMLElement | undefined;
     if (!cardEl) return;
+    const targetLeft = cardEl.offsetLeft - (container.clientWidth - cardEl.offsetWidth) / 2;
     container.scrollTo({
-      left: Math.max(0, cardEl.offsetLeft - container.offsetLeft),
+      left: Math.max(0, targetLeft),
       behavior: "smooth",
     });
   }, [activeIdx]);
@@ -152,11 +138,11 @@ export function WallyCommandSimulator({
       onMouseLeave={() => setPaused(false)}
       className="rounded-[24px] border border-[#171715] bg-[linear-gradient(180deg,#fffdf8_0%,#f3efe6_100%)] overflow-hidden shadow-[6px_6px_0_#171715]"
     >
-      {/* Top 4 Prompt Cards — mobile auto horizontal strip (1st card + 1/3rd next, scrollbar hidden) */}
+      {/* Top 3 Prompt Cards — centered group, mobile horizontal strip */}
       <div className="px-4 sm:px-6 pt-6 pb-4">
         <div
           ref={promptStripRef}
-          className="no-scrollbar max-w-[1120px] mx-auto flex overflow-x-auto snap-x snap-mandatory gap-3 pb-1.5 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-3 sm:mb-5"
+          className="no-scrollbar max-w-[920px] mx-auto flex overflow-x-auto snap-x snap-mandatory gap-3 px-0.5 pb-1.5 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-3 sm:gap-3 sm:mb-5 sm:justify-center"
         >
           {WALLY_PROMPTS.map((item, idx) => {
             const active = idx === activeIdx;
@@ -171,7 +157,7 @@ export function WallyCommandSimulator({
                   setActiveIdx(idx);
                   setPromptInput(item.prompt);
                 }}
-                className={`shrink-0 w-[64vw] snap-start sm:w-full text-left cursor-pointer rounded-xl border p-3.5 transition-all flex flex-col items-start justify-between ${
+                className={`shrink-0 w-[calc(100%-6px)] snap-center sm:w-full text-left cursor-pointer rounded-xl border p-3.5 transition-all flex flex-col items-start justify-between ${
                   active
                     ? `border-[#171715] ${item.accent} shadow-[3px_3px_0_#171715]`
                     : "border-[#171715]/20 bg-[#fffdf8] hover:border-[#171715]"
@@ -226,14 +212,6 @@ export function WallyCommandSimulator({
               className="no-focus-outline w-full min-h-[46px] py-1.5 bg-transparent border-0 outline-none resize-none font-serif text-[16px] md:text-[17px] leading-[1.35] font-medium text-[#171715] block"
             />
           </div>
-          <button
-            type="submit"
-            disabled={!promptInput.trim()}
-            aria-label="Ask Your Assistant"
-            className="shrink-0 whitespace-nowrap min-h-[44px] px-3.5 sm:px-5 rounded-full bg-[#171715] text-[#fffdf8] font-pixel text-[11.5px] sm:text-[13px] tracking-[0.03em] inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-default transition-all hover:not-disabled:-translate-x-0.5 hover:not-disabled:-translate-y-0.5 hover:not-disabled:shadow-[4px_4px_0_#1955d7]"
-          >
-            Your Assistant <PixelArrow size={12} />
-          </button>
         </form>
       </div>
 
@@ -267,15 +245,15 @@ export function WallyCommandSimulator({
               <div
                 key={r.label}
                 style={{ "--i": rIdx + 1 } as React.CSSProperties}
-                className="animate-row-slide py-2.5 flex items-center justify-between gap-3"
+                className="animate-row-slide py-2.5 flex items-center justify-between gap-2.5 sm:gap-3"
               >
-                <div>
-                  <div className="text-[13px] font-bold text-[#171715]">{r.label}</div>
-                  <div className="text-[11.5px] text-[#615e57]">{r.meta}</div>
+                <div className="w-1/2 sm:w-auto sm:flex-1 min-w-0 pr-1">
+                  <div className="text-[13px] font-bold text-[#171715] leading-snug">{r.label}</div>
+                  <div className="text-[11.5px] text-[#615e57] leading-snug mt-0.5">{r.meta}</div>
                 </div>
                 <span
                   style={{ "--i": rIdx + 1 } as React.CSSProperties}
-                  className="wally-badge-glint font-mono text-[12px] font-bold px-2.5 py-1 rounded-lg border border-[#171715]/20 bg-[#f3efe6] text-[#171715] shrink-0"
+                  className="wally-badge-glint font-mono text-[11px] sm:text-[12px] font-bold px-2.5 py-1 rounded-lg border border-[#171715]/20 bg-[#f3efe6] text-[#171715] max-w-[48%] sm:max-w-none whitespace-normal sm:whitespace-nowrap text-right break-words leading-tight shrink-0"
                 >
                   {r.amount}
                 </span>

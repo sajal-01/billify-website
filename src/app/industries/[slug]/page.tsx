@@ -80,13 +80,13 @@ export default async function IndustryVerticalPage({
           <div className="rounded-2xl border border-[#171715] bg-[#fffdf8] p-6 grid gap-3">
             <b className="text-[16px]">Explore Related Tools &amp; Verticals</b>
             <div className="flex flex-wrap gap-2">
-              <Link href="/tools" className="px-3 py-1.5 rounded-full border border-[#171715] bg-[#cdebfa] text-[12px] font-bold">
+              <Link href="/tools" className="px-3 py-1.5 rounded-none border border-[#171715] bg-[#cdebfa] text-[12px] font-bold">
                 GST &amp; HSN Tools
               </Link>
-              <Link href="/formats" className="px-3 py-1.5 rounded-full border border-[#171715] bg-[#f8cde3] text-[12px] font-bold">
+              <Link href="/formats" className="px-3 py-1.5 rounded-none border border-[#171715] bg-[#f8cde3] text-[12px] font-bold">
                 Invoice Formats
               </Link>
-              <Link href="/industries" className="px-3 py-1.5 rounded-full border border-[#171715] bg-[#f3efe6] text-[12px] font-bold">
+              <Link href="/industries" className="px-3 py-1.5 rounded-none border border-[#171715] bg-[#f3efe6] text-[12px] font-bold">
                 All Industries
               </Link>
             </div>

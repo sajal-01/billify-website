@@ -2,12 +2,19 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
 import { FEATURE_MODULES, type AccentColor, type FeatureModule } from "@/data/billify";
 import { FEATURE_VISUALS } from "@/data/featureVisuals";
-import { FeatureAnimatedSvg } from "./FeatureAnimatedSvg";
 import { ModuleSplitExplorer } from "./ModuleSplitExplorer";
-import { PixelArrow } from "./PixelIcons";
+import { TrustFlapGrid } from "./TrustFlapGrid";
+
+const ACCENT_HOVER_SHADOW: Record<AccentColor, string> = {
+  green: "hover:shadow-[7px_7px_0_#00ad68,-2px_-2px_0_#171715]",
+  sky: "hover:shadow-[7px_7px_0_#9ddcf6,-2px_-2px_0_#171715]",
+  yellow: "hover:shadow-[7px_7px_0_#ffc51b,-2px_-2px_0_#171715]",
+  pink: "hover:shadow-[7px_7px_0_#ef82bb,-2px_-2px_0_#171715]",
+  coral: "hover:shadow-[7px_7px_0_#f36b50,-2px_-2px_0_#171715]",
+};
 
 const SHORT_CARD_BULLETS: Record<string, { label: string; text: string }[]> = {
   "gst-billing": [
@@ -52,11 +59,13 @@ const ACCENT_SURFACE: Record<AccentColor, string> = {
 
 function FeatureModuleCard({
   mod,
+  isMobileCarousel,
   truncateDesktop,
   isExpanded,
   onToggleExpand,
 }: {
   mod: FeatureModule;
+  isMobileCarousel: boolean;
   truncateDesktop: boolean;
   isExpanded: boolean;
   onToggleExpand?: () => void;
@@ -66,24 +75,24 @@ function FeatureModuleCard({
 
   return (
     <div
-      data-carousel-item={!truncateDesktop ? "true" : undefined}
+      data-carousel-item={isMobileCarousel ? "true" : undefined}
       className={
-        truncateDesktop
+        isMobileCarousel
+          ? "snap-center snap-always shrink-0 w-full px-2.5"
+          : truncateDesktop
           ? "relative md:h-[470px]"
-          : "snap-center snap-always shrink-0 w-full px-1"
+          : "h-full"
       }
     >
       <article
-        className={`rounded-[22px] border-2 border-[#171715] bg-[#fffdf8] overflow-hidden flex flex-col justify-between transition-shadow duration-200 ${
-          truncateDesktop
-            ? isExpanded
-              ? "md:absolute md:inset-x-0 md:top-0 md:z-20 md:h-auto shadow-[10px_10px_0_#171715]"
-              : "h-full shadow-[5px_5px_0_#171715]"
+        className={`relative cursor-pointer group rounded-[22px] border-2 border-[#171715] bg-[#fffdf8] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 ${ACCENT_HOVER_SHADOW[mod.accent]} ${
+          !isMobileCarousel && truncateDesktop && isExpanded
+            ? "md:absolute md:inset-x-0 md:top-0 md:z-20 md:h-auto shadow-[10px_10px_0_#171715]"
             : "h-full shadow-[5px_5px_0_#171715]"
         }`}
       >
         <div>
-          {/* Photorealistic Image Header + Overlaid Animated SVG Badge */}
+          {/* Photorealistic Image Header with subtle zoom on card hover */}
           <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#171715] bg-[#e7e1d4]">
             <img
               src={vis.image}
@@ -91,40 +100,40 @@ function FeatureModuleCard({
               width={1152}
               height={864}
               loading="lazy"
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#171715]/55 via-transparent to-transparent pointer-events-none"
+              className="absolute inset-0 bg-gradient-to-t from-[#171715]/35 via-transparent to-transparent pointer-events-none"
             />
-            <span className="absolute top-3 left-3 font-pixel text-[15px] px-2.5 py-1 rounded-lg border border-[#171715] bg-[#fffdf8] shadow-[2px_2px_0_#171715]">
+            <span className="absolute top-3 left-3 font-pixel text-[15px] px-2.5 py-1 border border-[#171715] bg-[#fffdf8] shadow-[2px_2px_0_#171715]">
               {mod.code}
             </span>
-            <span
-              className={`absolute top-3 right-3 font-mono text-[9.5px] font-bold uppercase px-2.5 py-1 rounded-full border border-[#171715] ${ACCENT_SURFACE[mod.accent]}`}
-            >
-              {mod.status}
-            </span>
-            {/* Floating Animated SVG Widget */}
-            <div className="absolute -bottom-0 right-3 translate-y-2 rounded-2xl border-2 border-[#171715] bg-[#fffdf8] p-1.5 shadow-[3px_3px_0_#171715]">
-              <FeatureAnimatedSvg kind={vis.svgKind} size="sm" />
-            </div>
           </div>
 
-          {/* Colored Title Band */}
+          {/* Colored Title Band with underlined clickable heading + animated ↗ icon */}
           <div className={`px-5 py-3.5 border-b border-[#171715] ${vis.bandBg}`}>
             <h2 className="text-[21px] font-bold tracking-[-0.03em] m-0 text-[#171715]">
-              {mod.title}
+              <Link
+                href={mod.href}
+                className="group/title inline-flex items-center gap-1.5 underline decoration-[#171715]/60 underline-offset-4 hover:decoration-[#171715] text-[#171715] after:content-[''] after:absolute after:inset-0 after:z-10"
+              >
+                <span>{mod.title}</span>
+                <ArrowUpRight
+                  className="w-5 h-5 shrink-0 transition-transform duration-200 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
             </h2>
             <p className="font-mono text-[11px] font-semibold text-[#171715]/75 mt-1 m-0">
               {mod.subtitle}
             </p>
           </div>
 
-          {/* Concise Highlighted Body — short & readable; desktop keeps seamless blur "View more" */}
+          {/* Concise Highlighted Body — generous bottom padding on all cards */}
           <div
             className={`relative px-5 pt-4 ${
-              truncateDesktop && !isExpanded ? "h-[118px] overflow-hidden" : "pb-2"
+              truncateDesktop && !isExpanded ? "h-[132px] overflow-hidden" : "pb-6"
             }`}
           >
             <div className="space-y-3">
@@ -177,7 +186,7 @@ function FeatureModuleCard({
                   type="button"
                   onClick={onToggleExpand}
                   aria-expanded={false}
-                  className="pointer-events-auto relative z-10 cursor-pointer inline-flex items-center gap-1.5 rounded-full border border-[#171715] bg-[#ffe79c] hover:bg-[#ffc51b] px-4 py-1.5 text-[12px] font-bold text-[#171715] shadow-[2px_2px_0_#171715] transition-colors"
+                  className="pointer-events-auto relative z-20 cursor-pointer inline-flex items-center gap-1.5 rounded-none border border-[#171715] bg-[#ffe79c] hover:bg-[#ffc51b] px-4 py-1.5 text-[12px] font-bold text-[#171715] shadow-[2px_2px_0_#171715] transition-colors"
                 >
                   <span>View more</span>
                   <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
@@ -187,12 +196,12 @@ function FeatureModuleCard({
 
             {/* Collapse control when expanded overlay is open */}
             {truncateDesktop && isExpanded && onToggleExpand && (
-              <div className="pt-3 flex justify-center">
+              <div className="relative z-20 pt-3 flex justify-center">
                 <button
                   type="button"
                   onClick={onToggleExpand}
                   aria-expanded={true}
-                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-full border border-[#171715] bg-[#f3efe6] hover:bg-[#ffe79c] px-4 py-1.5 text-[12px] font-bold text-[#171715] shadow-[2px_2px_0_#171715] transition-colors"
+                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-none border border-[#171715] bg-[#f3efe6] hover:bg-[#ffe79c] px-4 py-1.5 text-[12px] font-bold text-[#171715] shadow-[2px_2px_0_#171715] transition-colors"
                 >
                   <span>View less</span>
                   <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -201,23 +210,19 @@ function FeatureModuleCard({
             )}
           </div>
         </div>
-
-        <div className="p-5 pt-3.5 mt-2 border-t border-[#171715]/12 bg-[#fffdf8]">
-          <Link
-            href={mod.href}
-            className="w-fit inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#171715] bg-[#171715] text-[#fffdf8] text-[12.5px] font-bold hover:bg-[#00ad68] hover:text-[#171715] transition-colors"
-          >
-            {mod.ctaLabel} <PixelArrow size={10} />
-          </Link>
-        </div>
       </article>
     </div>
   );
 }
 
-export function FeatureCardsGrid() {
+export function FeatureCardsGrid({
+  truncateOnDesktop = true,
+}: {
+  truncateOnDesktop?: boolean;
+}) {
   const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
   const [activeMobIdx, setActiveMobIdx] = useState(0);
+  const [autoStopped, setAutoStopped] = useState(false);
   const carouselRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -228,6 +233,29 @@ export function FeatureCardsGrid() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [expandedSlug]);
+
+  // Continuous 5-second auto-scroll on mobile until user clicks Previous or Next
+  useEffect(() => {
+    if (autoStopped) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) return;
+    const id = window.setInterval(() => {
+      if (window.innerWidth >= 768) return;
+      setActiveMobIdx((prev) => {
+        const next = (prev + 1) % FEATURE_MODULES.length;
+        const el = carouselRef.current;
+        if (el) {
+          const cards = el.querySelectorAll<HTMLElement>("[data-carousel-item='true']");
+          const targetCard = cards[next];
+          if (targetCard) {
+            el.scrollTo({ left: targetCard.offsetLeft, behavior: "smooth" });
+          }
+        }
+        return next;
+      });
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [autoStopped]);
 
   const handleMobileScroll = () => {
     const el = carouselRef.current;
@@ -250,7 +278,8 @@ export function FeatureCardsGrid() {
     }
   };
 
-  const scrollToCard = (targetIdx: number) => {
+  const scrollToCard = (targetIdx: number, manual = false) => {
+    if (manual) setAutoStopped(true);
     const clamped = Math.max(0, Math.min(FEATURE_MODULES.length - 1, targetIdx));
     setActiveMobIdx(clamped);
     const el = carouselRef.current;
@@ -267,53 +296,64 @@ export function FeatureCardsGrid() {
 
   return (
     <>
-      {/* Mobile: Centered 1-at-a-Time Horizontal Carousel (no auto-animation) */}
+      {/* Mobile: Centered 1-at-a-Time Horizontal Carousel (5s auto-scroll until nav click, top padding prevents hover crop) */}
       <div className="md:hidden">
         <div
           ref={carouselRef}
           onScroll={handleMobileScroll}
           aria-label="Billify feature cards carousel"
-          className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth"
+          className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory pt-2.5 pb-5 scroll-smooth"
         >
           {FEATURE_MODULES.map((mod) => (
             <FeatureModuleCard
               key={`mob-${mod.slug}`}
               mod={mod}
+              isMobileCarousel={true}
               truncateDesktop={false}
               isExpanded={true}
             />
           ))}
         </div>
 
-        {/* Navigation Controls: Previous hidden on card 1, icon-only rounded white circle w/ shadow afterwards; Next brighter yellow */}
-        <div className="mt-2.5 flex items-center gap-3 px-1">
-          {activeMobIdx > 0 && (
+        {/* Navigation Controls: Smooth animated width/opacity transition on Previous to prevent layout jump/flicker */}
+        <div className="mt-2 flex items-center gap-3 px-2.5">
+          <div
+            className={`shrink-0 overflow-hidden transition-[width,opacity,margin] duration-300 ease-out ${
+              activeMobIdx > 0
+                ? "w-11 opacity-100 mr-0"
+                : "w-0 opacity-0 -mr-3 pointer-events-none"
+            }`}
+          >
             <button
               type="button"
-              onClick={() => scrollToCard(activeMobIdx - 1)}
+              tabIndex={activeMobIdx > 0 ? 0 : -1}
+              onClick={() => scrollToCard(activeMobIdx - 1, true)}
               aria-label={prevMod ? `Previous card: ${prevMod.shortTitle}` : "Previous card"}
-              className="cursor-pointer w-11 h-11 shrink-0 rounded-full border border-[#171715] bg-[#fffdf8] text-[#171715] grid place-items-center shadow-[3px_3px_0_#171715] hover:bg-[#ffe79c] transition-colors"
+              className="cursor-pointer w-11 h-[50px] shrink-0 rounded-none border border-[#171715] bg-[#fffdf8] text-[#171715] grid place-items-center shadow-[3px_3px_0_#171715] hover:bg-[#ffe79c] transition-colors"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
-          )}
+          </div>
 
           <button
             type="button"
             disabled={!nextMod}
-            onClick={() => scrollToCard(activeMobIdx + 1)}
+            onClick={() => scrollToCard(activeMobIdx + 1, true)}
             aria-label={nextMod ? `Next card: ${nextMod.shortTitle}` : "Reached last card"}
-            className={`cursor-pointer disabled:cursor-not-allowed flex-1 flex items-center justify-between gap-2 rounded-2xl border border-[#171715] px-4 py-2.5 text-left transition-all min-w-0 ${
+            className={`cursor-pointer disabled:cursor-not-allowed flex-1 h-[50px] flex items-center justify-between gap-2 rounded-none border border-[#171715] px-4 text-left transition-all duration-300 min-w-0 ${
               nextMod
                 ? "bg-[#ffc51b] hover:bg-[#ffce3a] text-[#171715] shadow-[3px_3px_0_#171715]"
                 : "bg-[#e7e1d4]/70 border-[#171715]/30 text-[#615e57] opacity-45 shadow-none"
             }`}
           >
-            <div className="min-w-0 leading-tight flex-1">
+            <div className="min-w-0 leading-tight flex-1 overflow-hidden">
               <span className="block font-mono text-[9.5px] font-bold uppercase tracking-[0.06em] text-[#171715]/75">
                 Next
               </span>
-              <span className="block text-[12.5px] font-bold truncate">
+              <span
+                key={nextMod ? nextMod.slug : "end"}
+                className="block text-[12.5px] font-bold truncate animate-card-arrive"
+              >
                 {nextMod ? nextMod.shortTitle : "All modules"}
               </span>
             </div>
@@ -328,10 +368,13 @@ export function FeatureCardsGrid() {
           <FeatureModuleCard
             key={`card-${mod.slug}`}
             mod={mod}
-            truncateDesktop={true}
-            isExpanded={expandedSlug === mod.slug}
-            onToggleExpand={() =>
-              setExpandedSlug((prev) => (prev === mod.slug ? null : mod.slug))
+            isMobileCarousel={false}
+            truncateDesktop={truncateOnDesktop}
+            isExpanded={!truncateOnDesktop || expandedSlug === mod.slug}
+            onToggleExpand={
+              truncateOnDesktop
+                ? () => setExpandedSlug((prev) => (prev === mod.slug ? null : mod.slug))
+                : undefined
             }
           />
         ))}
@@ -345,8 +388,15 @@ export function FeaturesShowcaseClient() {
     <div className="space-y-10">
       <h1 className="sr-only">Billify Features — Six Connected Business Modules</h1>
 
-      {/* Top Component: Interactive Module Specification Explorer before all module cards */}
-      <ModuleSplitExplorer />
+      {/* Mobile Only: Bento Trust Grid replacing ModuleSplitExplorer */}
+      <div className="md:hidden">
+        <TrustFlapGrid />
+      </div>
+
+      {/* Desktop / Tablet: Interactive Module Specification Explorer */}
+      <div className="hidden md:block">
+        <ModuleSplitExplorer />
+      </div>
 
       <FeatureCardsGrid />
     </div>

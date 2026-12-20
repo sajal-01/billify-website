@@ -70,7 +70,7 @@ export function LiveEngineShowcase() {
               key={m.slug}
               type="button"
               onClick={() => handleChipClick(idx)}
-              className={`cursor-pointer w-full min-h-[42px] sm:min-h-[48px] inline-flex items-center justify-center px-2.5 sm:px-5 py-2 sm:py-2.5 rounded-full border-2 text-[11px] sm:text-[14.5px] font-bold leading-tight text-center transition-all ${
+              className={`cursor-pointer w-full min-h-[42px] sm:min-h-[48px] inline-flex items-center justify-center px-2.5 sm:px-5 py-2 sm:py-2.5 rounded-none border-2 text-[11px] sm:text-[14.5px] font-bold leading-tight text-center transition-all ${
                 selected
                   ? `border-[#171715] ${ACCENT_SURFACE[m.accent]} shadow-[3px_3px_0_#171715] -translate-y-0.5`
                   : "border-[#171715]/30 bg-[#fffdf8] text-[#171715]/80 hover:border-[#171715] hover:text-[#171715]"

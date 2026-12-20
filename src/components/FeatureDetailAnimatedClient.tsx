@@ -76,13 +76,13 @@ export function FeatureDetailAnimatedClient({ title, summary, visual }: Props) {
           <div className="mt-6 flex flex-wrap gap-2.5">
             <Link
               href="/download"
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border border-[#171715] bg-[#171715] text-[#fffdf8] text-[13px] font-bold hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#00ad68] transition-all"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-none border border-[#171715] bg-[#171715] text-[#fffdf8] text-[13px] font-bold hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#00ad68] transition-all"
             >
               Try {title} in OFFLINE v0.1.0 →
             </Link>
             <Link
               href="/tools"
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border border-[#171715] bg-[#fffdf8] text-[#171715] text-[13px] font-bold hover:bg-[#ffe79c]"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-none border border-[#171715] bg-[#fffdf8] text-[#171715] text-[13px] font-bold hover:bg-[#ffe79c]"
             >
               Open GST &amp; HSN Tools
             </Link>

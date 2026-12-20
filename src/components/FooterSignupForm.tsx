@@ -41,7 +41,7 @@ export function FooterSignupForm() {
         />
         <button
           type="submit"
-          className="min-h-[42px] px-5 rounded-full bg-[#ffc51b] text-[#171715] text-[13.5px] font-bold cursor-pointer hover:-translate-y-0.5 transition-transform"
+          className="wally-fab-round min-h-[42px] px-5 rounded-full bg-[#ffc51b] text-[#171715] text-[13.5px] font-bold cursor-pointer hover:-translate-y-0.5 transition-transform"
         >
           Notify me
         </button>

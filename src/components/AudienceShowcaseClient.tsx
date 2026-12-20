@@ -42,6 +42,7 @@ export function AudienceShowcaseClient({ capabilities, cards }: Props) {
   const [leavingIdx, setLeavingIdx] = useState<number | null>(null);
   const [silentIdx, setSilentIdx] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
+  const [desktopHovered, setDesktopHovered] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -91,12 +92,12 @@ export function AudienceShowcaseClient({ capabilities, cards }: Props) {
   }, [N]);
 
   useEffect(() => {
-    if (paused || reducedMotion) return;
+    if (paused || desktopHovered || reducedMotion) return;
     const timer = window.setInterval(() => {
       performTick();
     }, 2000);
     return () => window.clearInterval(timer);
-  }, [paused, reducedMotion, performTick]);
+  }, [paused, desktopHovered, reducedMotion, performTick]);
 
   useEffect(() => clearMotionTimers, [clearMotionTimers]);
 
@@ -132,9 +133,13 @@ export function AudienceShowcaseClient({ capabilities, cards }: Props) {
         </div>
       </div>
 
-      {/* Snappy Zig-Zag Clockwork Deck — active left card always 100% visible + 1/3rd preview of next card + yellow arrow below */}
+      {/* Snappy Zig-Zag Clockwork Deck — pauses only deck motion on desktop hover; marquee above keeps running */}
       <div className="relative max-w-[1320px] mx-auto mt-9">
         <div
+          onMouseEnter={() => {
+            if (!isMobile) setDesktopHovered(true);
+          }}
+          onMouseLeave={() => setDesktopHovered(false)}
           className="relative overflow-hidden h-[358px] pt-2 pb-3"
           style={
             isMobile
@@ -231,7 +236,7 @@ export function AudienceShowcaseClient({ capabilities, cards }: Props) {
             onClick={() => setPaused((p) => !p)}
             aria-pressed={paused}
             aria-label={paused ? "Resume industry cards auto-scroll" : "Pause industry cards auto-scroll"}
-            className="cursor-pointer w-11 h-11 rounded-full border-2 border-[#171715] bg-[#fffdf8] text-[#171715] shadow-[3px_3px_0_#171715] grid place-items-center transition-transform duration-150 hover:scale-105 hover:bg-[#ffe79c] active:translate-y-0.5"
+            className="cursor-pointer w-11 h-11 rounded-none border-2 border-[#171715] bg-[#fffdf8] text-[#171715] shadow-[3px_3px_0_#171715] grid place-items-center transition-transform duration-150 hover:scale-105 hover:bg-[#ffe79c] active:translate-y-0.5"
           >
             {paused ? (
               <Play className="w-4 h-4" aria-hidden="true" />
@@ -243,7 +248,7 @@ export function AudienceShowcaseClient({ capabilities, cards }: Props) {
             type="button"
             onClick={() => performTick()}
             aria-label="Next industry card"
-            className="cursor-pointer w-11 h-11 rounded-full border-2 border-[#171715] bg-[#ffc51b] text-[#171715] shadow-[3px_3px_0_#171715] grid place-items-center transition-transform duration-150 hover:scale-105 hover:bg-[#ffe79c] active:translate-y-0.5"
+            className="cursor-pointer w-11 h-11 rounded-none border-2 border-[#171715] bg-[#ffc51b] text-[#171715] shadow-[3px_3px_0_#171715] grid place-items-center transition-transform duration-150 hover:scale-105 hover:bg-[#ffe79c] active:translate-y-0.5"
           >
             <ArrowRight className="w-5 h-5" aria-hidden="true" />
           </button>

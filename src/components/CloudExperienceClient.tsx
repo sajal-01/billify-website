@@ -370,13 +370,13 @@ export function CloudExperienceClient() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/#get-started"
-            className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-xl border border-[#171715] bg-[#171715] text-[#fffdf8] text-[13.5px] font-bold hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#00ad68] transition-all"
+            className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-none border border-[#171715] bg-[#171715] text-[#fffdf8] text-[13.5px] font-bold hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#00ad68] transition-all"
           >
             Join Cloud Waitlist <PixelArrow size={11} />
           </Link>
           <Link
             href="/download"
-            className="inline-flex items-center gap-2 min-h-[46px] px-4 rounded-xl border border-[#171715] bg-[#fffdf8] text-[#171715] text-[13.5px] font-bold hover:bg-[#cdebfa]"
+            className="inline-flex items-center gap-2 min-h-[46px] px-4 rounded-none border border-[#171715] bg-[#fffdf8] text-[#171715] text-[13.5px] font-bold hover:bg-[#cdebfa]"
           >
             Download OFFLINE v0.1.0
           </Link>

@@ -20,21 +20,21 @@ const ART_BG: Record<TrustCardItem["kind"], string> = {
 };
 
 const ART_IMG: Record<string, string> = {
-  backups: "/assets/editorial/edition-offline.jpg",
+  backups: "/assets/trust/trust-backups.jpg",
   roles: "/assets/editorial/hero-workspace.jpg",
   engine: "/assets/editorial/closing-art.jpg",
   "gst-caveat": "/assets/editorial/edition-cloud.jpg",
   tests: "/assets/editorial/hero-workspace.jpg",
-  license: "/assets/editorial/closing-art.jpg",
+  license: "/assets/trust/trust-licensing.jpg",
 };
 
 export function TrustFlapGrid() {
   const [flippedIndex, setFlippedIndex] = useState<number | null>(null);
 
   return (
-    <div id="trust" className="mt-10 md:mt-14">
-      {/* Compact 6-Card Split-Flap Bento Grid (2-col compact bento on mobile, 6-col bento on desktop) */}
-      <div className="max-w-[1260px] mx-auto grid grid-cols-2 lg:grid-cols-6 gap-2 rounded-[18px] shadow-[0_18px_48px_rgba(23,23,21,0.07)]">
+    <div id="trust">
+      {/* Compact 6-Card Split-Flap Bento Grid (transparent shadow-free parent, individual shadows on each card) */}
+      <div className="max-w-[1260px] mx-auto grid grid-cols-2 lg:grid-cols-6 gap-2.5 lg:gap-3">
         {TRUST_CARDS.map((card, idx) => {
           const isBig = idx === 0 || idx === 5;
           const gridPlacement =
@@ -49,7 +49,7 @@ export function TrustFlapGrid() {
           return (
             <div
               key={card.id}
-              className={`relative rounded-[14px] border border-[#171715]/15 bg-[#fffdf8] overflow-hidden ${gridPlacement}`}
+              className={`relative rounded-[14px] border border-[#171715] bg-[#fffdf8] overflow-hidden shadow-[4px_4px_0_#171715] transition-transform duration-200 hover:-translate-y-0.5 ${gridPlacement}`}
               onMouseEnter={() => setFlippedIndex(idx)}
               onMouseLeave={() => setFlippedIndex(null)}
             >
@@ -115,22 +115,6 @@ export function TrustFlapGrid() {
             </div>
           );
         })}
-      </div>
-
-      {/* 2 Conversion Utility Buttons on a single line */}
-      <div className="mt-7 md:mt-8 flex flex-nowrap items-center justify-center gap-2.5 sm:gap-3">
-        <Link
-          href="/tools"
-          className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-3 sm:px-5 border border-[#171715] bg-[#cdebfa] text-[12.5px] sm:text-[13.5px] font-bold whitespace-nowrap transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#171715]"
-        >
-          Free GST &amp; HSN Tools <PixelArrow size={11} />
-        </Link>
-        <Link
-          href="/gst-guide"
-          className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-3 sm:px-5 border border-[#171715] bg-[#fffdf8] text-[12.5px] sm:text-[13.5px] font-bold whitespace-nowrap transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#00ad68]"
-        >
-          GST Prep Guide
-        </Link>
       </div>
     </div>
   );

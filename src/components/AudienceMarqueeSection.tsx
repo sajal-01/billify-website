@@ -1,7 +1,6 @@
 import React from "react";
 import { AUDIENCE_CARDS, CAPABILITY_MARQUEE } from "@/data/billify";
 import { AudienceShowcaseClient } from "./AudienceShowcaseClient";
-import { TrustFlapGrid } from "./TrustFlapGrid";
 
 /**
  * Server Component wrapper keeping all SEO headings and audience workflow copy
@@ -28,7 +27,6 @@ export function AudienceMarqueeSection() {
       </div>
 
       <AudienceShowcaseClient capabilities={CAPABILITY_MARQUEE} cards={AUDIENCE_CARDS} />
-      <TrustFlapGrid />
     </section>
   );
 }

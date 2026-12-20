@@ -581,7 +581,142 @@ dialog::backdrop {
   animation: 0.72s cubic-bezier(0.22, 1, 0.36, 1) calc(0.32s + var(--i, 0) * 0.14s) both wally-badge-glint;
 }
 
+/* Keep all buttons sharp-cornered (non-rounded) globally except floating Wally chat launcher */
+button,
+[role="button"],
+input[type="submit"],
+input[type="button"] {
+  border-radius: 0px !important;
+}
+button.wally-fab-round {
+  border-radius: 9999px !important;
+}
+
+/* Thermal Printer Continuous Paper Feed Animation (Hero Desktop Backdrop) */
+@keyframes printer-paper-scroll {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-56px); }
+}
+@keyframes printer-led-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.printer-paper-feed {
+  animation: 3.2s linear infinite printer-paper-scroll;
+}
+.printer-led-dot {
+  animation: 0.9s steps(2) infinite printer-led-pulse;
+}
+.printer-led-glow {
+  animation: 0.9s ease-in-out infinite printer-led-pulse;
+}
+
+/* Autonomous AI Agent Laptop Screen Animations (Hero Desktop Backdrop) */
+@keyframes agent-cursor-path {
+  0%, 100% { transform: translate(96px, 34px); }
+  18% { transform: translate(18px, 31px); }
+  36% { transform: translate(106px, 84px); }
+  58% { transform: translate(136px, 104px); }
+  78% { transform: translate(167px, 146px); }
+  90% { transform: translate(167px, 146px); }
+}
+@keyframes agent-click-ring {
+  0%, 14%, 22%, 32%, 40%, 54%, 62%, 74%, 84%, 100% { transform: scale(0.4); opacity: 0; }
+  18%, 36%, 58%, 78% { transform: scale(1.7); opacity: 0.9; }
+}
+@keyframes agent-type-grow {
+  0%, 8% { transform: scaleX(0.08); }
+  25%, 88% { transform: scaleX(1); }
+  96%, 100% { transform: scaleX(0.08); }
+}
+@keyframes agent-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+@keyframes agent-sidebar-cycle {
+  0%, 24% { transform: translateY(0px); fill: #ffe79c; }
+  25%, 49% { transform: translateY(14px); fill: #cdebfa; }
+  50%, 74% { transform: translateY(28px); fill: #b7e8d0; }
+  75%, 100% { transform: translateY(42px); fill: #f8cde3; }
+}
+@keyframes agent-progress-fill-1 {
+  0%, 15% { transform: scaleX(0.08); }
+  36%, 90% { transform: scaleX(1); }
+  100% { transform: scaleX(0.08); }
+}
+@keyframes agent-progress-fill-2 {
+  0%, 36% { transform: scaleX(0.08); }
+  58%, 90% { transform: scaleX(1); }
+  100% { transform: scaleX(0.08); }
+}
+@keyframes agent-progress-fill-3 {
+  0%, 56% { transform: scaleX(0.08); }
+  76%, 90% { transform: scaleX(1); }
+  100% { transform: scaleX(0.08); }
+}
+@keyframes agent-check-pop-1 {
+  0%, 33% { opacity: 0; transform: scale(0.4); }
+  38%, 90% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.4); }
+}
+@keyframes agent-check-pop-2 {
+  0%, 55% { opacity: 0; transform: scale(0.4); }
+  60%, 90% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.4); }
+}
+@keyframes agent-check-pop-3 {
+  0%, 73% { opacity: 0; transform: scale(0.4); }
+  78%, 90% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.4); }
+}
+@keyframes agent-bar-pulse {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@keyframes agent-scanline {
+  0% { transform: translateY(0px); opacity: 0.7; }
+  85% { transform: translateY(128px); opacity: 0.65; }
+  100% { transform: translateY(128px); opacity: 0; }
+}
+@keyframes agent-approve-flash {
+  0%, 74%, 100% { fill: #171715; }
+  78%, 88% { fill: #00ad68; }
+}
+.agent-cursor { animation: 6.4s cubic-bezier(0.45, 0, 0.25, 1) infinite agent-cursor-path; }
+.agent-click-ring { transform-origin: 0px 0px; animation: 6.4s ease-out infinite agent-click-ring; }
+.agent-type-bar { transform-box: fill-box; transform-origin: left center; animation: 6.4s ease-out infinite agent-type-grow; }
+.agent-caret { animation: 0.85s steps(1) infinite agent-blink; }
+.agent-blink { animation: 1.4s ease-in-out infinite agent-blink; }
+.agent-sidebar-step { animation: 6.4s steps(1) infinite agent-sidebar-cycle; }
+.agent-progress-1 { transform-box: fill-box; transform-origin: left center; animation: 6.4s ease-out infinite agent-progress-fill-1; }
+.agent-progress-2 { transform-box: fill-box; transform-origin: left center; animation: 6.4s ease-out infinite agent-progress-fill-2; }
+.agent-progress-3 { transform-box: fill-box; transform-origin: left center; animation: 6.4s ease-out infinite agent-progress-fill-3; }
+.agent-check-1 { transform-box: fill-box; transform-origin: center; animation: 6.4s ease-out infinite agent-check-pop-1; }
+.agent-check-2 { transform-box: fill-box; transform-origin: center; animation: 6.4s ease-out infinite agent-check-pop-2; }
+.agent-check-3 { transform-box: fill-box; transform-origin: center; animation: 6.4s ease-out infinite agent-check-pop-3; }
+.agent-bar-pulse { transform-box: fill-box; transform-origin: bottom center; animation: 1.6s ease-in-out infinite agent-bar-pulse; }
+.agent-scanline { animation: 3.6s linear infinite agent-scanline; }
+.agent-approve-btn { animation: 6.4s ease-out infinite agent-approve-flash; }
+
 @media (prefers-reduced-motion: reduce) {
+  .printer-paper-feed,
+  .printer-led-dot,
+  .printer-led-glow,
+  .agent-cursor,
+  .agent-click-ring,
+  .agent-type-bar,
+  .agent-caret,
+  .agent-blink,
+  .agent-sidebar-step,
+  .agent-progress-1,
+  .agent-progress-2,
+  .agent-progress-3,
+  .agent-check-1,
+  .agent-check-2,
+  .agent-check-3,
+  .agent-bar-pulse,
+  .agent-scanline,
+  .agent-approve-btn,
   .animate-svg-dash,
   .animate-laser-sweep,
   .animate-soft-pulse,

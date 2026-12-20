@@ -222,7 +222,7 @@ export function DownloadClient({ children }: { children?: React.ReactNode }) {
                   <button
                     type="button"
                     onClick={() => triggerFileDownload(current)}
-                    className="cursor-pointer inline-flex items-center gap-2 min-h-[46px] px-5 rounded-xl border border-[#171715] bg-[#ffc51b] text-[#171715] text-[14px] font-bold shadow-[3px_3px_0_#171715] hover:-translate-y-0.5 hover:bg-[#ffce3a] transition-all"
+                    className="cursor-pointer inline-flex items-center gap-2 min-h-[46px] px-5 rounded-none border border-[#171715] bg-[#ffc51b] text-[#171715] text-[14px] font-bold shadow-[3px_3px_0_#171715] hover:-translate-y-0.5 hover:bg-[#ffce3a] transition-all"
                   >
                     <Download className="w-4 h-4" aria-hidden="true" />
                     <span>Download</span>
@@ -329,7 +329,7 @@ export function DownloadClient({ children }: { children?: React.ReactNode }) {
               href="https://github.com/sajal-01/billify"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#171715] bg-[#171715] text-[#fffdf8] text-[12.5px] font-bold hover:opacity-90"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-none border border-[#171715] bg-[#171715] text-[#fffdf8] text-[12.5px] font-bold hover:opacity-90"
             >
               Releases Page <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
@@ -337,7 +337,7 @@ export function DownloadClient({ children }: { children?: React.ReactNode }) {
               href="https://github.com/sajal-01/billify"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#171715] bg-[#fffdf8] text-[#171715] text-[12.5px] font-bold hover:bg-[#cdebfa]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-none border border-[#171715] bg-[#fffdf8] text-[#171715] text-[12.5px] font-bold hover:bg-[#cdebfa]"
             >
               GitHub Repo <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </a>

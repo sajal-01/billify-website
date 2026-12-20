@@ -74,13 +74,13 @@ export function WallyPersonalityBanner({
             <div className="mt-7 flex flex-wrap gap-2.5">
               <Link
                 href="/download"
-                className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border border-[#171715] bg-[#171715] text-[#fffdf8] text-[13px] font-bold hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#00ad68] transition-all"
+                className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-none border border-[#171715] bg-[#171715] text-[#fffdf8] text-[13px] font-bold hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#00ad68] transition-all"
               >
                 Try Wally in OFFLINE v0.1.0 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
                 href={secondaryHref}
-                className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl border border-[#171715] bg-[#fffdf8] text-[#171715] text-[13px] font-bold hover:bg-[#cdebfa] transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-none border border-[#171715] bg-[#fffdf8] text-[#171715] text-[13px] font-bold hover:bg-[#cdebfa] transition-colors"
               >
                 <Play className="w-3.5 h-3.5" aria-hidden="true" /> {secondaryLabel}
               </Link>

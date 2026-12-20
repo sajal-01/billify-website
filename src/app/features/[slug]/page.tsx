@@ -122,9 +122,14 @@ export default async function FeatureDetailPage({
             </div>
 
             <div className="rounded-[22px] border-2 border-[#171715] bg-[#cdebfa] p-6 shadow-[5px_5px_0_#171715]">
-              <h2 className="text-[17px] font-bold flex items-center gap-2 mb-3">
-                <Sparkles className="w-4 h-4" aria-hidden="true" /> Planned roadmap{" "}
-                <em className="font-serif italic font-normal text-[15px]">(future sign-off)</em>
+              <h2 className="text-[17px] font-bold flex items-start gap-2 mb-3 text-left">
+                <Sparkles className="w-4 h-4 shrink-0 mt-1" aria-hidden="true" />
+                <span>
+                  <span className="block leading-tight">Planned roadmap</span>
+                  <em className="block font-serif italic font-normal text-[14.5px] text-[#171715]/80 mt-0.5 leading-snug">
+                    (future sign-off)
+                  </em>
+                </span>
               </h2>
               <ul className="space-y-2 text-[13.5px] leading-[1.5] m-0 pl-4">
                 {mod.roadmap.map((r) => (
@@ -142,7 +147,7 @@ export default async function FeatureDetailPage({
               </div>
               <Link
                 href={nextMod.href}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#171715] bg-[#171715] text-[#fffdf8] text-[13px] font-bold shrink-0 hover:bg-[#00ad68] hover:text-[#171715] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-none border border-[#171715] bg-[#171715] text-[#fffdf8] text-[13px] font-bold shrink-0 hover:bg-[#00ad68] hover:text-[#171715] transition-colors"
               >
                 Explore {nextMod.shortTitle} <PixelArrow size={10} />
               </Link>

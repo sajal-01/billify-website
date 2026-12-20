@@ -210,14 +210,14 @@ export function IndustriesScrollSection() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href="/industries"
-                className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-full border-2 border-[#171715] bg-[#ffc51b] text-[#171715] text-[13.5px] font-bold shadow-[4px_4px_0_#171715] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#ffe79c]"
+                className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-none border-2 border-[#171715] bg-[#ffc51b] text-[#171715] text-[13.5px] font-bold shadow-[4px_4px_0_#171715] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#ffe79c]"
               >
                 <span>Explore All Industries</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/tools"
-                className="inline-flex items-center gap-1.5 min-h-[46px] px-4 rounded-full border border-[#171715] bg-[#fffdf8] text-[#171715] hover:bg-[#cdebfa] text-[13px] font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[46px] px-4 rounded-none border border-[#171715] bg-[#fffdf8] text-[#171715] hover:bg-[#cdebfa] text-[13px] font-bold transition-colors"
               >
                 Free GST &amp; HSN Tools
               </Link>
