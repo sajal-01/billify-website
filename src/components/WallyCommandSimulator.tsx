@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Sparkles, ArrowUpRight } from "lucide-react";
-import { useViewportRestart } from "@/lib/useViewportRestart";
 
 export const WALLY_PROMPTS = [
   {
@@ -59,7 +58,6 @@ export function WallyCommandSimulator({
   autoPlay = true,
   showFullPageButton = false,
 }: WallyCommandSimulatorProps) {
-  const simRef = useRef<HTMLElement>(null);
   const promptStripRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -67,16 +65,6 @@ export function WallyCommandSimulator({
   const [promptInput, setPromptInput] = useState(WALLY_PROMPTS[0].prompt);
   const [customTyped, setCustomTyped] = useState(false);
   const [seed, setSeed] = useState(0);
-
-  const onEnter = useCallback(() => {
-    setActiveIdx(0);
-    setPromptInput(WALLY_PROMPTS[0].prompt);
-    setCustomTyped(false);
-    setManualPaused(false);
-    setSeed((s) => s + 1);
-  }, []);
-
-  useViewportRestart(simRef, onEnter, 0.08);
 
   useEffect(() => {
     if (!autoPlay || paused || manualPaused || customTyped) return;
@@ -132,7 +120,6 @@ export function WallyCommandSimulator({
 
   return (
     <section
-      ref={simRef}
       id="wally-simulator"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -253,9 +240,16 @@ export function WallyCommandSimulator({
                 </div>
                 <span
                   style={{ "--i": rIdx + 1 } as React.CSSProperties}
-                  className="wally-badge-glint font-mono text-[11px] sm:text-[12px] font-bold px-2.5 py-1 rounded-lg border border-[#171715]/20 bg-[#f3efe6] text-[#171715] max-w-[48%] sm:max-w-none whitespace-normal sm:whitespace-nowrap text-right break-words leading-tight shrink-0"
+                  className="wally-badge-glint inline-flex flex-col items-end sm:flex-row sm:items-center sm:gap-1 w-fit font-mono text-[11px] sm:text-[12px] font-bold px-2.5 py-1 rounded-lg border border-[#171715]/20 bg-[#f3efe6] text-[#171715] whitespace-nowrap text-right leading-tight shrink-0"
                 >
-                  {r.amount}
+                  {r.amount.includes(" + ") ? (
+                    <>
+                      <span>{r.amount.split(" + ")[0]} +</span>
+                      <span>{r.amount.split(" + ")[1]}</span>
+                    </>
+                  ) : (
+                    r.amount
+                  )}
                 </span>
               </div>
             ))}

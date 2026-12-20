@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { HardDrive, Cloud } from "lucide-react";
 import { EDITIONS, EDITION_COMPARISON } from "@/data/billify";
@@ -8,27 +8,58 @@ import { PixelArrow } from "./PixelIcons";
 
 export function EditionsSection() {
   const [hoveredId, setHoveredId] = useState<"offline" | "cloud" | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const scrollStripRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef({ active: false, startX: 0, startScrollLeft: 0 });
+
+  const handleMousePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Only handle mouse drag here; keep touch/pen swipes 100% native for iOS/Android momentum scrolling
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    const el = scrollStripRef.current;
+    if (!el) return;
+    dragStateRef.current = { active: true, startX: e.clientX, startScrollLeft: el.scrollLeft };
+    setIsDragging(true);
+    el.setPointerCapture(e.pointerId);
+  };
+
+  const handleMousePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStateRef.current.active) return;
+    const el = scrollStripRef.current;
+    if (!el) return;
+    el.scrollLeft = dragStateRef.current.startScrollLeft - (e.clientX - dragStateRef.current.startX);
+  };
+
+  const handleMousePointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStateRef.current.active) return;
+    dragStateRef.current.active = false;
+    setIsDragging(false);
+    const el = scrollStripRef.current;
+    if (el && el.hasPointerCapture(e.pointerId)) {
+      el.releasePointerCapture(e.pointerId);
+    }
+  };
 
   return (
     <section
       id="editions"
       aria-labelledby="family-title"
-      className="cv-auto relative border-b border-[#171715] bg-[#f3efe6] overflow-hidden"
+      className="relative border-b border-[#171715] bg-[#f3efe6] overflow-x-clip"
     >
-      {/* Ambient Radial Glow & Grain */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-[-8%] top-[12%] bottom-[-6%] blur-[64px] transition-all duration-700 ${
-          hoveredId === "cloud"
-            ? "bg-[radial-gradient(40%_52%_at_50%_56%,rgba(255,197,27,0.46),transparent_70%),radial-gradient(26%_36%_at_84%_24%,rgba(255,197,27,0.24),transparent_74%)]"
-            : hoveredId === "offline"
-            ? "bg-[radial-gradient(40%_52%_at_50%_56%,rgba(157,220,246,0.52),transparent_70%),radial-gradient(26%_36%_at_84%_24%,rgba(157,220,246,0.26),transparent_74%)]"
-            : "bg-[radial-gradient(36%_48%_at_30%_56%,rgba(157,220,246,0.34),transparent_70%),radial-gradient(36%_48%_at_70%_56%,rgba(255,197,27,0.3),transparent_70%)]"
-        }`}
-      />
-      <div aria-hidden="true" className="grain-overlay pointer-events-none absolute inset-0 opacity-30 mix-blend-overlay" />
+      {/* Ambient Radial Glow & Grain (isolated so section never clips horizontal scroll gestures) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className={`absolute inset-x-[-8%] top-[12%] bottom-[-6%] blur-[64px] transition-all duration-700 ${
+            hoveredId === "cloud"
+              ? "bg-[radial-gradient(40%_52%_at_50%_56%,rgba(255,197,27,0.46),transparent_70%),radial-gradient(26%_36%_at_84%_24%,rgba(255,197,27,0.24),transparent_74%)]"
+              : hoveredId === "offline"
+              ? "bg-[radial-gradient(40%_52%_at_50%_56%,rgba(157,220,246,0.52),transparent_70%),radial-gradient(26%_36%_at_84%_24%,rgba(157,220,246,0.26),transparent_74%)]"
+              : "bg-[radial-gradient(36%_48%_at_30%_56%,rgba(157,220,246,0.34),transparent_70%),radial-gradient(36%_48%_at_70%_56%,rgba(255,197,27,0.3),transparent_70%)]"
+          }`}
+        />
+        <div className="grain-overlay absolute inset-0 opacity-30 mix-blend-overlay" />
+      </div>
 
-      <div className="relative z-10 max-w-[1320px] mx-auto px-5 md:px-[clamp(22px,5vw,80px)] pt-[clamp(66px,8vw,112px)] pb-[clamp(74px,8.4vw,120px)]">
+      <div className="relative z-10 max-w-[1320px] mx-auto px-5 md:px-[clamp(22px,5vw,80px)] pt-[clamp(66px,8vw,112px)]">
         {/* Section Heading */}
         <div className="text-center max-w-[1000px] mx-auto mb-10">
           <p className="font-mono text-[11px] font-bold tracking-[0.13em] uppercase mb-5 before:content-['■'] before:mr-2 before:text-[7px] before:align-[2px]">
@@ -136,10 +167,29 @@ export function EditionsSection() {
             );
           })}
         </div>
+      </div>
 
-        {/* Static Scrollable Horizontal Single-Line OFFLINE vs CLOUD Comparison (no container box, fading left line, extends right) */}
-        <div className="mt-12 w-screen ml-[calc(50%-50vw)] overflow-x-auto no-scrollbar">
-          <div className="relative flex w-max min-w-full pl-6 sm:pl-[max(32px,calc(50vw-600px))] pr-14 sm:pr-24">
+      {/* Static Scrollable Horizontal Single-Line OFFLINE vs CLOUD Comparison — direct full-width child, non-selectable text, native touch swipe + mouse drag */}
+      <div
+        ref={scrollStripRef}
+        role="region"
+        aria-label="Offline vs Cloud edition comparison — swipe horizontally to view all parameters"
+        onPointerDown={handleMousePointerDown}
+        onPointerMove={handleMousePointerMove}
+        onPointerUp={handleMousePointerEnd}
+        onPointerCancel={handleMousePointerEnd}
+        className={`relative z-10 mt-12 w-full overflow-x-auto overflow-y-hidden overscroll-x-contain no-scrollbar select-none ${
+          isDragging ? "cursor-grabbing" : "cursor-grab"
+        }`}
+        style={{
+          WebkitOverflowScrolling: "touch",
+          touchAction: "pan-x pan-y",
+          userSelect: "none",
+          WebkitUserSelect: "none",
+          WebkitTouchCallout: "none",
+        }}
+      >
+        <div className="relative flex w-max min-w-full pl-5 sm:pl-[max(32px,calc(50vw-600px))] pr-14 sm:pr-24 select-none">
             {/* Single continuous static 1px horizontal divider line with fading left end and full right extension */}
             <div
               aria-hidden="true"
@@ -189,18 +239,17 @@ export function EditionsSection() {
                 </div>
               </div>
             ))}
-          </div>
         </div>
+      </div>
 
-        {/* Center-Aligned Classic Get Started CTA linking to /download */}
-        <div className="mt-9 flex justify-center">
-          <Link
-            href="/download"
-            className="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-7 border border-[#171715] bg-[#171715] text-[#fffdf8] text-[15px] font-bold shadow-[4px_4px_0_#00ad68] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#ffc51b] transition-all"
-          >
-            Get Started <PixelArrow size={12} />
-          </Link>
-        </div>
+      {/* Center-Aligned Classic Get Started CTA linking to /download */}
+      <div className="relative z-10 max-w-[1320px] mx-auto px-5 md:px-[clamp(22px,5vw,80px)] pt-9 pb-[clamp(74px,8.4vw,120px)] flex justify-center">
+        <Link
+          href="/download"
+          className="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-7 border border-[#171715] bg-[#171715] text-[#fffdf8] text-[15px] font-bold shadow-[4px_4px_0_#00ad68] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#ffc51b] transition-all"
+        >
+          Get Started <PixelArrow size={12} />
+        </Link>
       </div>
     </section>
   );

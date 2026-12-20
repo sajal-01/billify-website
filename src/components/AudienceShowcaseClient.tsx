@@ -111,12 +111,13 @@ export function AudienceShowcaseClient({ capabilities, cards }: Props) {
       {/* Capability Marquee — continuous non-stop auto-scroll */}
       <div
         aria-label="Verified Billify capabilities and supported workflows"
-        className="max-w-[1280px] mx-auto overflow-hidden"
+        className="max-w-[1280px] mx-auto overflow-hidden py-2"
         style={{
           maskImage: "linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)",
+          WebkitMaskImage: "linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)",
         }}
       >
-        <div className="animate-marquee flex w-max will-change-transform">
+        <div className="animate-marquee flex w-max py-0.5 will-change-transform">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center gap-3 pr-3" aria-hidden={dup === 1}>
               {capabilities.map((cap, idx) => (
