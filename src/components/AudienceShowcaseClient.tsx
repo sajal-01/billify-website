@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
-import type { AudienceCard } from "@/data/billify";
+import type { AudienceCard } from "@/data/gintee";
 
 const CHIP_TINTS = [
   "bg-[#cdebfa]",
@@ -110,7 +110,7 @@ export function AudienceShowcaseClient({ capabilities, cards }: Props) {
     <div>
       {/* Capability Marquee — continuous non-stop auto-scroll */}
       <div
-        aria-label="Verified Billify capabilities and supported workflows"
+        aria-label="Verified Gintee capabilities and supported workflows"
         className="max-w-[1280px] mx-auto overflow-hidden py-2"
         style={{
           maskImage: "linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)",

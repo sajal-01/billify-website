@@ -360,7 +360,7 @@ export function CloudExperienceClient() {
             START LOCALLY TODAY, UPGRADE WHEN CLOUD SHIPS
           </span>
           <h3 className="text-[24px] md:text-[28px] font-semibold tracking-[-0.03em] mt-1 mb-1">
-            Billify CLOUD waitlist is open — use <em className="font-serif italic">Billify OFFLINE</em> in the meantime.
+            Gintee CLOUD waitlist is open — use <em className="font-serif italic">Gintee OFFLINE</em> in the meantime.
           </h3>
           <p className="text-[14px] text-[#171715]/80 m-0">
             Portable <code className="font-mono">.billify</code> archives let your business keep all customer ledgers, items, and GST history without lock-in.

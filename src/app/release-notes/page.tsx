@@ -1,4 +1,4 @@
-import { MILESTONES } from "@/data/billify";
+import { MILESTONES } from "@/data/gintee";
 import { SubpageShell } from "@/components/SubpageShell";
 import { buildPageMetadata } from "@/lib/seo";
 

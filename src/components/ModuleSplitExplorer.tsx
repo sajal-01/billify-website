@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { FEATURE_MODULES, type AccentColor } from "@/data/billify";
+import { FEATURE_MODULES, type AccentColor } from "@/data/gintee";
 import { PixelArrow, PixelCheck } from "./PixelIcons";
 import { useViewportRestart } from "@/lib/useViewportRestart";
 
@@ -115,7 +115,7 @@ export function ModuleSplitExplorer() {
                 <span className="w-2 h-2 rounded-full border border-[#171715]" />
                 <span className="w-2 h-2 rounded-full border border-[#171715]" />
                 <span className="w-2 h-2 rounded-full border border-[#171715]" />
-                <i className="not-italic ml-1.5">billify · {activeModule.slug}</i>
+                <i className="not-italic ml-1.5">gintee · {activeModule.slug}</i>
               </div>
               <span className="text-[#171715] font-bold">IMPLEMENTED BASELINE</span>
             </div>

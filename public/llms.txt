@@ -1,13 +1,13 @@
-# Billify
+# Gintee
 
 > GST billing, inventory and accounting software for Indian small and medium businesses, with an in-app assistant named Wally.
 
-Billify connects the transaction at the counter or desk to the stock movement, payment, tax working papers and books it affects. The business engine — not AI — computes and validates money and tax.
+Gintee connects the transaction at the counter or desk to the stock movement, payment, tax working papers and books it affects. The business engine — not AI — computes and validates money and tax.
 
 ## Editions (Exactly Two)
 
-- **Billify OFFLINE**: Local-first desktop installation where business data is stored locally (`v0.1.0` source baseline; Windows desktop build exists; Android local workflows are a planned target platform).
-- **Billify CLOUD** (Roadmap / Planned): Shared connected workspace across approved devices, branches, and locations once the connected service launches.
+- **Gintee OFFLINE**: Local-first desktop installation where business data is stored locally (`v0.1.0` source baseline; Windows desktop build exists; Android local workflows are a planned target platform).
+- **Gintee CLOUD** (Roadmap / Planned): Shared connected workspace across approved devices, branches, and locations once the connected service launches.
 
 Note: Windows and Android are target device platforms, not separate product editions.
 

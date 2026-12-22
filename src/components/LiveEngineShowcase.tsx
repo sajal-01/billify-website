@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { FEATURE_MODULES, type AccentColor } from "@/data/billify";
+import { FEATURE_MODULES, type AccentColor } from "@/data/gintee";
 import { FEATURE_VISUALS } from "@/data/featureVisuals";
 import { FeatureAnimatedSvg } from "./FeatureAnimatedSvg";
 import { PixelArrow } from "./PixelIcons";

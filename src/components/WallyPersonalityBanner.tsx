@@ -36,8 +36,8 @@ export function WallyPersonalityBanner({
             </HeadingTag>
 
             <p className="mt-4 text-[15.5px] leading-[1.6] text-[#171715]/85 m-0">
-              Wally is Billify’s built-in assistant—accessible right from the floating chat launcher or full-page
-              command workspace. Unlike generic chatbots that guess invoice totals, Wally invokes Billify’s tested
+              Wally is Gintee’s built-in assistant—accessible right from the floating chat launcher or full-page
+              command workspace. Unlike generic chatbots that guess invoice totals, Wally invokes Gintee’s tested
               billing &amp; GST engine and asks for your confirmation before posting anything permanent.
             </p>
           </div>

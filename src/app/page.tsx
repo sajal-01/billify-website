@@ -4,20 +4,20 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   path: "/",
   description:
-    "Create GST invoices, run counter POS, track godown stock, and balance books offline-first. Use Billify OFFLINE today or join the CLOUD waitlist.",
+    "Create GST invoices, run counter POS, track godown stock, and balance books offline-first. Use Gintee OFFLINE today or join the CLOUD waitlist.",
 });
 import { AudienceMarqueeSection } from "@/components/AudienceMarqueeSection";
 import { ModulesRail } from "@/components/ModulesRail";
 import { WallySpotlightSection } from "@/components/WallySpotlightSection";
 import { EditionsSection } from "@/components/EditionsSection";
 import { FaqAndClosing } from "@/components/FaqAndClosing";
-import { FAQ_ITEMS } from "@/data/billify";
+import { FAQ_ITEMS } from "@/data/gintee";
 
 export default function HomePage() {
   const softwareJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Billify",
+    name: "Gintee",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Windows (Desktop baseline), Android (Planned)",
     softwareVersion: "0.1.0",

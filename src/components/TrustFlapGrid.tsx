@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { TRUST_CARDS, type TrustCardItem } from "@/data/billify";
+import { TRUST_CARDS, type TrustCardItem } from "@/data/gintee";
 import { PixelArrow } from "./PixelIcons";
 
 const KIND_BG: Record<TrustCardItem["kind"], string> = {

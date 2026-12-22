@@ -1,6 +1,7 @@
+import { Recognition } from "./Recognition";
 import React from "react";
 import Link from "next/link";
-import { FAQ_ITEMS } from "@/data/billify";
+import { FAQ_ITEMS } from "@/data/gintee";
 import { LaunchUpdateForm } from "./LaunchUpdateForm";
 import { FaqAccordionClient } from "./FaqAccordionClient";
 
@@ -44,6 +45,8 @@ export function FaqAndClosing() {
         </div>
       </section>
 
+      <Recognition />
+
       {/* Vibrant Editorial Closing + Launch Updates Form */}
       <section
         id="get-started"
@@ -74,11 +77,11 @@ export function FaqAndClosing() {
               id="closing-title"
               className="text-[clamp(44px,5.6vw,84px)] font-semibold tracking-[-0.06em] leading-[0.95] text-balance m-0"
             >
-              Put Billify to work.{" "}
+              Put Gintee to work.{" "}
               <em className="font-serif italic font-normal block mt-1">Locally first.</em>
             </h2>
             <p className="mt-5 text-[16.5px] md:text-[18px] font-medium max-w-[460px] leading-[1.45]">
-              Download the offline starter pack now, request a guided walkthrough, or join the Billify CLOUD waitlist for shared multi-branch sync.
+              Download the offline starter pack now, request a guided walkthrough, or join the Gintee CLOUD waitlist for shared multi-branch sync.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link

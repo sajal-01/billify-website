@@ -27,19 +27,19 @@ export default function ToolsPage() {
         <div className="rounded-2xl border border-[#171715] bg-[#fffdf8] p-6">
           <h2 className="text-[19px] font-bold mb-2">Want these calculations wired into your books?</h2>
           <p className="text-[14px] text-[#615e57] leading-[1.5]">
-            In Billify OFFLINE, the same deterministic business engine computes invoice tax splits, weighted-average stock cost, and GSTR-1 V2.2 / GSTR-3B working tables from one transaction.
+            In Gintee OFFLINE, the same deterministic business engine computes invoice tax splits, weighted-average stock cost, and GSTR-1 V2.2 / GSTR-3B working tables from one transaction.
           </p>
           <Link
             href="/features/gst-reconciliation"
             className="mt-3 inline-flex items-center gap-1.5 text-[13.5px] font-bold underline underline-offset-4"
           >
-            Explore GST Preparation in Billify <PixelArrow size={10} />
+            Explore GST Preparation in Gintee <PixelArrow size={10} />
           </Link>
         </div>
         <div className="rounded-2xl border border-[#171715] bg-[#fffdf8] p-6">
           <h2 className="text-[19px] font-bold mb-2">Explore Sample Print &amp; Invoice Formats</h2>
           <p className="text-[14px] text-[#615e57] leading-[1.5]">
-            Inspect Classic A4, Modern Banner, 80 mm thermal POS receipts, Construction RA bills, and Pro Forma layouts supported in Billify.
+            Inspect Classic A4, Modern Banner, 80 mm thermal POS receipts, Construction RA bills, and Pro Forma layouts supported in Gintee.
           </p>
           <Link
             href="/formats"

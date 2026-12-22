@@ -13,9 +13,9 @@ export const metadata = buildPageMetadata({
 const TERMS = [
   { term: "GSTIN", desc: "15-digit Goods and Services Tax Identification Number tying state code, PAN, and registration entity." },
   { term: "HSN / SAC", desc: "Harmonized System of Nomenclature (goods) and Service Accounting Code (services) used on tax invoices and GSTR-1 summaries." },
-  { term: "Godown", desc: "Warehouse or stock storage location. Billify supports multiple godowns and same-GSTIN stock transfers." },
+  { term: "Godown", desc: "Warehouse or stock storage location. Gintee supports multiple godowns and same-GSTIN stock transfers." },
   { term: "ITC", desc: "Input Tax Credit claimed on eligible business purchases, reviewed against supplier invoices via IMS V2.0 / Purchase Register." },
-  { term: "RCM", desc: "Reverse Charge Mechanism—where the recipient pays tax on specified supplies; Billify supports recipient RCM self-invoices." },
+  { term: "RCM", desc: "Reverse Charge Mechanism—where the recipient pays tax on specified supplies; Gintee supports recipient RCM self-invoices." },
 ];
 
 export default function GstGuidePage() {
@@ -24,7 +24,7 @@ export default function GstGuidePage() {
       eyebrow="GST PREPARATION GUIDE"
       title="Practical GST close"
       emphasis="without guesswork"
-      subtitle="How Billify turns day-to-day billing and purchase entry into clean working reports for operator and Chartered Accountant review."
+      subtitle="How Gintee turns day-to-day billing and purchase entry into clean working reports for operator and Chartered Accountant review."
       badge="MANUAL PORTAL WORKFLOW"
       accent="coral"
     >
@@ -45,7 +45,7 @@ export default function GstGuidePage() {
         {/* Workflow Steps */}
         <section className="rounded-2xl border border-[#171715] bg-[#fffdf8] p-6 md:p-8 grid gap-5">
           <h2 className="text-[24px] font-bold tracking-[-0.02em] m-0">
-            Four-Step Monthly GST Working Flow in Billify
+            Four-Step Monthly GST Working Flow in Gintee
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {[

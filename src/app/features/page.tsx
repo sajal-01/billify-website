@@ -1,11 +1,11 @@
-import { FEATURE_MODULES } from "@/data/billify";
+import { FEATURE_MODULES } from "@/data/gintee";
 import { FeaturesShowcaseClient } from "@/components/FeaturesShowcaseClient";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Features",
   description:
-    "Explore Billify's 6 core desktop modules: GST billing, counter POS, godown inventory, double-entry accounting, GST reconciliation, and Wally.",
+    "Explore Gintee's 6 core desktop modules: GST billing, counter POS, godown inventory, double-entry accounting, GST reconciliation, and Wally.",
   path: "/features",
 });
 

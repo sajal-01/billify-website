@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
-import { INDUSTRY_CASES } from "@/data/billify";
+import { INDUSTRY_CASES } from "@/data/gintee";
 import { LiveEngineShowcase } from "@/components/LiveEngineShowcase";
 import { PixelArrow } from "@/components/PixelIcons";
 import { buildPageMetadata } from "@/lib/seo";
@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Industries",
   description:
-    "How Indian retailers, wholesalers, small manufacturers, contractors, service businesses, and CAs use Billify's verified workflows.",
+    "How Indian retailers, wholesalers, small manufacturers, contractors, service businesses, and CAs use Gintee's verified workflows.",
   path: "/industries",
 });
 

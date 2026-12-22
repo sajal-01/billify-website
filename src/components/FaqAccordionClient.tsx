@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import type { FaqItem } from "@/data/billify";
+import type { FaqItem } from "@/data/gintee";
 
 interface Props {
   items: FaqItem[];

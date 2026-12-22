@@ -3,7 +3,7 @@ import { SubpageShell } from "@/components/SubpageShell";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Billify OFFLINE Edition",
+  title: "Gintee OFFLINE Edition",
   description:
     "Run day-to-day GST billing, inventory, POS, and double-entry accounting on your own installation with local storage and encrypted .billify backups.",
   path: "/offline",
@@ -13,7 +13,7 @@ export default function OfflinePage() {
   return (
     <SubpageShell
       eyebrow="EDITION 01 OF 02"
-      title="Billify OFFLINE"
+      title="Gintee OFFLINE"
       emphasis="local-first workspace"
       subtitle="Run day-to-day billing, stock, and bookkeeping on your own installation with business data stored locally—without depending on an always-on internet connection."
       badge="LOCAL DESKTOP IMPLEMENTED · v0.1.0"

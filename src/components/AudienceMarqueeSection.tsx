@@ -1,5 +1,5 @@
 import React from "react";
-import { AUDIENCE_CARDS, CAPABILITY_MARQUEE } from "@/data/billify";
+import { AUDIENCE_CARDS, CAPABILITY_MARQUEE } from "@/data/gintee";
 import { AudienceShowcaseClient } from "./AudienceShowcaseClient";
 
 /**

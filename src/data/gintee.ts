@@ -167,9 +167,9 @@ export const FEATURE_MODULES: FeatureModule[] = [
       "Issue GST and non-GST sales invoices with exact tax snapshots, quotations with revision history, pro forma UPI requests, partial sales orders, delivery challans, and construction running-account bills.",
     ctaLabel: "Explore GST billing",
     href: "/features/gst-billing",
-    seoTitle: "GST Billing, Quotations, Challans & RA Invoices | Billify",
+    seoTitle: "GST Billing, Quotations, Challans & RA Invoices | Gintee",
     seoDescription:
-      "Create GST and non-GST invoices, revised quotations, pro forma requests, delivery challans, and construction running-account bills in Billify.",
+      "Create GST and non-GST invoices, revised quotations, pro forma requests, delivery challans, and construction running-account bills in Gintee.",
     highlights: [
       "GST and non-GST sales invoices for supported B2B and B2C trade cases with HSN/SAC, place of supply, inclusive/exclusive & MRP-inclusive pricing, discounts, freight, and rounding.",
       "Immutable posted financial history: correct issued records via linked credit/debit notes or cancellation rather than silent edits.",
@@ -185,7 +185,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
       "Do not expect challan e-way-bill export directly from delivery challans today.",
     ],
     roadmap: [
-      "Quote acceptance links and customer self-service portal in Billify CLOUD.",
+      "Quote acceptance links and customer self-service portal in Gintee CLOUD.",
       "Policy-defined automated recurring invoicing and WhatsApp Business dispatch.",
     ],
   },
@@ -202,7 +202,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
       "Keyboard-first item search and barcode wedge scanning for fast counter billing. Hold and recall carts, split cash/card/UPI/bank tenders, print 80 mm thermal receipts, and process credit-note returns.",
     ctaLabel: "Explore Counter POS",
     href: "/features/pos",
-    seoTitle: "Offline POS & Counter Billing Software for India | Billify",
+    seoTitle: "Offline POS & Counter Billing Software for India | Gintee",
     seoDescription:
       "Fast keyboard-first counter POS with barcode wedge scanning, hold/recall carts, split tenders, 80 mm thermal receipts, and credit-note returns.",
     highlights: [
@@ -219,7 +219,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     ],
     roadmap: [
       "Enrolled counters with tested USB/Bluetooth scanners, cash drawers, scales, and shift close/variance.",
-      "Enrolled offline checkout cache with queued sales and reconnect reconciliation in Billify CLOUD.",
+      "Enrolled offline checkout cache with queued sales and reconnect reconciliation in Gintee CLOUD.",
     ],
   },
   {
@@ -235,9 +235,9 @@ export const FEATURE_MODULES: FeatureModule[] = [
       "Manage items, SKUs, HSN/SAC codes, alternate units, multi-godown stock, batch manufacture/expiry with FEFO suggestions, serial/IMEI trace, and single-level BOM production orders.",
     ctaLabel: "Explore inventory",
     href: "/features/inventory",
-    seoTitle: "Inventory, Multi-Godown Stock, Batch & BOM Software | Billify",
+    seoTitle: "Inventory, Multi-Godown Stock, Batch & BOM Software | Gintee",
     seoDescription:
-      "Manage items, alternate units, multi-godown transfers, batch expiry FEFO, serial/IMEI tracking, and single-level BOM production in Billify.",
+      "Manage items, alternate units, multi-godown transfers, batch expiry FEFO, serial/IMEI tracking, and single-level BOM production in Gintee.",
     highlights: [
       "Item and service masters with SKUs, categories, brands, MRP, HSN/SAC finder, multiple barcodes, barcode labels, exact alternate unit/pack conversions, and size/colour variants.",
       "Effective-dated retail/trade/party prices, party-item rates, quantity slabs, compound discounts, free-quantity schemes, and stock/credit warnings in supported flows.",
@@ -268,7 +268,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
       "Every posted invoice, vendor bill, receipt, and expense voucher drives double-entry books: Day Book, Trial Balance, Profit & Loss, Balance Sheet, CSV/XLSX bank matching, and MSME payables ageing.",
     ctaLabel: "Explore accounting",
     href: "/features/accounting",
-    seoTitle: "Double-Entry Accounting & Bank Reconciliation | Billify",
+    seoTitle: "Double-Entry Accounting & Bank Reconciliation | Gintee",
     seoDescription:
       "Automatic double-entry books from every sale and purchase, CSV/XLSX bank statement matching, Day Book, Trial Balance, P&L, Balance Sheet, and MSME ageing.",
     highlights: [
@@ -284,7 +284,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
       "WhatsApp/email sharing opens drafts in the user's client rather than automatic carrier delivery.",
     ],
     roadmap: [
-      "Authorized UPI/gateway intents, verified settlement, and bank feeds where provider-approved in Billify CLOUD.",
+      "Authorized UPI/gateway intents, verified settlement, and bank feeds where provider-approved in Gintee CLOUD.",
       "Accountant workspace with audited period close/reopen and cash-flow drill-down.",
     ],
   },
@@ -301,7 +301,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
       "Prepare clean working papers for manual GST portal upload: offline GSTIN checksums, GSTR-1 V2.2 section CSVs, GSTR-3B working tables, IMS V2.0 & Purchase Register v2.4 matching, and NIC JSON / IRP QR workflows.",
     ctaLabel: "Explore GST prep",
     href: "/features/gst-reconciliation",
-    seoTitle: "GST Preparation, IMS V2.0 & GSTR-1 Working Reports | Billify",
+    seoTitle: "GST Preparation, IMS V2.0 & GSTR-1 Working Reports | Gintee",
     seoDescription:
       "Prepare GSTR-1 V2.2 section CSVs, GSTR-3B working tables, IMS Offline Utility V2.0 & Purchase Register v2.4 reconciliation, and NIC e-invoice JSON exports.",
     highlights: [
@@ -312,12 +312,12 @@ export const FEATURE_MODULES: FeatureModule[] = [
       "NIC e-invoice and e-way-bill JSON exports for manual portal use, plus signed IRP response import to print IRN, acknowledgement, and signed GST QR.",
     ],
     caveats: [
-      "Billify prepares working reports for operator and CA review—it does not file GSTR-1/3B directly, pull live GSTR-2B portal JSON, or auto-generate IRNs.",
+      "Gintee prepares working reports for operator and CA review—it does not file GSTR-1/3B directly, pull live GSTR-2B portal JSON, or auto-generate IRNs.",
       "Matching an IRP response to invoice data is not offline cryptographic verification.",
       "RCM self-invoices support eligible unregistered-supplier bills without double posting; always verify current portal rules with your CA.",
     ],
     roadmap: [
-      "Provider-backed GSTIN, IRP, and e-way bill submission/status/cancel and supported 2B/IMS API integrations in Billify CLOUD (subject to provider acceptance).",
+      "Provider-backed GSTIN, IRP, and e-way bill submission/status/cancel and supported 2B/IMS API integrations in Gintee CLOUD (subject to provider acceptance).",
     ],
   },
   {
@@ -333,9 +333,9 @@ export const FEATURE_MODULES: FeatureModule[] = [
       "An in-app assistant that reads your business records, answers with source links and dates, and prepares draft documents calculated by the exact same business engine as the forms—with humans confirming every posting.",
     ctaLabel: "Explore Wally",
     href: "/wally",
-    seoTitle: "Wally — In-App GST & Bookkeeping Assistant | Billify",
+    seoTitle: "Wally — In-App GST & Bookkeeping Assistant | Gintee",
     seoDescription:
-      "Meet Wally: Billify's permission-bound assistant for reading ledgers, stock, and overdue bills and preparing drafts validated by the business engine.",
+      "Meet Wally: Gintee's permission-bound assistant for reading ledgers, stock, and overdue bills and preparing drafts validated by the business engine.",
     highlights: [
       "Floating launcher and full-page chat experience with streamed responses and saved conversation history.",
       "Read lookups across dashboard figures, parties, invoices, items, stock levels, and receivables/payables ageing.",
@@ -442,7 +442,7 @@ export interface EditionCard {
 export const EDITIONS: EditionCard[] = [
   {
     id: "offline",
-    name: "Billify OFFLINE",
+    name: "Gintee OFFLINE",
     badge: "LOCAL INSTALLATION · v0.1.0 BASELINE",
     accent: "sky",
     promise:
@@ -465,7 +465,7 @@ export const EDITIONS: EditionCard[] = [
   },
   {
     id: "cloud",
-    name: "Billify CLOUD",
+    name: "Gintee CLOUD",
     badge: "PLANNED ROADMAP · NOT LIVE YET",
     accent: "yellow",
     promise:
@@ -621,7 +621,7 @@ export const TRUST_CARDS: TrustCardItem[] = [
     tag: "LICENSING",
     title: "Dual-licensed codebase (AGPL + Commercial)",
     description:
-      "The repository is dual-licensed under AGPL plus additional terms or a separate commercial licence—distinct from Billify OFFLINE and CLOUD editions.",
+      "The repository is dual-licensed under AGPL plus additional terms or a separate commercial licence—distinct from Gintee OFFLINE and CLOUD editions.",
     href: "/terms",
   },
 ];
@@ -637,13 +637,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     num: "01",
     question: "Will billing work without internet?",
     answer:
-      "Yes. Billify OFFLINE stores your business database locally on your installation, so counter billing, GST/non-GST invoicing, godown stock movements, receipts, and double-entry books run without internet. Internet is only needed when you upload files to the GST portal, open your WhatsApp or email client to share PDFs, or use an optional off-by-default GSTIN lookup or model download.",
+      "Yes. Gintee OFFLINE stores your business database locally on your installation, so counter billing, GST/non-GST invoicing, godown stock movements, receipts, and double-entry books run without internet. Internet is only needed when you upload files to the GST portal, open your WhatsApp or email client to share PDFs, or use an optional off-by-default GSTIN lookup or model download.",
   },
   {
     num: "02",
     question: "How do OFFLINE and CLOUD differ?",
     answer:
-      "Billify has exactly two editions. Billify OFFLINE is a local-first installation (one active business per installation, local users, and `.billify` backup/restore). Billify CLOUD is our planned shared team workspace across approved devices and branches with hosted recovery, role/branch access controls, and gated cloud integrations once released. Windows and Android are target device platforms, not separate editions.",
+      "Gintee has exactly two editions. Gintee OFFLINE is a local-first installation (one active business per installation, local users, and `.billify` backup/restore). Gintee CLOUD is our planned shared team workspace across approved devices and branches with hosted recovery, role/branch access controls, and gated cloud integrations once released. Windows and Android are target device platforms, not separate editions.",
   },
   {
     num: "03",
@@ -653,9 +653,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     num: "04",
-    question: "Does Billify file GST automatically?",
+    question: "Does Gintee file GST automatically?",
     answer:
-      "No. Billify prepares working reports and portal-ready export files for operator and CA review: offline GSTIN checksum validation, GSTR-1 V2.2 section CSVs, GSTR-3B working tables, IMS Offline Utility V2.0 JSON import and decision export, Purchase Register v2.4 reconciliation, and NIC e-invoice/e-way-bill JSON exports plus signed IRP QR import. Direct portal filing and live GSTR-2B API pulls are not live today.",
+      "No. Gintee prepares working reports and portal-ready export files for operator and CA review: offline GSTIN checksum validation, GSTR-1 V2.2 section CSVs, GSTR-3B working tables, IMS Offline Utility V2.0 JSON import and decision export, Purchase Register v2.4 reconciliation, and NIC e-invoice/e-way-bill JSON exports plus signed IRP QR import. Direct portal filing and live GSTR-2B API pulls are not live today.",
   },
   {
     num: "05",

@@ -1,5 +1,6 @@
 "use client";
 
+import { GinteeWordmark } from "./GinteeWordmark";
 import React, { useState } from "react";
 import Link from "next/link";
 import { PixelArrow } from "./PixelIcons";
@@ -37,7 +38,7 @@ export function LaunchUpdateForm() {
             REQUEST RECORDED
           </span>
           <h3 className="text-[22px] font-bold tracking-[-0.03em] m-0">
-            You’re on the Billify updates list.
+            You’re on the Gintee updates list.
           </h3>
           <p className="text-[14px] text-[#615e57] leading-[1.45] m-0">
             Recorded preference for <b>{businessType}</b> on <b>{device}</b> ({email}). Our release owner follows up directly once signed builds or early-access slots open.
@@ -56,12 +57,12 @@ export function LaunchUpdateForm() {
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate aria-label="Billify launch updates request" className="grid gap-3.5">
+        <form onSubmit={handleSubmit} noValidate aria-label="Gintee launch updates request" className="grid gap-3.5">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-[18px] font-bold tracking-[-0.02em] m-0">
               Get launch updates
             </h3>
-            <img src="/icons/32x32.png" alt="" width={24} height={24} aria-hidden="true" />
+            <GinteeWordmark className="w-16" decorative />
           </div>
 
           <div>
@@ -143,7 +144,7 @@ export function LaunchUpdateForm() {
               className="mt-0.5 accent-[#171715] shrink-0"
             />
             <span>
-              Send me Billify launch updates and release notifications. No GSTINs or financial files are collected here. See{" "}
+              Send me Gintee launch updates and release notifications. No GSTINs or financial files are collected here. See{" "}
               <Link href="/privacy" className="underline text-[#171715]">Privacy</Link>.
             </span>
           </label>

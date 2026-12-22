@@ -29,12 +29,12 @@ interface ChatPromptNode {
 const WALLY_KNOWLEDGE: Record<string, ChatPromptNode> = {
   download: {
     id: "download",
-    title: "Download Billify OFFLINE (v0.1.0)",
+    title: "Download Gintee OFFLINE (v0.1.0)",
     subtitle: "Windows desktop build, Android status & installer info",
     iconName: "download",
     iconBg: "bg-[#cdebfa] text-[#1955d7]",
     reply:
-      "You can explore the Billify OFFLINE v0.1.0 build directly on our Download hub. It detects your device automatically, prepares the matching pack overview with a 5-second countdown, and keeps all platform targets and GitHub release notes in one place. Windows desktop (`e08682d`) is our active baseline; Android runtime verification is upcoming.",
+      "You can explore the Gintee OFFLINE v0.1.0 build directly on our Download hub. It detects your device automatically, prepares the matching pack overview with a 5-second countdown, and keeps all platform targets and GitHub release notes in one place. Windows desktop (`e08682d`) is our active baseline; Android runtime verification is upcoming.",
     cta: { label: "Go to Download Hub →", href: "/download" },
     followUps: ["gst", "wally", "cloud"],
   },
@@ -45,7 +45,7 @@ const WALLY_KNOWLEDGE: Record<string, ChatPromptNode> = {
     iconName: "gst",
     iconBg: "bg-[#ffe79c] text-[#92400e]",
     reply:
-      "Billify handles GST & non-GST sales invoices, revised quotations, pro forma requests, delivery challans, credit/debit notes, and construction Running-Account (RA) bills. Every transaction automatically generates GSTR-1 V2.2 section CSVs, GSTR-3B working tables, NIC e-Invoice JSON, and IMS V2.0 purchase reconciliation reports.",
+      "Gintee handles GST & non-GST sales invoices, revised quotations, pro forma requests, delivery challans, credit/debit notes, and construction Running-Account (RA) bills. Every transaction automatically generates GSTR-1 V2.2 section CSVs, GSTR-3B working tables, NIC e-Invoice JSON, and IMS V2.0 purchase reconciliation reports.",
     cta: { label: "Preview Invoice Formats →", href: "/formats" },
     followUps: ["inventory", "tools_info", "accounting_info"],
   },
@@ -56,7 +56,7 @@ const WALLY_KNOWLEDGE: Record<string, ChatPromptNode> = {
     iconName: "inventory",
     iconBg: "bg-[#b7e8d0] text-[#006c4d]",
     reply:
-      "Inside Billify OFFLINE, billing counters run keyboard-first with USB barcode wedge scanning, hold/recall carts, cash + UPI split tenders, and instant 80 mm thermal receipts. Behind the counter, you get multi-godown transfers, batch/expiry FEFO tracking, serial/IMEI logs, and single-level BOM production costing.",
+      "Inside Gintee OFFLINE, billing counters run keyboard-first with USB barcode wedge scanning, hold/recall carts, cash + UPI split tenders, and instant 80 mm thermal receipts. Behind the counter, you get multi-godown transfers, batch/expiry FEFO tracking, serial/IMEI logs, and single-level BOM production costing.",
     cta: { label: "Explore POS & Inventory →", href: "/features/pos" },
     followUps: ["accounting_info", "gst", "wally"],
   },
@@ -67,18 +67,18 @@ const WALLY_KNOWLEDGE: Record<string, ChatPromptNode> = {
     iconName: "wally",
     iconBg: "bg-[#f8cde3] text-[#9d174d]",
     reply:
-      "Unlike generic AI chatbots that guess numbers, I never invent tax totals or auto-post entries behind your back. When you ask for overdue bills, low-stock items, or a new quotation, I query Billify's tested billing & GST engine and prepare an editable draft that requires your explicit confirmation before saving.",
+      "Unlike generic AI chatbots that guess numbers, I never invent tax totals or auto-post entries behind your back. When you ask for overdue bills, low-stock items, or a new quotation, I query Gintee's tested billing & GST engine and prepare an editable draft that requires your explicit confirmation before saving.",
     cta: { label: "Open Full Wally AI Page →", href: "/wally" },
     followUps: ["languages_info", "gst", "cloud"],
   },
   cloud: {
     id: "cloud",
-    title: "Billify OFFLINE vs CLOUD",
+    title: "Gintee OFFLINE vs CLOUD",
     subtitle: "Local SQLite today vs multi-branch workspace later",
     iconName: "cloud",
     iconBg: "bg-[#f9c1b5] text-[#9a3412]",
     reply:
-      "Billify has exactly two editions: Billify OFFLINE works locally on your own PC using SQLite and encrypted `.billify` backups with zero internet lock-in. Billify CLOUD is our planned multi-branch workspace adding shared live books, field mobile apps, hosted backups, and gated GST/WhatsApp APIs.",
+      "Gintee has exactly two editions: Gintee OFFLINE works locally on your own PC using SQLite and encrypted `.billify` backups with zero internet lock-in. Gintee CLOUD is our planned multi-branch workspace adding shared live books, field mobile apps, hosted backups, and gated GST/WhatsApp APIs.",
     cta: { label: "View Cloud Roadmap →", href: "/cloud" },
     followUps: ["backups_info", "accounting_info", "wally"],
   },
@@ -122,7 +122,7 @@ const WALLY_KNOWLEDGE: Record<string, ChatPromptNode> = {
     iconName: "inventory",
     iconBg: "bg-[#b7e8d0] text-[#006c4d]",
     reply:
-      "Billify OFFLINE creates rolling local safety copies alongside encrypted `.billify` backup bundles and portable ZIP exports (CSV/JSON + manifest). Before restoring an older snapshot, Billify stages and verifies the archive so your active company data is never accidentally overwritten.",
+      "Gintee OFFLINE creates rolling local safety copies alongside encrypted `.billify` backup bundles and portable ZIP exports (CSV/JSON + manifest). Before restoring an older snapshot, Gintee stages and verifies the archive so your active company data is never accidentally overwritten.",
     cta: { label: "Read OFFLINE Specs →", href: "/offline" },
     followUps: ["cloud", "gst", "accounting_info"],
   },
@@ -370,7 +370,7 @@ export function WallyFloatingChat() {
                     Hi there 👋
                   </h4>
                   <p className="text-[13px] text-[#615e57] mt-1 mb-0 leading-[1.42]">
-                    I&apos;m <strong className="text-[#171715]">Wally</strong>. Pick any topic below and I&apos;ll walk you through Billify.
+                    I&apos;m <strong className="text-[#171715]">Wally</strong>. Pick any topic below and I&apos;ll walk you through Gintee.
                   </p>
                 </div>
 

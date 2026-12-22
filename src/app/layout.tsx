@@ -15,11 +15,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Billify | GST Billing, Stock & Accounting India",
-    template: "%s | Billify",
+    default: "Gintee | GST Billing, Stock & Accounting India",
+    template: "%s | Gintee",
   },
   description:
-    "Create GST invoices, run counter POS, track godown stock, and balance books offline-first. Use Billify OFFLINE today or join the CLOUD waitlist.",
+    "Create GST invoices, run counter POS, track godown stock, and balance books offline-first. Use Gintee OFFLINE today or join the CLOUD waitlist.",
   alternates: {
     canonical: SITE_URL,
   },
@@ -35,21 +35,21 @@ export const metadata: Metadata = {
     "GST reconciliation software",
     "IMS V2.0 reconciliation",
     "construction invoice running-account bill",
-    "Billify",
+    "Gintee",
   ],
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
-    siteName: "Billify",
-    title: "Billify | GST Billing, Stock & Accounting India",
+    siteName: "Gintee",
+    title: "Gintee | GST Billing, Stock & Accounting India",
     description:
-      "Keep billing, stock and books together locally with Billify OFFLINE, or join the Billify CLOUD waitlist.",
+      "Keep billing, stock and books together locally with Gintee OFFLINE, or join the Gintee CLOUD waitlist.",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Billify | GST Billing, Stock & Accounting India",
+    title: "Gintee | GST Billing, Stock & Accounting India",
     description:
       "GST billing, counter POS, multi-godown inventory, double-entry books, and Wally assistant in an offline-first workspace.",
     images: [OG_IMAGE_ABSOLUTE],
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
       { url: "/icons/32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/icons/128x128@2x.png", sizes: "256x256", type: "image/png" },
     ],
-    apple: "/icons/ios/AppIcon-512@2x.png",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 

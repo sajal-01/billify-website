@@ -1,9 +1,10 @@
 "use client";
 
+import { GinteeWordmark } from "./GinteeWordmark";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { HERO_OUTCOMES, type AccentColor } from "@/data/billify";
+import { HERO_OUTCOMES, type AccentColor } from "@/data/gintee";
 import { useViewportRestart } from "@/lib/useViewportRestart";
 
 const STACK_THEMES: Record<
@@ -38,7 +39,7 @@ function HeroAnimatedDeskSvg({
   return (
     <svg
       role="img"
-      aria-label="Sunlit Indian business counter desk with an autonomous Billify AI agent operating the laptop screen and thermal receipt printer"
+      aria-label="Sunlit Indian business counter desk with an autonomous Gintee AI agent operating the laptop screen and thermal receipt printer"
       viewBox={viewBox}
       preserveAspectRatio={preserveAspectRatio}
       className={className}
@@ -322,7 +323,7 @@ export function HeroSection() {
             </h1>
 
             <p className="mt-5 max-w-[29em] text-[clamp(16.5px,1.4vw,19px)] leading-[1.5] text-[#171715]/90 text-pretty">
-              Create <strong>GST invoices</strong>, run <strong>counter billing</strong>, track <strong>godown stock</strong>, and balance books in one workspace. Start locally with <strong>Billify OFFLINE</strong> or join the <strong>Billify CLOUD</strong> waitlist.
+              Create <strong>GST invoices</strong>, run <strong>counter billing</strong>, track <strong>godown stock</strong>, and balance books in one workspace. Start locally with <strong>Gintee OFFLINE</strong> or join the <strong>Gintee CLOUD</strong> waitlist.
             </p>
 
             {/* Primary + Secondary CTAs (equal widths, single row on mobile) */}
@@ -331,14 +332,6 @@ export function HeroSection() {
                 href="/download"
                 className="relative inline-flex items-center justify-center gap-1.5 sm:gap-2 w-full sm:w-[202px] min-h-[48px] sm:min-h-[50px] px-2.5 sm:px-4 border border-[#171715] bg-[#171715] text-[#fffdf8] text-[13px] sm:text-[14.5px] font-bold transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#00ad68] whitespace-nowrap"
               >
-                <img
-                  src="/icons/32x32.png"
-                  alt=""
-                  width={18}
-                  height={18}
-                  aria-hidden="true"
-                  className="w-4 h-4 sm:w-[18px] sm:h-[18px] object-contain shrink-0"
-                />
                 <span>Download</span>
                 <span className="font-mono text-[8.5px] leading-none px-1.5 py-[2px] rounded-none bg-[#fffdf8] text-[#171715] font-bold shrink-0">
                   v0.1.0
@@ -426,16 +419,9 @@ export function HeroSection() {
               }}
               aria-live="polite"
               aria-label={`hey wally, ${current.label}. Click to show the next Wally task.`}
-              className={`animate-hero-card w-full h-full border border-[#171715] ${theme.surface} ${theme.ink} grid grid-cols-[44px_1fr] md:grid-cols-[52px_1fr] items-center gap-4 px-5 py-3 text-left cursor-pointer shadow-[0_15px_34px_rgba(23,23,21,0.16)] transition-transform duration-200 hover:-translate-y-0.5 hover:rotate-[-0.35deg]`}
+              className={`animate-hero-card w-full h-full border border-[#171715] ${theme.surface} ${theme.ink} grid grid-cols-[60px_1fr] md:grid-cols-[76px_1fr] items-center gap-4 px-5 py-3 text-left cursor-pointer shadow-[0_15px_34px_rgba(23,23,21,0.16)] transition-transform duration-200 hover:-translate-y-0.5 hover:rotate-[-0.35deg]`}
             >
-              <img
-                src="/icons/128x128@2x.png"
-                alt=""
-                width={52}
-                height={52}
-                aria-hidden="true"
-                className="w-11 h-11 md:w-[52px] md:h-[52px] object-contain"
-              />
+              <GinteeWordmark tone={current.accent === "green" ? "dark" : "light"} className="w-[60px] md:w-[76px]" decorative />
               <p className="m-0 flex flex-wrap items-baseline gap-x-2 gap-y-1 min-w-0">
                 <small className="text-[14px] md:text-[15px] font-extrabold tracking-[-0.015em] shrink-0">
                   hey wally,

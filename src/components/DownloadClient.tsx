@@ -36,11 +36,11 @@ const PLATFORMS: Record<PlatformKey, PlatformMeta> = {
     arch: "Windows 10 / 11 · x64 · v0.1.0",
     badge: "SUPPORTED DESKTOP BASELINE",
     badgeBg: "bg-[#d5f5e5]",
-    headline: "Billify OFFLINE — Windows Starter Kit & Build Pack (v0.1.0)",
+    headline: "Gintee OFFLINE — Windows Starter Kit & Build Pack (v0.1.0)",
     detail:
       "Detected Windows. Includes the v0.1.0 offline starter kit, verified baseline manifest (commit e08682d), local Tauri build steps, and direct GitHub Releases link.",
     downloadUrl: "/downloads/billify-v0.1.0-demo-starter-kit.zip",
-    downloadFilename: "billify-v0.1.0-windows-demo-starter-kit.zip",
+    downloadFilename: "gintee-v0.1.0-windows-demo-starter-kit.zip",
     actionText: "Download Windows Pack (.zip)",
     supported: true,
   },
@@ -50,11 +50,11 @@ const PLATFORMS: Record<PlatformKey, PlatformMeta> = {
     arch: "ARM64 APK · Historical Target · Pending Sign-Off",
     badge: "PLANNED PUBLIC RELEASE",
     badgeBg: "bg-[#ffe79c]",
-    headline: "Billify OFFLINE — Android Release Preview & Desktop Starter Kit",
+    headline: "Gintee OFFLINE — Android Release Preview & Desktop Starter Kit",
     detail:
       "Detected Android. While the Android target compiles historically, a signed ARM64 APK is not yet published. Download the v0.1.0 specification & build kit or join release alerts below.",
     downloadUrl: "/downloads/billify-v0.1.0-demo-starter-kit.zip",
-    downloadFilename: "billify-v0.1.0-demo-starter-kit.zip",
+    downloadFilename: "gintee-v0.1.0-demo-starter-kit.zip",
     actionText: "Download Release Info Kit (.zip)",
     supported: false,
   },
@@ -64,11 +64,11 @@ const PLATFORMS: Record<PlatformKey, PlatformMeta> = {
     arch: "macOS · Build via Tauri Source",
     badge: "SOURCE BUILD SUPPORTED",
     badgeBg: "bg-[#cdebfa]",
-    headline: "Billify OFFLINE — macOS Source Build & Starter Kit (v0.1.0)",
+    headline: "Gintee OFFLINE — macOS Source Build & Starter Kit (v0.1.0)",
     detail:
       "Detected macOS. Grab the v0.1.0 starter pack or pull source from GitHub to compile locally via Tauri while signed Windows builds lead initial distribution.",
     downloadUrl: "/downloads/billify-v0.1.0-demo-starter-kit.zip",
-    downloadFilename: "billify-v0.1.0-macos-source-kit.zip",
+    downloadFilename: "gintee-v0.1.0-macos-source-kit.zip",
     actionText: "Download Starter Kit (.zip)",
     supported: true,
   },
@@ -78,11 +78,11 @@ const PLATFORMS: Record<PlatformKey, PlatformMeta> = {
     arch: "x86_64 AppImage / Source · Tauri",
     badge: "SOURCE BUILD SUPPORTED",
     badgeBg: "bg-[#cdebfa]",
-    headline: "Billify OFFLINE — Linux Source Build & Starter Kit (v0.1.0)",
+    headline: "Gintee OFFLINE — Linux Source Build & Starter Kit (v0.1.0)",
     detail:
       "Detected Linux. Download the v0.1.0 starter pack or build from source on GitHub with Rust + Node.",
     downloadUrl: "/downloads/billify-v0.1.0-demo-starter-kit.zip",
-    downloadFilename: "billify-v0.1.0-linux-source-kit.zip",
+    downloadFilename: "gintee-v0.1.0-linux-source-kit.zip",
     actionText: "Download Starter Kit (.zip)",
     supported: true,
   },
@@ -162,7 +162,7 @@ export function DownloadClient({ children }: { children?: React.ReactNode }) {
           </div>
 
           <h1 className="text-[clamp(36px,4.5vw,66px)] font-semibold tracking-[-0.055em] leading-[0.96] max-w-[18ch] text-balance m-0">
-            Download Billify{" "}
+            Download Gintee{" "}
             <em className="font-serif italic font-medium">OFFLINE</em>
           </h1>
 

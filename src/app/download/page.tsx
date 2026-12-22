@@ -5,9 +5,9 @@ import { DownloadClient } from "@/components/DownloadClient";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Download Billify OFFLINE (v0.1.0)",
+  title: "Download Gintee OFFLINE (v0.1.0)",
   description:
-    "Device-detected download page for Billify OFFLINE v0.1.0 with 5-second auto-download, manual trigger, Windows desktop pack, Android status, and GitHub links.",
+    "Device-detected download page for Gintee OFFLINE v0.1.0 with 5-second auto-download, manual trigger, Windows desktop pack, Android status, and GitHub links.",
   path: "/download",
 });
 
@@ -21,7 +21,7 @@ export default function DownloadPage() {
           <div>
             <h3 className="text-[16px] font-bold m-0 mb-1">Local-First Privacy Guarantee</h3>
             <p className="text-[13px] leading-[1.5] text-[#615e57] m-0">
-              Billify OFFLINE stores invoices, party ledgers, and godown stock on your local SQLite installation—zero forced cloud sync or telemetry lock-in.
+              Gintee OFFLINE stores invoices, party ledgers, and godown stock on your local SQLite installation—zero forced cloud sync or telemetry lock-in.
             </p>
           </div>
         </div>

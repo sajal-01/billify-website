@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle2, AlertTriangle } from "lucide-react";
-import { INDUSTRY_CASES } from "@/data/billify";
+import { INDUSTRY_CASES } from "@/data/gintee";
 import { SubpageShell } from "@/components/SubpageShell";
 import { PixelArrow } from "@/components/PixelIcons";
 import { buildPageMetadata } from "@/lib/seo";
@@ -41,7 +41,7 @@ export default async function IndustryVerticalPage({
     <SubpageShell
       eyebrow="INDUSTRY WORKFLOW"
       title={ind.name}
-      subtitle={`Built for ${ind.examples}. Every workflow below maps directly to Billify's verified desktop baseline.`}
+      subtitle={`Built for ${ind.examples}. Every workflow below maps directly to Gintee's verified desktop baseline.`}
       badge="VERIFIED WORKFLOWS"
       accent="green"
     >

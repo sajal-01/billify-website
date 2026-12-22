@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Wally AI — Autonomous Billing Assistant",
   description:
-    "Meet Wally in Billify: live ledger & stock lookups, human-confirmed document drafts, deterministic GST math, and 9 Indian languages roadmap.",
+    "Meet Wally in Gintee: live ledger & stock lookups, human-confirmed document drafts, deterministic GST math, and 9 Indian languages roadmap.",
   path: "/wally",
 });
 

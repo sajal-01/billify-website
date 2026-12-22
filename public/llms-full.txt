@@ -1,17 +1,17 @@
-# Billify — Full Product & Status Reference
+# Gintee — Full Product & Status Reference
 
 Source snapshot: 18 December 2026, committed baseline `e08682d` (`v0.1.0` in package.json, src-tauri/tauri.conf.json, src-tauri/Cargo.toml).
 
 ## Positioning
-Keep billing, stock and books together. Work locally with Billify OFFLINE, or choose Billify CLOUD for a connected team workspace when it launches.
+Keep billing, stock and books together. Work locally with Gintee OFFLINE, or choose Gintee CLOUD for a connected team workspace when it launches.
 
 ## Editions
-Billify has exactly two editions:
-1. **Billify OFFLINE** — Local business SQLite database on the user's installation; local users (owner, accountant, cashier, stock keeper) with optional approval gates; `.billify` encrypted backups, staged restore, and ZIP export (CSV/JSON/manifest).
+Gintee has exactly two editions:
+1. **Gintee OFFLINE** — Local business SQLite database on the user's installation; local users (owner, accountant, cashier, stock keeper) with optional approval gates; `.billify` encrypted backups, staged restore, and ZIP export (CSV/JSON/manifest).
    - Windows: Desktop app exists in source baseline; public download enables once signed setup & upgrade path are verified and hosted.
    - Android: Target platform for approved local/mobile workflows; signed public APK and Play Store listing not yet verified.
    - GST & Comms: Manual GST portal workflow; share PDFs via the user's WhatsApp/email client; Wally supports lookups and human-confirmed drafts.
-2. **Billify CLOUD** (Planned / Roadmap) — Shared team workspace, branch/tenant access, hosted data/file recovery, provider-backed GST/IRP/WhatsApp Business/OCR workflows, and enrolled offline checkout with reconnect reconciliation. No production shared account, sync, or pricing is live yet.
+2. **Gintee CLOUD** (Planned / Roadmap) — Shared team workspace, branch/tenant access, hosted data/file recovery, provider-backed GST/IRP/WhatsApp Business/OCR workflows, and enrolled offline checkout with reconnect reconciliation. No production shared account, sync, or pricing is live yet.
 
 ## Implemented Feature Boundaries & Caveats
 - **POS**: Keyboard-first & barcode wedge scanning, split cash/card/UPI/bank tenders, thermal receipt, credit-note returns. Not a connected payment gateway or hardware terminal (manual UPI confirmation; no automatic UPI settlement, shift float/close, cash drawer, or scale integration verified).

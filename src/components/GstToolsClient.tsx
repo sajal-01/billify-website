@@ -370,7 +370,7 @@ export function GstToolsClient() {
                 className="w-full min-h-[48px] px-4 rounded-lg border border-[#171715] bg-white font-mono text-[16px] uppercase tracking-[0.06em]"
               />
               <p className="text-[12.5px] text-[#615e57] m-0 leading-[1.45]">
-                Mirrors Billify OFFLINE’s offline GSTIN checksum and state/PAN extraction. Does not query the government portal or store any GSTIN you type.
+                Mirrors Gintee OFFLINE’s offline GSTIN checksum and state/PAN extraction. Does not query the government portal or store any GSTIN you type.
               </p>
             </div>
 

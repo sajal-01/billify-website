@@ -1,5 +1,6 @@
 "use client";
 
+import { GinteeWordmark } from "./GinteeWordmark";
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
@@ -34,19 +35,10 @@ export function SiteHeader() {
     <header className="sticky top-0 z-[70] border-b border-[#171715] bg-[#f3efe6]/95 backdrop-blur-md grid grid-cols-[1fr_auto] lg:grid-cols-[auto_1fr_auto] items-center gap-4 min-h-[68px] lg:min-h-[82px] px-4 md:px-[clamp(22px,3vw,52px)] text-[#171715]">
       <Link
         href="/"
-        aria-label="Billify home"
-        className="inline-flex items-center gap-2.5 h-10 lg:h-11 group w-fit shrink-0"
+        aria-label="Gintee home"
+        className="inline-flex items-center w-fit shrink-0"
       >
-        <img
-          src="/icons/128x128@2x.png"
-          alt="Billify app icon"
-          width={36}
-          height={36}
-          className="w-8 h-8 lg:w-9 lg:h-9 object-contain transition-transform duration-200 group-hover:rotate-[-6deg] group-hover:scale-105"
-        />
-        <span className="text-[22px] lg:text-[24px] font-bold tracking-[-0.045em] leading-none text-[#171715]">
-          Billify
-        </span>
+        <GinteeWordmark className="w-24 lg:w-28" decorative />
       </Link>
 
       <nav className="hidden lg:flex items-center justify-center gap-[clamp(14px,1.8vw,28px)] text-[14px] font-semibold">
@@ -251,7 +243,7 @@ export function SiteHeader() {
           aria-expanded={menuOpen}
           aria-hidden={menuOpen}
           tabIndex={menuOpen ? -1 : 0}
-          aria-controls="billify-mobile-drawer"
+          aria-controls="gintee-mobile-drawer"
           onClick={() => setMenuOpen(true)}
           className="cursor-pointer w-[42px] h-[42px] rounded-none border border-[#171715] bg-[#ffe79c] grid place-items-center shadow-[2px_2px_0_#171715]"
         >
@@ -266,7 +258,7 @@ export function SiteHeader() {
           menuOpen &&
           createPortal(
             <div
-              id="billify-mobile-drawer"
+              id="gintee-mobile-drawer"
               role="dialog"
               aria-modal="true"
               aria-label="Site navigation"
@@ -277,16 +269,10 @@ export function SiteHeader() {
                 <Link
                   href="/"
                   onClick={closeMobileMenu}
-                  className="inline-flex items-center gap-2.5"
+                  aria-label="Gintee home"
+                  className="inline-flex items-center"
                 >
-                  <img
-                    src="/icons/128x128@2x.png"
-                    alt="Billify app icon"
-                    width={34}
-                    height={34}
-                    className="w-8 h-8 object-contain"
-                  />
-                  <span className="text-[22px] font-bold tracking-[-0.045em]">Billify</span>
+                  <GinteeWordmark className="w-24" decorative />
                 </Link>
                 <button
                   type="button"
@@ -358,8 +344,8 @@ export function SiteHeader() {
                   </span>
                   {[
                     { href: "/industries", label: "Industries (6 Verticals)" },
-                    { href: "/offline", label: "Billify OFFLINE" },
-                    { href: "/cloud", label: "Billify CLOUD Roadmap" },
+                    { href: "/offline", label: "Gintee OFFLINE" },
+                    { href: "/cloud", label: "Gintee CLOUD Roadmap" },
                     { href: "/tools", label: "Free GST & HSN Tools" },
                     { href: "/formats", label: "Invoice Print Formats" },
                     { href: "/gst-guide", label: "GST Prep & IMS Guide" },

@@ -4,7 +4,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "GST Invoice Formats & Thermal Receipt Layouts",
   description:
-    "Explore Classic A4, Modern Banner, 80 mm thermal POS receipt, Construction RA bill, and Pro Forma / Quotation print layouts supported in Billify.",
+    "Explore Classic A4, Modern Banner, 80 mm thermal POS receipt, Construction RA bill, and Pro Forma / Quotation print layouts supported in Gintee.",
   path: "/formats",
 });
 

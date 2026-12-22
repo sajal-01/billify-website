@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Support & Launch Requests",
   description:
-    "Get Billify OFFLINE setup assistance, join the Billify CLOUD waitlist, or review hardware and GST preparation guidance.",
+    "Get Gintee OFFLINE setup assistance, join the Gintee CLOUD waitlist, or review hardware and GST preparation guidance.",
   path: "/support",
 });
 
@@ -15,7 +15,7 @@ export default function SupportPage() {
     <SubpageShell
       eyebrow="SUPPORT & ONBOARDING"
       title="Talk to the team"
-      emphasis="behind Billify"
+      emphasis="behind Gintee"
       subtitle="Request a walkthrough of GST billing, counter POS, multi-godown stock, construction RA billing, or IMS V2.0 reconciliation."
       badge="PRE-LAUNCH ONBOARDING"
       accent="yellow"

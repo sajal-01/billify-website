@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
-import { FEATURE_MODULES, type AccentColor, type FeatureModule } from "@/data/billify";
+import { FEATURE_MODULES, type AccentColor, type FeatureModule } from "@/data/gintee";
 import { FEATURE_VISUALS } from "@/data/featureVisuals";
 import { ModuleSplitExplorer } from "./ModuleSplitExplorer";
 import { TrustFlapGrid } from "./TrustFlapGrid";
@@ -301,7 +301,7 @@ export function FeatureCardsGrid({
         <div
           ref={carouselRef}
           onScroll={handleMobileScroll}
-          aria-label="Billify feature cards carousel"
+          aria-label="Gintee feature cards carousel"
           className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory pt-2.5 pb-5 scroll-smooth"
         >
           {FEATURE_MODULES.map((mod) => (
@@ -386,7 +386,7 @@ export function FeatureCardsGrid({
 export function FeaturesShowcaseClient() {
   return (
     <div className="space-y-10">
-      <h1 className="sr-only">Billify Features — Six Connected Business Modules</h1>
+      <h1 className="sr-only">Gintee Features — Six Connected Business Modules</h1>
 
       {/* Mobile Only: Bento Trust Grid replacing ModuleSplitExplorer */}
       <div className="md:hidden">

@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { HardDrive, Cloud } from "lucide-react";
-import { EDITIONS, EDITION_COMPARISON } from "@/data/billify";
+import { EDITIONS, EDITION_COMPARISON } from "@/data/gintee";
 import { PixelArrow } from "./PixelIcons";
 
 export function EditionsSection() {
@@ -75,7 +75,7 @@ export function EditionsSection() {
               onMouseLeave={() => setHoveredId(null)}
               className="font-serif italic font-medium px-1.5 rounded text-[#143746] bg-[linear-gradient(180deg,transparent_54%,rgba(157,220,246,0.62)_54%_92%,transparent_92%)]"
             >
-              Billify OFFLINE
+              Gintee OFFLINE
             </span>{" "}
             locally, or{" "}
             <span
@@ -83,7 +83,7 @@ export function EditionsSection() {
               onMouseLeave={() => setHoveredId(null)}
               className="font-serif italic font-medium px-1.5 rounded text-[#513d0c] bg-[linear-gradient(180deg,transparent_54%,rgba(255,197,27,0.62)_54%_92%,transparent_92%)]"
             >
-              Billify CLOUD
+              Gintee CLOUD
             </span>{" "}
             when it launches.
           </h2>
@@ -146,8 +146,8 @@ export function EditionsSection() {
                       src={isOffline ? "/assets/editorial/edition-offline.jpg" : "/assets/editorial/edition-cloud.jpg"}
                       alt={
                         isOffline
-                          ? "Billify OFFLINE local counter desk with Windows laptop, barcode scanner, thermal printer, and local storage safe"
-                          : "Billify CLOUD connected warehouse godown, retail counter, and tablet synced across branches"
+                          ? "Gintee OFFLINE local counter desk with Windows laptop, barcode scanner, thermal printer, and local storage safe"
+                          : "Gintee CLOUD connected warehouse godown, retail counter, and tablet synced across branches"
                       }
                       width={1152}
                       height={864}

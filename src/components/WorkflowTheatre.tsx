@@ -1,7 +1,8 @@
 "use client";
 
+import { GinteeWordmark } from "./GinteeWordmark";
 import React, { useEffect, useRef, useState } from "react";
-import { WORKFLOW_DEMOS, type AccentColor } from "@/data/billify";
+import { WORKFLOW_DEMOS, type AccentColor } from "@/data/gintee";
 import { PixelArrow, PixelArrowDown, PixelCheck } from "./PixelIcons";
 
 const FIELD_BG: Record<AccentColor, string> = {
@@ -71,7 +72,7 @@ export function WorkflowTheatre({ embedded = false }: { embedded?: boolean }) {
         {/* Tablist */}
         <div
           role="tablist"
-          aria-label="Billify workflow previews"
+          aria-label="Gintee workflow previews"
           className="no-scrollbar border-b border-[#171715] flex md:grid md:grid-cols-5 overflow-x-auto scroll-smooth"
         >
           {WORKFLOW_DEMOS.map((demo, idx) => {
@@ -127,7 +128,7 @@ export function WorkflowTheatre({ embedded = false }: { embedded?: boolean }) {
           {/* Playful Organic Speech Bubble */}
             <div className="relative w-fit max-w-full sm:max-w-[500px] mt-2 bg-[#fffcf2] rounded-[28px_36px_30px_38px/32px_26px_40px_24px] px-5 sm:px-6 py-3.5 sm:py-4 shadow-[0_2px_4px_rgba(23,23,21,0.05),0_16px_34px_rgba(23,23,21,0.1)] animate-card-arrive">
               <small className="absolute -top-3 left-5 sm:left-6 -rotate-2 rounded-full border border-[#171715] bg-[#ef82bb] text-[#171715] px-3.5 py-1 text-[11px] font-extrabold tracking-[0.01em] shadow-[0_6px_14px_rgba(23,23,21,0.16)]">
-                billify flow
+                gintee flow
               </small>
               <span className="font-serif text-[15.5px] md:text-[17.5px] font-medium leading-[1.35] text-[#171715]">
                 {current.wallyAsk}
@@ -421,7 +422,7 @@ export function WorkflowTheatre({ embedded = false }: { embedded?: boolean }) {
               <div className="grid grid-cols-1 lg:grid-cols-[1fr_40px_1fr] items-center gap-4 lg:gap-0 min-w-0 w-full">
                 <article className="min-w-0 animate-card-arrive rounded-2xl border border-[#171715] bg-[#fffdf8] p-4 shadow-[0_14px_28px_rgba(23,23,21,0.13)]">
                   <div className="flex items-center gap-2 mb-3">
-                    <img src="/icons/32x32.png" alt="" width={20} height={20} aria-hidden="true" />
+                    <GinteeWordmark className="w-14" decorative />
                     <b className="text-[13px]">Wally · Committed Baseline (P13)</b>
                   </div>
                   <div className="grid gap-2.5 text-[12px]">

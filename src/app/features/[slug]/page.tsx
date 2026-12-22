@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle2, AlertTriangle, Sparkles } from "lucide-react";
-import { FEATURE_MODULES } from "@/data/billify";
+import { FEATURE_MODULES } from "@/data/gintee";
 import { buildPageMetadata } from "@/lib/seo";
 import { FEATURE_VISUALS } from "@/data/featureVisuals";
 import { SubpageShell } from "@/components/SubpageShell";
@@ -24,7 +24,7 @@ export async function generateMetadata({
   const mod = FEATURE_MODULES.find((m) => m.slug === slug);
   if (!mod) return {};
   return buildPageMetadata({
-    title: mod.seoTitle.replace(" | Billify", ""),
+    title: mod.seoTitle.replace(" | Gintee", ""),
     description: mod.seoDescription,
     path: `/features/${slug}`,
   });

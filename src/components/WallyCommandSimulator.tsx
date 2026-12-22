@@ -177,7 +177,7 @@ export function WallyCommandSimulator({
           </span>
           <div className="relative flex-1 min-w-0">
             <label htmlFor="wally-composer-input" className="sr-only">
-              Ask Wally to look up a Billify record or prepare a draft
+              Ask Wally to look up a Gintee record or prepare a draft
             </label>
             <textarea
               id="wally-composer-input"

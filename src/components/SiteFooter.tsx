@@ -1,3 +1,5 @@
+import { googleFavoritesVerified } from "@/data/recognition";
+import { GinteeWordmark } from "./GinteeWordmark";
 import React from "react";
 import Link from "next/link";
 import { FooterSignupForm } from "./FooterSignupForm";
@@ -11,19 +13,7 @@ export function SiteFooter() {
     <footer className="bg-[#171715] text-[#fffdf8]">
       <div className="border-b border-[#fffdf8]/16 grid grid-cols-1 lg:grid-cols-[minmax(280px,1fr)_minmax(320px,470px)] items-end gap-8 lg:gap-12 px-5 md:px-[clamp(22px,5vw,80px)] pt-14 md:pt-20 pb-11">
         <div className="grid gap-5">
-          <div className="inline-flex items-center gap-3">
-            <img
-              src="/icons/128x128@2x.png"
-              alt="Billify app icon"
-              width={44}
-              height={44}
-              loading="lazy"
-              className="w-11 h-11 object-contain"
-            />
-            <span className="text-[28px] font-bold tracking-[-0.045em] text-[#fffdf8]">
-              billify
-            </span>
-          </div>
+          <GinteeWordmark tone="dark" className="w-36" />
           <p className="text-[clamp(24px,2.4vw,34px)] font-semibold tracking-[-0.045em] leading-[1.08] m-0">
             AI-first GST billing,
             <br />
@@ -54,8 +44,8 @@ export function SiteFooter() {
             Editions
           </h3>
           <ul className="space-y-2 text-[13.5px] text-[#fffdf8]/75">
-            <li><Link href="/offline" className="hover:text-white transition-colors">Billify OFFLINE</Link></li>
-            <li><Link href="/cloud" className="hover:text-white transition-colors">Billify CLOUD (Planned)</Link></li>
+            <li><Link href="/offline" className="hover:text-white transition-colors">Gintee OFFLINE</Link></li>
+            <li><Link href="/cloud" className="hover:text-white transition-colors">Gintee CLOUD (Planned)</Link></li>
             <li><Link href="/download" className="hover:text-white transition-colors">Windows &amp; Android</Link></li>
             <li><Link href="/wally" className="hover:text-white transition-colors">Wally Assistant</Link></li>
           </ul>
@@ -120,8 +110,8 @@ export function SiteFooter() {
             <Link href="/features/inventory" className="min-h-[34px] py-1 flex items-center hover:text-white">Inventory &amp; BOM</Link>
             <Link href="/features/accounting" className="min-h-[34px] py-1 flex items-center hover:text-white">Accounting</Link>
             <Link href="/features/gst-reconciliation" className="min-h-[34px] py-1 flex items-center hover:text-white">GST Prep</Link>
-            <Link href="/offline" className="min-h-[34px] py-1 flex items-center hover:text-white">Billify OFFLINE</Link>
-            <Link href="/cloud" className="min-h-[34px] py-1 flex items-center hover:text-white">Billify CLOUD</Link>
+            <Link href="/offline" className="min-h-[34px] py-1 flex items-center hover:text-white">Gintee OFFLINE</Link>
+            <Link href="/cloud" className="min-h-[34px] py-1 flex items-center hover:text-white">Gintee CLOUD</Link>
             <Link href="/wally" className="min-h-[34px] py-1 flex items-center hover:text-white">Wally Assistant</Link>
             <Link href="/download" className="min-h-[34px] py-1 flex items-center hover:text-white">Downloads</Link>
           </div>
@@ -149,6 +139,12 @@ export function SiteFooter() {
         <span className="text-[#ffc51b] text-[10px] tracking-[0.08em] md:mr-auto shrink-0">
           GEO DISCOVERY
         </span>
+        {googleFavoritesVerified && (
+          <a href="https://www.google.com/preferences/favorites?q=rootmantle.tech"
+             className="inline-flex items-center min-h-11 shrink-0 text-[#ffc51b] hover:underline focus-visible:outline-2">
+            Add to favorites on Google
+          </a>
+        )}
         <a href="/llms.txt" className="text-[#fffdf8]/70 hover:text-white shrink-0">llms.txt</a>
         <a href="/llms-full.txt" className="text-[#fffdf8]/70 hover:text-white shrink-0">llms-full.txt</a>
         <a href="/sitemap.xml" className="text-[#fffdf8]/70 hover:text-white shrink-0">sitemap.xml</a>
@@ -158,7 +154,7 @@ export function SiteFooter() {
 
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-5 md:px-[clamp(22px,5vw,80px)] pt-6 pb-[max(2.25rem,calc(1.5rem+env(safe-area-inset-bottom)))] text-[11.5px] text-[#fffdf8]/65">
         <span>
-          © 2026 Billify · Source baseline v0.1.0 (e08682d) · Dual-licensed (AGPL + Commercial)
+          © 2026 Gintee · Source baseline v0.1.0 (e08682d) · Dual-licensed (AGPL + Commercial)
         </span>
         <div className="flex items-center gap-4">
           <Link href="/privacy" className="hover:text-white">Privacy</Link>

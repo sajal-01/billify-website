@@ -33,7 +33,7 @@ export function WallySpotlightSection() {
         <div>
           <div className="text-center max-w-[820px] mx-auto mb-8">
             <p className="font-mono text-[11px] font-bold tracking-[0.13em] uppercase mb-4 before:content-['■'] before:mr-2 before:text-[7px] before:align-[2px]">
-              MEET WALLY · BUILT INSIDE BILLIFY
+              MEET WALLY · BUILT INSIDE GINTEE
             </p>
           </div>
           <WallyPersonalityBanner

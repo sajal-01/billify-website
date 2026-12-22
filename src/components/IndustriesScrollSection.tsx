@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { INDUSTRY_CASES } from "@/data/billify";
+import { INDUSTRY_CASES } from "@/data/gintee";
 
 const ROW_HIGHLIGHT_BG = [
   "bg-[#cdebfa]",
@@ -95,14 +95,14 @@ export function IndustriesScrollSection() {
 
         {/* Two-Column Interactive Showcase: Sticky Photorealistic Card (Left) + Numbered Stack (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-8 lg:gap-14 items-start">
-          {/* Left Column: Photorealistic Preview Card matching sajaltech.com card anatomy on Billify light theme */}
+          {/* Left Column: Photorealistic Preview Card matching sajaltech.com card anatomy on Gintee light theme */}
           <div className="lg:sticky lg:top-24">
             <div className="relative rounded-[24px] border border-[#171715] bg-[#fffdf8] overflow-hidden shadow-[0_2px_4px_rgba(23,23,21,0.08),0_22px_48px_rgba(23,23,21,0.14)]">
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#e7e1d4]">
                 <img
                   key={activeCase.id}
                   src={activeCase.image}
-                  alt={`${activeCase.name} using Billify for ${activeCase.examples}`}
+                  alt={`${activeCase.name} using Gintee for ${activeCase.examples}`}
                   width={1152}
                   height={864}
                   loading="lazy"

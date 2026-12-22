@@ -23,7 +23,7 @@ export function FooterSignupForm() {
         >
           <PixelMail size={14} />
         </i>
-        First dibs on shiny Billify drops &amp; sweet notes.
+        First dibs on shiny Gintee drops &amp; sweet notes.
       </label>
       <div className="grid grid-cols-[1fr_auto] gap-2 p-1.5 rounded-full border border-[#fffdf8]/32 focus-within:border-[#fffdf8]/70 transition-colors">
         <input
@@ -49,7 +49,7 @@ export function FooterSignupForm() {
       <span role="status" aria-live="polite" className="text-[12px] text-[#fffdf8]/65 leading-snug">
         {submitted
           ? "Recorded in preview session. Use the Launch Updates form above to register your business type and edition preference."
-          : "Product dispatches for Billify OFFLINE builds and CLOUD early access — zero spam, no GSTIN required."}
+          : "Product dispatches for Gintee OFFLINE builds and CLOUD early access — zero spam, no GSTIN required."}
       </span>
     </form>
   );
