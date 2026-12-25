@@ -34,8 +34,8 @@ export function FaqAndClosing() {
               Clear status on offline usage, Windows &amp; Android builds, GST preparation limits, Wally boundaries, backups, and POS hardware.
             </p>
             <div className="mt-5 flex flex-wrap gap-4 text-[13px] font-bold underline underline-offset-4">
-              <Link href="/download">Download OFFLINE v0.1.0</Link>
-              <Link href="/release-notes">Release notes (v0.1.0)</Link>
+              <Link href="/download">Download Gintee OFFLINE</Link>
+              <Link href="/release-notes">Release notes</Link>
               <Link href="/privacy">Privacy</Link>
               <Link href="/terms">Terms &amp; Licence</Link>
             </div>
@@ -88,7 +88,7 @@ export function FaqAndClosing() {
                 href="/download"
                 className="inline-flex items-center gap-2 min-h-[44px] px-4 border border-[#171715] bg-[#171715] text-[#fffdf8] text-[13.5px] font-bold hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#ffc51b] transition-all"
               >
-                Download OFFLINE v0.1.0 →
+                Download Gintee OFFLINE →
               </Link>
               <Link
                 href="/wally"

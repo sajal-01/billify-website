@@ -25,8 +25,8 @@ export const CAPABILITY_MARQUEE = [
   "IMS V2.0 & GSTR-1 CSV",
   "Double-Entry Books",
   ".billify Encrypted Backups",
-  "Windows Desktop (v0.1.0)",
-  "Android (Planned)",
+  "Windows x64",
+  "Android ARM64",
   "Wally Assistant",
   "11 Bundled Theme Presets",
 ];
@@ -443,14 +443,14 @@ export const EDITIONS: EditionCard[] = [
   {
     id: "offline",
     name: "Gintee OFFLINE",
-    badge: "LOCAL INSTALLATION · v0.1.0 BASELINE",
+    badge: "LOCAL INSTALLATION",
     accent: "sky",
     promise:
       "Run billing, stock, and books locally on your PC with full data ownership.",
     bestFor: "Counters, single shops, and offices needing zero-internet reliability.",
     platforms: {
-      windows: "Windows desktop build exists (v0.1.0 baseline).",
-      android: "Android target compiled; signed public APK pending.",
+      windows: "Windows x64 installer from GitHub Releases.",
+      android: "Signed APK for ARM64 devices running Android 7.0 or later.",
     },
     highlights: [
       "**Local SQLite database** — one active business per PC with role controls.",
@@ -458,7 +458,7 @@ export const EDITIONS: EditionCard[] = [
       "**Encrypted `.billify` backups** — staged restore + portable ZIP export.",
       "**Manual GST exports** — GSTR-1 V2.2 CSVs, IMS JSON & NIC e-Invoice JSON.",
     ],
-    ctaPrimary: "Download OFFLINE (v0.1.0)",
+    ctaPrimary: "Download Gintee OFFLINE",
     ctaHref: "/download",
     ctaSecondary: "Explore OFFLINE specs",
     ctaSecondaryHref: "/offline",
@@ -520,15 +520,15 @@ export const EDITION_COMPARISON: ComparisonRow[] = [
   },
   {
     dimension: "Windows",
-    offlineLead: "Desktop build ready (v0.1.0).",
-    offline: "Previewed now ahead of signed public setup and update channel.",
+    offlineLead: "Windows x64 installer available.",
+    offline: "Download the current installer from GitHub Releases.",
     cloudLead: "Planned desktop client.",
     cloud: "Connected desktop app syncing directly to your cloud workspace.",
   },
   {
     dimension: "Android",
     offlineLead: "Companion build compiled.",
-    offline: "Device runtime checks and signed public APK still pending.",
+    offline: "Signed direct-download APK for Android ARM64 devices.",
     cloudLead: "Planned field & owner app.",
     cloud: "Stock checks, orders, and approvals synced across your branches.",
   },
@@ -612,7 +612,7 @@ export const TRUST_CARDS: TrustCardItem[] = [
     stat: "468 tests",
     title: "Baseline e08682d verified",
     description:
-      "468 frontend tests passed at committed baseline e08682d across P01–P13, B03–B15, and G01 milestones. Signed installer & device checks precede v1 launch.",
+      "The historical baseline recorded 468 passing frontend tests. See the release notes for the current stable version.",
     href: "/release-notes",
   },
   {

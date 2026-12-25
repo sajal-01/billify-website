@@ -29,12 +29,12 @@ interface ChatPromptNode {
 const WALLY_KNOWLEDGE: Record<string, ChatPromptNode> = {
   download: {
     id: "download",
-    title: "Download Gintee OFFLINE (v0.1.0)",
+    title: "Download Gintee OFFLINE",
     subtitle: "Windows desktop build, Android status & installer info",
     iconName: "download",
     iconBg: "bg-[#cdebfa] text-[#1955d7]",
     reply:
-      "You can explore the Gintee OFFLINE v0.1.0 build directly on our Download hub. It detects your device automatically, prepares the matching pack overview with a 5-second countdown, and keeps all platform targets and GitHub release notes in one place. Windows desktop (`e08682d`) is our active baseline; Android runtime verification is upcoming.",
+      "The download page shows the latest stable Windows x64 installer and Android ARM64 APK from GitHub. On a supported platform it can start the download automatically, or you can choose the installer yourself.",
     cta: { label: "Go to Download Hub →", href: "/download" },
     followUps: ["gst", "wally", "cloud"],
   },

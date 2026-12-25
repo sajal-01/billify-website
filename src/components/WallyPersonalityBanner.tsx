@@ -76,7 +76,7 @@ export function WallyPersonalityBanner({
                 href="/download"
                 className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-none border border-[#171715] bg-[#171715] text-[#fffdf8] text-[13px] font-bold hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#00ad68] transition-all"
               >
-                Try Wally in OFFLINE v0.1.0 <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                Try Wally in Gintee OFFLINE <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
                 href={secondaryHref}

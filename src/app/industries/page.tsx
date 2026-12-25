@@ -90,7 +90,7 @@ export default function IndustriesPage() {
                 href="/download"
                 className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#615e57] hover:text-[#171715]"
               >
-                Download OFFLINE v0.1.0
+                Download Gintee OFFLINE
               </Link>
             </div>
           </article>

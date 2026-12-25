@@ -131,7 +131,7 @@ export function EditionsSection() {
                       isOffline ? "bg-[#00ad68] text-[#171715]" : "bg-[#fffdf8] text-[#171715]"
                     }`}
                   >
-                    {isOffline ? "AVAILABLE v0.1.0" : "ROADMAP WAITLIST"}
+                    {isOffline ? "AVAILABLE NOW" : "ROADMAP WAITLIST"}
                   </span>
                 </div>
 

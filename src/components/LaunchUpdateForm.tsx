@@ -115,7 +115,7 @@ export function LaunchUpdateForm() {
                 className="w-full min-h-[44px] px-2.5 rounded-lg border border-[#171715]/40 bg-white text-[16px]"
               >
                 <option value="Windows">Windows Desktop</option>
-                <option value="Android">Android (Planned updates)</option>
+                <option value="Android">Android</option>
               </select>
             </div>
           </div>

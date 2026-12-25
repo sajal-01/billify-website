@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { getLatestRelease } from "@/lib/releases.server";
 import { HeroSection } from "@/components/HeroSection";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -13,14 +15,17 @@ import { EditionsSection } from "@/components/EditionsSection";
 import { FaqAndClosing } from "@/components/FaqAndClosing";
 import { FAQ_ITEMS } from "@/data/gintee";
 
-export default function HomePage() {
+export const revalidate = 300;
+
+export default async function HomePage() {
+  const release = await getLatestRelease();
   const softwareJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Gintee",
     applicationCategory: "BusinessApplication",
-    operatingSystem: "Windows (Desktop baseline), Android (Planned)",
-    softwareVersion: "0.1.0",
+    operatingSystem: "Windows x64, Android ARM64",
+    ...(release && { softwareVersion: release.tag.slice(1) }),
     description:
       "GST billing, inventory, counter POS, double-entry accounting, and GST working report preparation for Indian small and medium businesses, with in-app assistant Wally.",
     featureList: [
@@ -71,6 +76,15 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <HeroSection />
+      {release && (
+        <aside aria-label="Latest stable release" className="border-y border-[#171715] bg-[#b7e8d0] px-5 py-3 text-[#171715]">
+          <div className="mx-auto flex max-w-[1100px] flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+            <strong>Latest stable release: {release.tag}</strong>
+            <Link href="/release-notes" className="inline-flex min-h-[44px] items-center font-bold underline underline-offset-4">Read release notes</Link>
+            <Link href="/download" className="inline-flex min-h-[44px] items-center font-bold underline underline-offset-4">Get the installer</Link>
+          </div>
+        </aside>
+      )}
       <AudienceMarqueeSection />
       <ModulesRail />
       <WallySpotlightSection />

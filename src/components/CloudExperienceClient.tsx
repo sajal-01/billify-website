@@ -378,7 +378,7 @@ export function CloudExperienceClient() {
             href="/download"
             className="inline-flex items-center gap-2 min-h-[46px] px-4 rounded-none border border-[#171715] bg-[#fffdf8] text-[#171715] text-[13.5px] font-bold hover:bg-[#cdebfa]"
           >
-            Download OFFLINE v0.1.0
+            Download Gintee OFFLINE
           </Link>
         </div>
       </div>

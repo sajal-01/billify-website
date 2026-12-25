@@ -94,7 +94,7 @@ export default async function IndustryVerticalPage({
               href="/download"
               className="mt-2 inline-flex items-center justify-center gap-2 min-h-[44px] px-4 border border-[#171715] bg-[#171715] text-[#fffdf8] text-[13.5px] font-bold hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#00ad68] transition-all"
             >
-              Download OFFLINE v0.1.0 <PixelArrow size={11} />
+              Download Gintee OFFLINE <PixelArrow size={11} />
             </Link>
           </div>
         </div>

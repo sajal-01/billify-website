@@ -1,19 +1,22 @@
-import React from "react";
 import Link from "next/link";
 import { ShieldCheck, FileArchive } from "lucide-react";
 import { DownloadClient } from "@/components/DownloadClient";
 import { buildPageMetadata } from "@/lib/seo";
+import { getLatestRelease } from "@/lib/releases.server";
+
+export const revalidate = 300;
 
 export const metadata = buildPageMetadata({
-  title: "Download Gintee OFFLINE (v0.1.0)",
+  title: "Download Gintee OFFLINE",
   description:
-    "Device-detected download page for Gintee OFFLINE v0.1.0 with 5-second auto-download, manual trigger, Windows desktop pack, Android status, and GitHub links.",
+    "Download the latest stable Gintee installer for Windows x64 or Android ARM64 from GitHub.",
   path: "/download",
 });
 
-export default function DownloadPage() {
+export default async function DownloadPage() {
+  const release = await getLatestRelease();
   return (
-    <DownloadClient>
+    <DownloadClient release={release}>
       {/* Honest Verification & Offline Architecture Footer */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div className="rounded-2xl border border-[#171715] bg-[#fffdf8] p-5 flex items-start gap-3">

@@ -334,7 +334,7 @@ export function HeroSection() {
               >
                 <span>Download</span>
                 <span className="font-mono text-[8.5px] leading-none px-1.5 py-[2px] rounded-none bg-[#fffdf8] text-[#171715] font-bold shrink-0">
-                  v0.1.0
+                  Stable
                 </span>
                 <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-visible">
                   <i className="cta-star absolute top-[2px] left-[10%] text-[18px] not-italic opacity-0" style={{ "--dx": "-12px", "--rot": "-18deg", animationDelay: "0.5s" } as React.CSSProperties}>⭐</i>

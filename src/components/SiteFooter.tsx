@@ -71,7 +71,7 @@ export function SiteFooter() {
             <li><Link href="/tools" className="hover:text-white transition-colors">GST &amp; HSN Tools</Link></li>
             <li><Link href="/formats" className="hover:text-white transition-colors">Invoice Formats</Link></li>
             <li><Link href="/gst-guide" className="hover:text-white transition-colors">GST Prep Guide</Link></li>
-            <li><Link href="/release-notes" className="hover:text-white transition-colors">Release Notes (v0.1.0)</Link></li>
+            <li><Link href="/release-notes" className="hover:text-white transition-colors">Release Notes</Link></li>
             <li><Link href="/#faq" className="hover:text-white transition-colors">FAQ</Link></li>
           </ul>
         </div>
@@ -149,12 +149,12 @@ export function SiteFooter() {
         <a href="/llms-full.txt" className="text-[#fffdf8]/70 hover:text-white shrink-0">llms-full.txt</a>
         <a href="/sitemap.xml" className="text-[#fffdf8]/70 hover:text-white shrink-0">sitemap.xml</a>
         <a href="/robots.txt" className="text-[#fffdf8]/70 hover:text-white shrink-0">robots.txt</a>
-        <Link href="/release-notes" className="text-[#fffdf8]/70 hover:text-white shrink-0">Baseline e08682d</Link>
+        <Link href="/release-notes" className="text-[#fffdf8]/70 hover:text-white shrink-0">Latest release</Link>
       </div>
 
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-5 md:px-[clamp(22px,5vw,80px)] pt-6 pb-[max(2.25rem,calc(1.5rem+env(safe-area-inset-bottom)))] text-[11.5px] text-[#fffdf8]/65">
         <span>
-          © 2026 Gintee · Source baseline v0.1.0 (e08682d) · Dual-licensed (AGPL + Commercial)
+          © 2026 Gintee · Dual-licensed (AGPL + Commercial)
         </span>
         <div className="flex items-center gap-4">
           <Link href="/privacy" className="hover:text-white">Privacy</Link>

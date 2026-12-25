@@ -16,7 +16,7 @@ export default function OfflinePage() {
       title="Gintee OFFLINE"
       emphasis="local-first workspace"
       subtitle="Run day-to-day billing, stock, and bookkeeping on your own installation with business data stored locally—without depending on an always-on internet connection."
-      badge="LOCAL DESKTOP IMPLEMENTED · v0.1.0"
+      badge="WINDOWS X64 · ANDROID ARM64"
       accent="sky"
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -25,7 +25,7 @@ export default function OfflinePage() {
             <Monitor className="w-5 h-5" aria-hidden="true" /> Windows Platform
           </h2>
           <p className="text-[14px] leading-[1.5] text-[#615e57] m-0">
-            The Windows desktop build exists at baseline e08682d (v0.1.0). Public download enables once the signed Windows setup and upgrade path are accepted and hosted.
+            Download the latest Windows x64 installer from the download page. The app verifies updates before installation.
           </p>
         </div>
 
@@ -34,7 +34,7 @@ export default function OfflinePage() {
             <Smartphone className="w-5 h-5" aria-hidden="true" /> Android Platform
           </h2>
           <p className="text-[14px] leading-[1.5] text-[#615e57] m-0">
-            Android is the target mobile platform for approved local workflows. Historical project compilation is recorded, while device acceptance and a signed public APK are pending.
+            The signed ARM64 APK is available for direct download. It requires Android 7.0 or later and a compatible Android System WebView.
           </p>
         </div>
 

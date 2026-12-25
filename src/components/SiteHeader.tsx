@@ -217,7 +217,7 @@ export function SiteHeader() {
         >
           <span>Download</span>
           <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-none bg-[#fffdf8] text-[#171715] font-bold">
-            v0.1.0
+            Stable
           </span>
         </Link>
       </div>
@@ -293,7 +293,7 @@ export function SiteHeader() {
                     style={{ "--i": 0 } as React.CSSProperties}
                     className="mobile-nav-rise flex items-center justify-between min-h-[52px] px-4 border-2 border-[#171715] bg-[#171715] text-[#fffdf8] text-[14px] font-bold shadow-[4px_4px_0_#00ad68]"
                   >
-                    <span>Download OFFLINE v0.1.0</span>
+                    <span>Download Gintee OFFLINE</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                   <Link
@@ -349,7 +349,7 @@ export function SiteHeader() {
                     { href: "/tools", label: "Free GST & HSN Tools" },
                     { href: "/formats", label: "Invoice Print Formats" },
                     { href: "/gst-guide", label: "GST Prep & IMS Guide" },
-                    { href: "/release-notes", label: "Release Notes (v0.1.0)" },
+                    { href: "/release-notes", label: "Release Notes" },
                     { href: "/support", label: "Support & Help" },
                   ].map((item, idx) => (
                     <Link
