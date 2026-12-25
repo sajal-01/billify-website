@@ -4,16 +4,16 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://rootmantle.tech"
 ).replace(/\/$/, "");
 
-export const OG_IMAGE_PATH = "/logo/gintee-dark-bg.png";
+export const OG_IMAGE_PATH = "/assets/editorial/gintee-home-hero-og-1200x630.jpg";
 export const OG_IMAGE_ABSOLUTE = `${SITE_URL}${OG_IMAGE_PATH}`;
 
 export const DEFAULT_OG_IMAGE = {
   url: OG_IMAGE_ABSOLUTE,
   secureUrl: OG_IMAGE_ABSOLUTE,
-  width: 2048,
-  height: 1024,
-  type: "image/png",
-  alt: "Gintee — GST Billing, Counter POS, Multi-Godown Inventory & Wally AI",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Gintee: GST billing, stock and books in one offline-first workspace, shown beside a laptop and receipt printer",
 };
 
 interface PageMetaOptions {
@@ -57,7 +57,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [OG_IMAGE_ABSOLUTE],
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }

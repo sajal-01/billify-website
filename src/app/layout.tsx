@@ -3,7 +3,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { WallyFloatingChat } from "@/components/WallyFloatingChat";
-import { DEFAULT_OG_IMAGE, OG_IMAGE_ABSOLUTE, SITE_URL } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     title: "Gintee | GST Billing, Stock & Accounting India",
     description:
       "GST billing, counter POS, multi-godown inventory, double-entry books, and Wally assistant in an offline-first workspace.",
-    images: [OG_IMAGE_ABSOLUTE],
+    images: [DEFAULT_OG_IMAGE],
   },
   icons: {
     icon: [
