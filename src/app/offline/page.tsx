@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Gintee OFFLINE Edition",
   description:
-    "Run day-to-day GST billing, inventory, POS, and double-entry accounting on your own installation with local storage and encrypted .billify backups.",
+    "Run day-to-day GST billing, inventory, POS, and double-entry accounting on your own installation with local storage and encrypted Gintee backups.",
   path: "/offline",
 });
 
@@ -43,7 +43,7 @@ export default function OfflinePage() {
             <ShieldCheck className="w-5 h-5 text-[#00ad68]" aria-hidden="true" /> Data &amp; Backups
           </h2>
           <p className="text-[14px] leading-[1.5] text-[#615e57] m-0">
-            One active business per installation with local role enforcement, `.billify` passphrase-encrypted backups, staged restore safety copies, and portable ZIP exports.
+            One active business per installation with local role enforcement, passphrase-encrypted Gintee backups, staged restore safety copies, and portable ZIP exports.
           </p>
         </div>
       </div>

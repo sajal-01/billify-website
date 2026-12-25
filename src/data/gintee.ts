@@ -24,7 +24,7 @@ export const CAPABILITY_MARQUEE = [
   "Running-Account Bills",
   "IMS V2.0 & GSTR-1 CSV",
   "Double-Entry Books",
-  ".billify Encrypted Backups",
+  "Gintee Encrypted Backups",
   "Windows x64",
   "Android ARM64",
   "Wally Assistant",
@@ -455,7 +455,7 @@ export const EDITIONS: EditionCard[] = [
     highlights: [
       "**Local SQLite database** — one active business per PC with role controls.",
       "**Works offline** — everyday billing, stock, and double-entry books.",
-      "**Encrypted `.billify` backups** — staged restore + portable ZIP export.",
+      "**Encrypted Gintee backups** — staged restore + portable ZIP export.",
       "**Manual GST exports** — GSTR-1 V2.2 CSVs, IMS JSON & NIC e-Invoice JSON.",
     ],
     ctaPrimary: "Download Gintee OFFLINE",
@@ -514,7 +514,7 @@ export const EDITION_COMPARISON: ComparisonRow[] = [
   {
     dimension: "Evidence today",
     offlineLead: "Implemented locally (e08682d).",
-    offline: "Desktop workflows built today; `.billify` backups transfer data safely.",
+    offline: "Desktop workflows built today; Gintee backups transfer data safely.",
     cloudLead: "Active roadmap stage.",
     cloud: "Shared cloud sync and subscriptions are planned, not live yet.",
   },
@@ -570,7 +570,7 @@ export const TRUST_CARDS: TrustCardItem[] = [
     id: "backups",
     kind: "safety",
     tag: "RECOVERY",
-    stat: ".billify",
+    stat: "Encrypted backups",
     title: "Encrypted backups & staged restore",
     description:
       "Optional passphrase encryption, verification before restore, rolling automatic backups while open, and portable ZIP exports with CSV, JSON, and manifest.",
@@ -643,7 +643,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     num: "02",
     question: "How do OFFLINE and CLOUD differ?",
     answer:
-      "Gintee has exactly two editions. Gintee OFFLINE is a local-first installation (one active business per installation, local users, and `.billify` backup/restore). Gintee CLOUD is our planned shared team workspace across approved devices and branches with hosted recovery, role/branch access controls, and gated cloud integrations once released. Windows and Android are target device platforms, not separate editions.",
+      "Gintee has exactly two editions. Gintee OFFLINE is a local-first installation (one active business per installation, local users, and Gintee backup and restore). Gintee CLOUD is our planned shared team workspace across approved devices and branches with hosted recovery, role/branch access controls, and gated cloud integrations once released. Windows and Android are target device platforms, not separate editions.",
   },
   {
     num: "03",
@@ -667,7 +667,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     num: "06",
     question: "Can I move or back up my data?",
     answer:
-      "Yes. You can create manual `.billify` backups with optional passphrase encryption, verify backup integrity, perform staged restores with automatic safety copies, and export portable ZIP archives containing CSV, JSON, and a manifest to move data to another installation. Note that live SQLite files and rolling backups are not individually encrypted on disk, so store protected recovery copies separately.",
+      "Yes. You can create manual Gintee backups with optional passphrase encryption, verify backup integrity, perform staged restores with automatic safety copies, and export portable ZIP archives containing CSV, JSON, and a manifest to move data to another installation. Note that live SQLite files and rolling backups are not individually encrypted on disk, so store protected recovery copies separately.",
   },
   {
     num: "07",

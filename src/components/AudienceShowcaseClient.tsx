@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import type { AudienceCard } from "@/data/gintee";
 
 const CHIP_TINTS = [
@@ -26,6 +26,9 @@ const INDUSTRY_CARD_META: Record<string, { bg: string; href: string }> = {
   "pharma-dist": { bg: "bg-[#ffe79c]", href: "/industries/wholesale" },
 };
 
+const DESKTOP_INTERVAL_MS = 2000;
+const MOBILE_INTERVAL_MS = DESKTOP_INTERVAL_MS + 3000;
+const SWIPE_THRESHOLD_PX = 45;
 const ZIG_TOP = 0;
 const ZIG_BOTTOM = 36; // clear zig-zag vertical travel
 
@@ -45,6 +48,9 @@ export function AudienceShowcaseClient({ capabilities, cards }: Props) {
   const [desktopHovered, setDesktopHovered] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [touching, setTouching] = useState(false);
+  const gestureRef = useRef<{ id: number; x: number; y: number } | null>(null);
+  const suppressClickUntil = useRef(0);
 
   const settleTimerRef = useRef<number | null>(null);
 
@@ -72,32 +78,67 @@ export function AudienceShowcaseClient({ capabilities, cards }: Props) {
     }
   }, []);
 
-  const performTick = useCallback(() => {
-    const currentStep = stepRef.current;
-    const headIdx = currentStep % N;
-    const nextStep = currentStep + 1;
+  const moveDeck = useCallback((direction: 1 | -1) => {
+    if (N < 2) return;
+    const headIdx = stepRef.current;
+    const nextStep = (headIdx + direction + N) % N;
     stepRef.current = nextStep;
-    setLeavingIdx(headIdx);
-    setSilentIdx(null);
+    clearMotionTimers();
     setStep(nextStep);
 
-    if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current);
+    if (reducedMotion) {
+      setLeavingIdx(null);
+      setSilentIdx(null);
+      return;
+    }
+
+    if (direction === -1) {
+      // Wrap the last card to the front without sliding it across the deck.
+      setLeavingIdx(null);
+      setSilentIdx(nextStep);
+      settleTimerRef.current = window.setTimeout(() => setSilentIdx(null), 35);
+      return;
+    }
+
+    setLeavingIdx(headIdx);
+    setSilentIdx(null);
     settleTimerRef.current = window.setTimeout(() => {
       setSilentIdx(headIdx);
       setLeavingIdx(null);
-      requestAnimationFrame(() => {
-        setTimeout(() => setSilentIdx(null), 30);
-      });
+      settleTimerRef.current = window.setTimeout(() => setSilentIdx(null), 35);
     }, 520);
-  }, [N]);
+  }, [N, clearMotionTimers, reducedMotion]);
 
   useEffect(() => {
-    if (paused || desktopHovered || reducedMotion) return;
-    const timer = window.setInterval(() => {
-      performTick();
-    }, 2000);
+    if (N < 2 || paused || desktopHovered || reducedMotion || touching) return;
+    const timer = window.setInterval(
+      () => { if (!gestureRef.current) moveDeck(1); },
+      isMobile ? MOBILE_INTERVAL_MS : DESKTOP_INTERVAL_MS,
+    );
     return () => window.clearInterval(timer);
-  }, [paused, desktopHovered, reducedMotion, performTick]);
+  }, [N, paused, desktopHovered, reducedMotion, touching, isMobile, moveDeck]);
+
+  function startSwipe(event: React.PointerEvent<HTMLDivElement>) {
+    if (!isMobile || event.pointerType !== "touch" || !event.isPrimary) return;
+    gestureRef.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    suppressClickUntil.current = 0;
+    setTouching(true);
+  }
+
+  function finishSwipe(event: React.PointerEvent<HTMLDivElement>, canceled = false) {
+    const start = gestureRef.current;
+    if (!start || start.id !== event.pointerId) return;
+    gestureRef.current = null;
+    setTouching(false);
+    if (canceled || !isMobile) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) < SWIPE_THRESHOLD_PX || Math.abs(dx) <= Math.abs(dy)) return;
+
+    // A swipe can finish on a linked card; don't treat it as a tap.
+    suppressClickUntil.current = Date.now() + 500;
+    moveDeck(dx < 0 ? 1 : -1);
+  }
 
   useEffect(() => clearMotionTimers, [clearMotionTimers]);
 
@@ -141,7 +182,16 @@ export function AudienceShowcaseClient({ capabilities, cards }: Props) {
             if (!isMobile) setDesktopHovered(true);
           }}
           onMouseLeave={() => setDesktopHovered(false)}
-          className="relative overflow-hidden h-[358px] pt-2 pb-3"
+          onPointerDown={startSwipe}
+          onPointerUp={finishSwipe}
+          onPointerCancel={(event) => finishSwipe(event, true)}
+          onClickCapture={(event) => {
+            if (event.detail && Date.now() < suppressClickUntil.current) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+          }}
+          className="relative overflow-hidden h-[358px] pt-2 pb-3 max-sm:[touch-action:pan-y_pinch-zoom]"
           style={
             isMobile
               ? undefined
@@ -172,7 +222,7 @@ export function AudienceShowcaseClient({ capabilities, cards }: Props) {
                     width: `${cardW}px`,
                     transform: `translate3d(${x}px, ${y}px, 0)`,
                     opacity: isLeaving || isVisibleOffStageWrap ? 0 : 1,
-                    transition: isSilent
+                    transition: reducedMotion || isSilent
                       ? "none"
                       : "transform 500ms cubic-bezier(0.22, 1.18, 0.36, 1), opacity 300ms ease",
                     zIndex: isLeaving ? 0 : 20 - slot,
@@ -247,7 +297,15 @@ export function AudienceShowcaseClient({ capabilities, cards }: Props) {
           </button>
           <button
             type="button"
-            onClick={() => performTick()}
+            onClick={() => moveDeck(-1)}
+            aria-label="Previous industry card"
+            className="grid h-11 w-11 cursor-pointer place-items-center border-2 border-[#171715] bg-[#fffdf8] text-[#171715] shadow-[3px_3px_0_#171715] sm:hidden"
+          >
+            <ArrowLeft className="w-5 h-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => moveDeck(1)}
             aria-label="Next industry card"
             className="cursor-pointer w-11 h-11 rounded-none border-2 border-[#171715] bg-[#ffc51b] text-[#171715] shadow-[3px_3px_0_#171715] grid place-items-center transition-transform duration-150 hover:scale-105 hover:bg-[#ffe79c] active:translate-y-0.5"
           >

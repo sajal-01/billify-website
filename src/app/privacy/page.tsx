@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-[19px] font-bold mb-2">1. Gintee OFFLINE Storage &amp; Backups</h2>
           <p className="text-[#615e57] m-0">
-            Business data resides in your local SQLite database. Manual `.billify` backups support optional passphrase encryption, while live SQLite files and rolling automatic backups are not individually encrypted on disk—store recovery copies in a protected location.
+            Business data resides in your local SQLite database. Manual Gintee backups support optional passphrase encryption, while live SQLite files and rolling automatic backups are not individually encrypted on disk—store recovery copies in a protected location.
           </p>
         </section>
         <section>

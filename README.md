@@ -9,3 +9,7 @@ npm ci
 npm run build
 npm run start
 ```
+
+## Release history
+
+`/release-notes` keeps the latest stable build at the top and lists all other published builds by release date, including pre-releases. Drafts never appear. For a Patch or Debug badge, use the release workflow’s generated `# Details about patch release …` heading, add `[patch]` or `[debug]` to the GitHub release title, or use a `-debug` tag for debug builds. Other GitHub pre-releases display as Preview.

@@ -363,7 +363,7 @@ export function CloudExperienceClient() {
             Gintee CLOUD waitlist is open — use <em className="font-serif italic">Gintee OFFLINE</em> in the meantime.
           </h3>
           <p className="text-[14px] text-[#171715]/80 m-0">
-            Portable <code className="font-mono">.billify</code> archives let your business keep all customer ledgers, items, and GST history without lock-in.
+            Portable Gintee backup archives let your business keep all customer ledgers, items, and GST history without lock-in.
           </p>
         </div>
 

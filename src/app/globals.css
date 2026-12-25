@@ -155,18 +155,18 @@ dialog::backdrop {
 }
 
 /* Clean vertical scrollbars inside scrollable audience cards */
-.billify-card-scroll {
+.gintee-card-scroll {
   scrollbar-width: thin;
   scrollbar-color: rgba(23, 23, 21, 0.32) transparent;
 }
-.billify-card-scroll::-webkit-scrollbar {
+.gintee-card-scroll::-webkit-scrollbar {
   width: 5px;
 }
-.billify-card-scroll::-webkit-scrollbar-thumb {
+.gintee-card-scroll::-webkit-scrollbar-thumb {
   background: rgba(23, 23, 21, 0.28);
   border-radius: 999px;
 }
-.billify-card-scroll::-webkit-scrollbar-track {
+.gintee-card-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
 

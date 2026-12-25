@@ -4,10 +4,18 @@ import { GinteeWordmark } from "./GinteeWordmark";
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, X } from "lucide-react";
 import { PixelArrow } from "./PixelIcons";
 
+const activeUnderline = "underline decoration-2 underline-offset-[7px]";
+
 export function SiteHeader() {
+  const pathname = usePathname();
+  const isWithin = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
+  const currentPage = (path: string) => pathname === path ? "page" as const : undefined;
+  const featuresActive = ["/features", "/offline", "/cloud"].some(isWithin);
+  const toolsActive = ["/tools", "/formats", "/gst-guide"].some(isWithin);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -46,10 +54,11 @@ export function SiteHeader() {
         <div className="relative group">
           <Link
             href="/features"
+            aria-current={currentPage("/features")}
             aria-haspopup="true"
             className="inline-flex items-center py-3 hover:opacity-60 transition-opacity after:content-['▾'] after:ml-1.5 after:text-[9px] after:opacity-55"
           >
-            Features
+            <span className={featuresActive ? activeUnderline : undefined}>Features</span>
           </Link>
           <div className="invisible opacity-0 translate-y-1.5 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150 absolute top-full left-1/2 -translate-x-1/2 z-40 w-[390px] rounded-2xl border border-[#171715] bg-[#fffdf8] p-4 shadow-[0_1px_2px_rgba(23,23,21,0.1),0_22px_44px_rgba(23,23,21,0.16)] grid gap-2">
             <div className="grid gap-0.5">
@@ -147,18 +156,19 @@ export function SiteHeader() {
         </div>
 
         {/* Industries */}
-        <Link href="/industries" className="py-3 whitespace-nowrap hover:opacity-60 transition-opacity">
-          Industries
+        <Link href="/industries" aria-current={currentPage("/industries")} className="py-3 whitespace-nowrap hover:opacity-60 transition-opacity">
+          <span className={isWithin("/industries") ? activeUnderline : undefined}>Industries</span>
         </Link>
 
         {/* Tools & Resources dropdown */}
         <div className="relative group">
           <Link
             href="/tools"
+            aria-current={currentPage("/tools")}
             aria-haspopup="true"
             className="inline-flex items-center py-3 whitespace-nowrap hover:opacity-60 transition-opacity after:content-['▾'] after:ml-1.5 after:text-[9px] after:opacity-55"
           >
-            Tools
+            <span className={toolsActive ? activeUnderline : undefined}>Tools</span>
           </Link>
           <div className="invisible opacity-0 translate-y-1.5 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150 absolute top-full left-1/2 -translate-x-1/2 z-40 w-[330px] rounded-2xl border border-[#171715] bg-[#fffdf8] p-3 shadow-[0_1px_2px_rgba(23,23,21,0.1),0_22px_44px_rgba(23,23,21,0.16)] grid gap-1">
             <Link href="/tools" className="flex items-center justify-between rounded-xl px-3 py-2 hover:bg-[#f3efe6] transition-colors">
@@ -186,8 +196,8 @@ export function SiteHeader() {
         </div>
 
         {/* Release notes */}
-        <Link href="/release-notes" className="py-3 whitespace-nowrap hover:opacity-60 transition-opacity">
-          Release notes
+        <Link href="/release-notes" aria-current={currentPage("/release-notes")} className="py-3 whitespace-nowrap hover:opacity-60 transition-opacity">
+          <span className={isWithin("/release-notes") ? activeUnderline : undefined}>Release notes</span>
         </Link>
 
         {/* Join US (scrolls to launch updates form) */}
@@ -200,6 +210,7 @@ export function SiteHeader() {
       <div className="hidden lg:flex items-center gap-3 text-[14px] font-semibold shrink-0">
         <Link
           href="/wally"
+          aria-current={currentPage("/wally")}
           className="inline-flex items-center gap-2 h-[42px] px-3.5 rounded-none border border-[#171715] bg-[#ffe79c] whitespace-nowrap shrink-0 shadow-[2px_2px_0_#171715] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#ffc51b] transition-all"
         >
           <img
@@ -209,13 +220,14 @@ export function SiteHeader() {
             height={22}
             className="w-[22px] h-[22px] rounded-full object-cover shrink-0"
           />
-          <span className="font-bold text-[#171715]">Wally AI</span>
+          <span className={`font-bold text-[#171715] ${isWithin("/wally") ? activeUnderline : ""}`}>Wally AI</span>
         </Link>
         <Link
           href="/download"
+          aria-current={currentPage("/download")}
           className="inline-flex items-center gap-2 h-[42px] px-4 rounded-none border border-[#171715] bg-[#171715] text-[#fffdf8] font-bold whitespace-nowrap transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#00ad68]"
         >
-          <span>Download</span>
+          <span className={isWithin("/download") ? activeUnderline : undefined}>Download</span>
           <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-none bg-[#fffdf8] text-[#171715] font-bold">
             Stable
           </span>

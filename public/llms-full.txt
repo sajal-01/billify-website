@@ -7,7 +7,7 @@ Keep billing, stock and books together. Work locally with Gintee OFFLINE, or cho
 
 ## Editions
 Gintee has exactly two editions:
-1. **Gintee OFFLINE** — Local business SQLite database on the user's installation; local users (owner, accountant, cashier, stock keeper) with optional approval gates; `.billify` encrypted backups, staged restore, and ZIP export (CSV/JSON/manifest).
+1. **Gintee OFFLINE** — Local business SQLite database on the user's installation; local users (owner, accountant, cashier, stock keeper) with optional approval gates; encrypted Gintee backups, staged restore, and ZIP export (CSV/JSON/manifest).
    - Windows: Desktop app exists in source baseline; public download enables once signed setup & upgrade path are verified and hosted.
    - Android: Target platform for approved local/mobile workflows; signed public APK and Play Store listing not yet verified.
    - GST & Comms: Manual GST portal workflow; share PDFs via the user's WhatsApp/email client; Wally supports lookups and human-confirmed drafts.

@@ -78,7 +78,7 @@ const WALLY_KNOWLEDGE: Record<string, ChatPromptNode> = {
     iconName: "cloud",
     iconBg: "bg-[#f9c1b5] text-[#9a3412]",
     reply:
-      "Gintee has exactly two editions: Gintee OFFLINE works locally on your own PC using SQLite and encrypted `.billify` backups with zero internet lock-in. Gintee CLOUD is our planned multi-branch workspace adding shared live books, field mobile apps, hosted backups, and gated GST/WhatsApp APIs.",
+      "Gintee has exactly two editions: Gintee OFFLINE works locally on your own PC using SQLite and encrypted Gintee backups with zero internet lock-in. Gintee CLOUD is our planned multi-branch workspace adding shared live books, field mobile apps, hosted backups, and gated GST/WhatsApp APIs.",
     cta: { label: "View Cloud Roadmap →", href: "/cloud" },
     followUps: ["backups_info", "accounting_info", "wally"],
   },
@@ -117,12 +117,12 @@ const WALLY_KNOWLEDGE: Record<string, ChatPromptNode> = {
   },
   backups_info: {
     id: "backups_info",
-    title: "How do encrypted .billify backups work?",
+    title: "How do encrypted Gintee backups work?",
     subtitle: "Portable ZIP, rolling safety copies & staged restore",
     iconName: "inventory",
     iconBg: "bg-[#b7e8d0] text-[#006c4d]",
     reply:
-      "Gintee OFFLINE creates rolling local safety copies alongside encrypted `.billify` backup bundles and portable ZIP exports (CSV/JSON + manifest). Before restoring an older snapshot, Gintee stages and verifies the archive so your active company data is never accidentally overwritten.",
+      "Gintee OFFLINE creates rolling local safety copies alongside encrypted Gintee backup bundles and portable ZIP exports (CSV/JSON + manifest). Before restoring an older snapshot, Gintee stages and verifies the archive so your active company data is never accidentally overwritten.",
     cta: { label: "Read OFFLINE Specs →", href: "/offline" },
     followUps: ["cloud", "gst", "accounting_info"],
   },
